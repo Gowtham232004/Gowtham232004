@@ -2,43 +2,43 @@
 <title id="title">Gowtham M S — AI, backend and systems engineering</title>
 <desc id="desc">A custom editorial engineering banner with a restrained animated terminal, project names, and a subtle signal-line animation.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset=".58" stop-color="#101c29"/><stop offset="1" stop-color="#0b141d"/></linearGradient>
-  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58a6ff" stop-opacity="0"/><stop offset=".48" stop-color="#58a6ff"/><stop offset="1" stop-color="#39d0c8" stop-opacity="0"/></linearGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8b949e" stroke-opacity=".075"/></pattern>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#09090B"/><stop offset=".58" stop-color="#151012"/><stop offset="1" stop-color="#09090B"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FF3038" stop-opacity="0"/><stop offset=".48" stop-color="#FF3038"/><stop offset="1" stop-color="#FF7770" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#B39D9A" stroke-opacity=".075"/></pattern>
   <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <clipPath id="terminalClip"><rect x="64" y="205" width="1072" height="175" rx="12"/></clipPath>
 </defs>
 <rect width="1200" height="430" rx="18" fill="url(#bg)"/>
 <rect width="1200" height="430" rx="18" fill="url(#grid)"/>
-<rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#30363d"/>
-<path d="M64 164H1136" stroke="#30363d"/>
+<rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#493034"/>
+<path d="M64 164H1136" stroke="#493034"/>
 <path d="M64 164H320" stroke="url(#line)" stroke-width="2"/>
-<path d="M320 164H540" stroke="#58a6ff" stroke-opacity=".16" stroke-width="1"/>
-<text x="66" y="62" fill="#8b949e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="3.2">GOWTHAM M S  /  ENGINEERING NOTES</text>
-<text x="62" y="119" fill="#f0f6fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">I build software</text>
-<text x="62" y="158" fill="#f0f6fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">that earns its trust.</text>
-<text x="806" y="94" fill="#58a6ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">AI  /  BACKEND  /  SYSTEMS</text>
-<text x="806" y="122" fill="#8b949e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">B.Tech CSE · REVA University · 2027</text>
-<text x="806" y="145" fill="#8b949e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">Bengaluru, India</text>
-<rect x="64" y="188" width="1072" height="192" rx="12" fill="#080d13" stroke="#29404f"/>
-<path d="M64 222V200a12 12 0 0 1 12-12h1048a12 12 0 0 1 12 12v22Z" fill="#121d28"/>
-<circle cx="87" cy="205" r="5" fill="#ff7b72"/><circle cx="105" cy="205" r="5" fill="#d29922"/><circle cx="123" cy="205" r="5" fill="#3fb950"/>
-<text x="600" y="209" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12">gowtham@reva  —  ~/work</text>
+<path d="M320 164H540" stroke="#FF3038" stroke-opacity=".16" stroke-width="1"/>
+<text x="66" y="62" fill="#B39D9A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="3.2">GOWTHAM M S  /  ENGINEERING NOTES</text>
+<text x="62" y="119" fill="#F4F0EC" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">I build software</text>
+<text x="62" y="158" fill="#F4F0EC" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">that earns its trust.</text>
+<text x="806" y="94" fill="#FF3038" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">AI  /  BACKEND  /  SYSTEMS</text>
+<text x="806" y="122" fill="#B39D9A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">B.Tech CSE · REVA University · 2027</text>
+<text x="806" y="145" fill="#B39D9A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">Bengaluru, India</text>
+<rect x="64" y="188" width="1072" height="192" rx="12" fill="#0D0B0C" stroke="#4B292E"/>
+<path d="M64 222V200a12 12 0 0 1 12-12h1048a12 12 0 0 1 12 12v22Z" fill="#1C1113"/>
+<circle cx="87" cy="205" r="5" fill="#FF3038"/><circle cx="105" cy="205" r="5" fill="#FF7770"/><circle cx="123" cy="205" r="5" fill="#FF3038"/>
+<text x="600" y="209" text-anchor="middle" fill="#B39D9A" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12">gowtham@reva  —  ~/work</text>
 <g clip-path="url(#terminalClip)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15">
-  <text x="90" y="258" fill="#39d0c8">$</text><text x="110" y="258" fill="#e6edf3"> ls projects/</text>
-  <text x="110" y="286" fill="#79c0ff">Skill_Proof/</text><text x="252" y="286" fill="#8b949e">  ·  </text><text x="285" y="286" fill="#79c0ff">github-auditor/</text><text x="475" y="286" fill="#8b949e">  ·  </text><text x="508" y="286" fill="#79c0ff">github-auditor-frontend/</text>
-  <text x="90" y="324" fill="#39d0c8">$</text><text x="110" y="324" fill="#e6edf3"> focus --current</text>
-  <text x="110" y="350" fill="#8b949e">repository-grounded AI  /  API design  /  secure execution</text>
-  <rect x="90" y="365" width="9" height="17" fill="#39d0c8" filter="url(#glow)">
+  <text x="90" y="258" fill="#FF7770">$</text><text x="110" y="258" fill="#F4F0EC"> ls projects/</text>
+  <text x="110" y="286" fill="#FF7770">Skill_Proof/</text><text x="252" y="286" fill="#B39D9A">  ·  </text><text x="285" y="286" fill="#FF7770">github-auditor/</text><text x="475" y="286" fill="#B39D9A">  ·  </text><text x="508" y="286" fill="#FF7770">github-auditor-frontend/</text>
+  <text x="90" y="324" fill="#FF7770">$</text><text x="110" y="324" fill="#F4F0EC"> focus --current</text>
+  <text x="110" y="350" fill="#B39D9A">repository-grounded AI  /  API design  /  secure execution</text>
+  <rect x="90" y="365" width="9" height="17" fill="#FF7770" filter="url(#glow)">
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.42;.5;.92;1" dur="2.2s" repeatCount="indefinite"/>
   </rect>
-  <path d="M105 365H1110" stroke="#39d0c8" stroke-opacity=".06"/>
+  <path d="M105 365H1110" stroke="#FF7770" stroke-opacity=".06"/>
 </g>
 <g opacity=".72">
-  <circle cx="1080" cy="54" r="19" fill="none" stroke="#58a6ff" stroke-opacity=".3"/>
-  <circle cx="1080" cy="54" r="31" fill="none" stroke="#58a6ff" stroke-opacity=".12"/>
-  <circle cx="1080" cy="54" r="3" fill="#58a6ff" filter="url(#glow)"/>
-  <path d="M1040 54H1058M1102 54H1120M1080 14V32M1080 76V94" stroke="#58a6ff" stroke-opacity=".25"/>
+  <circle cx="1080" cy="54" r="19" fill="none" stroke="#FF3038" stroke-opacity=".3"/>
+  <circle cx="1080" cy="54" r="31" fill="none" stroke="#FF3038" stroke-opacity=".12"/>
+  <circle cx="1080" cy="54" r="3" fill="#FF3038" filter="url(#glow)"/>
+  <path d="M1040 54H1058M1102 54H1120M1080 14V32M1080 76V94" stroke="#FF3038" stroke-opacity=".25"/>
 </g>
 <text x="66" y="410" fill="#6e7681" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="2">JAVA  ·  PYTHON  ·  TYPESCRIPT</text>
 <text x="1134" y="410" text-anchor="end" fill="#6e7681" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="1.5">BUILD / VERIFY / IMPROVE</text>
