@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="banner.svg" alt="Gowtham M S, 7th-semester Computer Science student at REVA University. Animated terminal running real commands against his project repositories." width="100%" />
+  <img src="banner.svg" alt="Gowtham M S — AI engineering and backend systems. Animated terminal showing real work across project repositories." width="100%" />
 
 [![GitHub](https://img.shields.io/badge/GITHUB-Gowtham232004-19d3c5?style=for-the-badge&labelColor=0b1a24&logo=github&logoColor=white)](https://github.com/Gowtham232004)
 [![SkillProof](https://img.shields.io/badge/FLAGSHIP-SkillProof-19d3c5?style=for-the-badge&labelColor=0b1a24)](https://github.com/Gowtham232004/Skill_Proof)
@@ -13,9 +13,11 @@
 
 ## 👨‍💻 About
 
-7th-semester B.Tech CSE student at **REVA University** (CGPA 8.5). I built **SkillProof** (Spring Boot, FastAPI, Next.js, Docker) and **GitHub Auditor** (FastAPI, Next.js), and I care about how backend systems get abused and how to make that harder.
+B.Tech Computer Science student at **REVA University (2027)**, focused on **AI engineering and backend systems**. I build software that makes its engineering decisions inspectable: repository-grounded evaluation, API security, isolated execution, and evidence-backed analysis.
 
-**Right now:** exploring Kubernetes, TypeScript and RAG. Looking for backend and DevOps internships.
+My main projects are **[SkillProof](https://github.com/Gowtham232004/Skill_Proof)** and **[GitHub Auditor](https://github.com/Gowtham232004/github-auditor)**. I enjoy working across Java/Spring Boot and Python/FastAPI, with TypeScript on the product side.
+
+**Currently sharpening:** LLM applications, retrieval-augmented generation, system design, and cloud fundamentals.
 
 ---
 
@@ -244,8 +246,8 @@ I'd rather list my gaps than have you find them.
 | 🏁 **Hackathons** | RNSIT Grand Hackathon: built a developer-focused security and tooling project in a 24-hour team challenge. REVA 24-hour AutoML Hackathon: built an automated machine-learning pipeline prototype. |
 | 🌍 **Open source** | Selected as a GSSoC 2026 contributor |
 | 🦈 **GitHub** | Pull Shark achievement, awarded by GitHub for merged pull requests |
-| 🎓 **Academics** | B.Tech Computer Science, REVA University (2023-2027), CGPA 8.5 / 10 |
-| 🎯 **Looking for** | Java / Spring Boot backend and DevOps internships and entry-level roles |
+| 🎓 **Academics** | B.Tech Computer Science, REVA University (2023-2027), CGPA 8.42 / 10 |
+| 🎯 **Looking for** | AI engineering and backend development internships and entry-level roles |
 
 ---
 
