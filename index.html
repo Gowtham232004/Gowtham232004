@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f5f1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2717%27 fill=%27%2320211f%27/%3E%3Cg fill=%27none%27 stroke=%27%23d68b6b%27 stroke-width=%273.4%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M18 42A20 20 0 0 1 42 18%27/%3E%3Cpath d=%27M46 22A20 20 0 0 1 22 46%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%275.8%27/%3E%3Ccircle cx=%2744%27 cy=%2718%27 r=%273.2%27/%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%273.2%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2309090B'/%3E%3Cg fill='none' stroke='%23FF3038' stroke-width='3.8' stroke-linecap='round'%3E%3Cpath d='M18 42A20 20 0 0 1 42 18'/%3E%3Cpath d='M46 22A20 20 0 0 1 22 46'/%3E%3Ccircle cx='32' cy='32' r='5.8'/%3E%3Ccircle cx='44' cy='18' r='3.2'/%3E%3Ccircle cx='18' cy='44' r='3.2'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Gowtham M S — AI engineering, backend systems, and software built with evidence.">
 <meta property="og:title" content="Gowtham M S — Engineering intelligence into software">
 <meta property="og:description" content="AI engineering · backend systems · systems thinking">
@@ -58,148 +58,146 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-width:700px){.kinetic-stage{border-radius:12px;margin:24px -8px 32px}.kinetic-stage-top{padding:0 15px 12px;font-size:8px}.kinetic-slide{flex-basis:84vw;min-width:265px;padding:12px}.slide-art{height:205px}.slide-bottom h3{font-size:22px}.slide-bottom p{font-size:10px}.kinetic-controls{padding:0 15px}.orbital-canvas{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.skill-orbit,.skill-node,.audit-bars i,.net-lines,.net-pulse,.dish-orbit{animation:none!important}}
 
-/* =========================================================
-   MS / SIGNAL LAB — complete visual direction reset
-   ========================================================= */
-html{background:#080B18}
-body{background:radial-gradient(ellipse at 82% 5%,rgba(125,91,255,.19),transparent 32%),radial-gradient(ellipse at 10% 48%,rgba(182,255,74,.055),transparent 30%),#080B18;color:#F4F3FF}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(155,171,219,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(155,171,219,.09) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
-.wrap{width:min(1320px,calc(100% - 72px))}
-header.wrap{background:rgba(8,11,24,.78);border-bottom:1px solid rgba(157,177,229,.17);backdrop-filter:blur(24px)}
-.brand{font-family:var(--mono);letter-spacing:.04em;color:#F5F4FF}
-.brand-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#B6FF4A,#8EFFC5);color:#10162A;display:grid;place-items:center;box-shadow:0 0 32px rgba(182,255,74,.2);transform:rotate(-7deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.brand:hover .brand-icon{transform:rotate(28deg) scale(1.08)}
-.brand-icon svg{width:29px;height:29px}
-.brand-icon svg circle{stroke:#10162A!important;fill:#B6FF4A!important}
-.brand-icon svg circle:first-of-type{fill:none!important}
-.brand-icon svg .brand-orbit{stroke:#10162A!important}
-.brand-sub{font:9px var(--mono);color:#A0A8C0}
-#nav a,.header-right{color:#C2C9DD}
-#nav a:hover{color:#B6FF4A}
-.status i{background:#B6FF4A;box-shadow:0 0 14px #B6FF4A}
-.kbd,.menu{background:#11172A;border-color:#35405F;color:#DCE2F7}
-.topline{background:linear-gradient(90deg,#B6FF4A,#A78BFA,#FF795F)}
-.hero{min-height:740px;padding-top:90px;padding-bottom:90px;gap:54px;position:relative}
-.hero:before{content:"MS";position:absolute;right:3%;top:5%;font:900 clamp(180px,28vw,390px)/.8 var(--display);letter-spacing:-.12em;color:rgba(158,139,255,.055);pointer-events:none;z-index:-1}
-.eyebrow{color:#B6FF4A;letter-spacing:.2em}
-.eyebrow:before{background:#B6FF4A;width:38px}
-h1{font:800 clamp(58px,7.8vw,112px)/.91 var(--display);letter-spacing:-.09em;color:#F7F6FF;max-width:780px}
-h1 span{color:#A78BFA;background:linear-gradient(100deg,#A78BFA 5%,#78D7FF 55%,#B6FF4A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-copy{color:#AEB7D1;max-width:560px;font-size:17px;line-height:1.8}
-.hero-copy strong{color:#F7F6FF}
-.btn{border:1px solid #35405F;background:#11172A;color:#E7E9F6;border-radius:999px;padding:14px 20px;transition:transform .3s,border-color .3s,background .3s}
-.btn:hover{transform:translateY(-4px);border-color:#A78BFA;background:#1A2140}
-.btn.primary{background:#B6FF4A;color:#10162A;border-color:#B6FF4A;font-weight:800;box-shadow:0 10px 35px rgba(182,255,74,.15)}
-.btn.primary:hover{background:#D0FF87;box-shadow:0 14px 48px rgba(182,255,74,.25)}
-.hero-meta{border-color:#293451;color:#8994B2}
-.hero-meta b{color:#B6FF4A}
-.console{background:#11172A;border:1px solid rgba(167,139,250,.45);border-radius:24px;box-shadow:0 32px 110px rgba(0,0,0,.42),0 0 70px rgba(115,94,255,.1);transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+
+/* MS / REDLINE — cinematic systems portfolio */
+:root{color-scheme:dark;--bg:#09090B;--surface:#121214;--surface2:#1A191B;--ink:#F4F0EC;--muted:#A7A09B;--line:#302B2B;--accent:#FF3038;--accent-soft:#321719;--green:#FF3038;--shadow:0 26px 90px rgba(0,0,0,.48)}
+html{background:#09090B;scroll-behavior:smooth}
+body{background:#09090B;color:#F4F0EC}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 85%)}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px)}
+.wrap{width:min(1380px,calc(100% - 80px))}
+.topline{height:2px;background:linear-gradient(90deg,transparent,#FF3038 20%,#FF3038 75%,transparent)}
+header.wrap{background:rgba(9,9,11,.82);border-bottom:1px solid #302B2B;backdrop-filter:blur(22px)}
+.brand{font-family:var(--mono);letter-spacing:.04em;color:#F4F0EC}
+.brand-icon{width:44px;height:44px;border-radius:13px;background:#FF3038;color:#09090B;box-shadow:0 0 35px rgba(255,48,56,.23);transform:rotate(-8deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .brand-icon{transform:rotate(0) scale(1.1)}
+.brand-icon svg{width:30px;height:30px}
+.brand-icon svg g,.brand-icon svg circle{stroke:#09090B!important}
+.brand-icon svg circle[fill]{fill:#FF3038!important}
+.brand-sub{font:9px var(--mono);color:#FF666B}
+#nav a,.header-right{color:#BDB6B1}#nav a:hover{color:#FF3038}
+.status i{background:#FF3038;box-shadow:0 0 14px #FF3038}
+.kbd,.menu{background:#171517;border-color:#443638;color:#F4F0EC}
+.hero{min-height:780px;padding:96px 0 90px;gap:58px}
+.hero:before{content:"MS";position:absolute;right:1%;top:4%;font:900 clamp(210px,31vw,430px)/.8 var(--display);letter-spacing:-.13em;color:rgba(255,48,56,.055);pointer-events:none;z-index:-1}
+.eyebrow,.section-label{color:#FF454C;letter-spacing:.2em}
+.eyebrow:before{background:#FF3038;width:38px}
+h1{font:800 clamp(58px,8vw,116px)/.88 var(--display);letter-spacing:-.095em;color:#F8F4F0;max-width:850px}
+h1 span{color:#FF3038;background:linear-gradient(100deg,#FF3038,#FF7770 65%,#F4B3A5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-copy{color:#B3ABA6;max-width:570px;font-size:17px;line-height:1.85}
+.hero-copy strong{color:#FFF7F2}
+.btn{border:1px solid #4B3739;background:#171416;color:#F7F0EC;border-radius:3px;padding:14px 20px;transition:transform .3s,border-color .3s,background .3s}
+.btn:hover{transform:translateY(-4px);border-color:#FF3038;background:#251416}
+.btn.primary{background:#FF3038;color:#09090B;border-color:#FF3038;font-weight:800;box-shadow:0 12px 38px rgba(255,48,56,.16)}
+.btn.primary:hover{background:#FF555B;box-shadow:0 15px 48px rgba(255,48,56,.28)}
+.hero-meta{border-color:#3A3031;color:#A49A96}.hero-meta b{color:#FF454C}
+.console{background:#111012;border:1px solid #603034;border-radius:4px;box-shadow:0 34px 110px rgba(0,0,0,.62),0 0 80px rgba(255,48,56,.07);transform:perspective(1200px) rotateY(-4deg) rotateX(1deg);transition:transform .6s}
 .console:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-7px)}
-.console-head{background:#151E36;border-color:#293451;color:#AAB4D0}
-.console-body{background:linear-gradient(135deg,rgba(17,23,42,.96),rgba(29,26,62,.94),rgba(11,26,38,.94));padding:30px}
-.console-title,.terminal-line,.terminal-output,.console-bottom{color:#C5CDE3}
-.prompt{color:#B6FF4A}.cmd{color:#9EDFFF}
-.terminal-output strong{color:#B6FF4A}
-.console-bottom{border-color:#34405F}.console-bottom b{color:#B6FF4A}
-.cursor-block{background:#B6FF4A}
-.orbital-canvas{opacity:1;mix-blend-mode:screen}
-.ticker{background:#B6FF4A;border:0;color:#10162A;padding:18px 0;transform:rotate(-1deg) scale(1.02);margin:0 0 40px}
-.ticker-item{color:#10162A;font-weight:800;letter-spacing:.09em}
-.ticker-item i{color:#7152E8}
-.section{padding-top:110px;padding-bottom:110px}
-.section-label{color:#B6FF4A;letter-spacing:.2em}
-.section-title{color:#F4F3FF;font-size:clamp(40px,5.5vw,72px);letter-spacing:-.075em;line-height:.98}
-.section-note{color:#9EA9C6;max-width:390px}
-.kinetic-stage{background:linear-gradient(135deg,#171F3C,#241C46 48%,#102C39);border:1px solid rgba(167,139,250,.38);border-radius:30px;padding:24px 0 22px;box-shadow:0 34px 100px rgba(0,0,0,.42);isolation:isolate}
-.kinetic-stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle at 12% 20%,#B6FF4A,transparent 23%),radial-gradient(circle at 88% 70%,#A78BFA,transparent 30%)}
-.kinetic-stage-top{color:#B5C0DD}
-.drag-hint b{color:#B6FF4A}
-.kinetic-track{gap:22px;padding:20px 8vw 32px;perspective:1600px}
-.kinetic-slide{flex-basis:min(62vw,620px);min-width:290px;background:#0E1428;border:1px solid rgba(197,208,255,.22);border-radius:20px;padding:18px 18px 15px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform:rotateY(-7deg) rotateZ(-1deg) scale(.94)}
-.kinetic-slide:nth-child(even){transform:rotateY(7deg) rotateZ(1deg) scale(.94)}
-.kinetic-slide.is-active{transform:rotateY(0) rotateZ(0) scale(1);border-color:#B6FF4A;box-shadow:0 28px 80px rgba(0,0,0,.4),0 0 0 1px rgba(182,255,74,.12)}
-.slide-top,.slide-foot{color:#A7B2D1}
-.slide-bottom h3{color:#F7F6FF;font-size:30px}
-.slide-bottom p{color:#AAB4D0}
-.slide-bottom>a{border-color:#4B5680;color:#B6FF4A}
-.slide-bottom>a:hover{background:#B6FF4A;color:#10162A}
-.slide-skill .slide-art{background:radial-gradient(circle at 50% 50%,#3B2B72 0,#171F3C 48%,#10172D 100%)}
-.slide-audit .slide-art{background:linear-gradient(140deg,#102D38,#12253D 50%,#241D48)}
-.slide-net .slide-art{background:radial-gradient(circle at 50% 45%,#1B5B57,#102638 65%,#11172A)}
-.slide-dish .slide-art{background:linear-gradient(135deg,#3A275D,#1A2341 52%,#12363B)}
-.skill-orbit{border-color:rgba(182,255,74,.7)}
-.orbit-b{border-color:rgba(167,139,250,.65)}
-.skill-core{background:linear-gradient(145deg,#B6FF4A,#77D8FF);color:#10162A;box-shadow:0 0 55px rgba(182,255,74,.25)}
-.skill-node{background:#11172A;border-color:#A78BFA;color:#F4F3FF}
-.scanline{background:linear-gradient(transparent,rgba(182,255,74,.13),transparent)}
-.proof-strip{border-color:#303B5B;color:#B5BED6;background:rgba(17,23,42,.65);border-radius:16px;padding:22px}
-.proof-strip strong,.proof-mark{color:#B6FF4A}
-.approach{background:linear-gradient(180deg,transparent,rgba(24,29,56,.65),transparent)}
-.statement{color:#F4F3FF}.statement em{color:#A78BFA}
-.approach-copy,.principle p{color:#AAB4D0}
-.principle{border-color:#303B5B;background:rgba(17,23,42,.65);border-radius:18px;padding:24px}
-.principle .n{color:#B6FF4A}.principle h3{color:#F4F3FF}
-.skills-console{background:linear-gradient(135deg,#11172A,#1C2042 60%,#102B37);border:1px solid #3B4770;border-radius:26px;box-shadow:0 28px 90px rgba(0,0,0,.35)}
-.skills-console-head{border-color:#303B5B;color:#AAB4D0}
-.live-indicator{color:#B6FF4A}
-.live-indicator i{background:#B6FF4A;box-shadow:0 0 12px #B6FF4A}
-.skill-graph-wrap{border-color:#303B5B}
-.graph-links path{stroke:#6474A4}
-.graph-pulses{fill:#B6FF4A}
-.skill-node circle{fill:#151D37;stroke:#8D7CDB;stroke-width:1.5;transition:fill .3s,stroke .3s,filter .3s}
-.skill-node:hover circle,.skill-node:focus circle,.skill-node.active circle{fill:#28334D;stroke:#B6FF4A;filter:drop-shadow(0 0 12px rgba(182,255,74,.35))}
-.skill-node text{fill:#F4F3FF}
-.skill-node .node-sub{fill:#AAB4D0}
-.graph-core circle{fill:#1D2941;stroke:#B6FF4A}
-.graph-core text{fill:#B6FF4A}
-.skill-inspector{color:#F4F3FF}
-.skill-inspector p,.skill-levels{color:#AAB4D0}
-.skill-inspector h3{color:#A78BFA}
-.project-row{border-color:#303B5B}
-.project-main h3{color:#F4F3FF}.project-main>p{color:#AAB4D0}
-.project-toggle{background:#151E36;border-color:#4A5680;color:#B6FF4A}
-#contact{background:radial-gradient(ellipse at 75% 40%,rgba(167,139,250,.22),transparent 45%),linear-gradient(135deg,#141B34,#0B2632);border:1px solid #3A4568;border-radius:30px;padding:64px;margin-top:50px;margin-bottom:70px}
-#contact .section-title{font-size:clamp(48px,7vw,90px)}
-.footer{border-color:#293451;color:#8F9AB8}
-.footer a{color:#B6FF4A}
-.palette-backdrop{background:rgba(3,5,14,.82);backdrop-filter:blur(20px)}
-.palette{background:#11172A;border:1px solid #48547A;color:#F4F3FF}
-.palette-search,.palette-label,.palette-foot{border-color:#303B5B;color:#AAB4D0}
-.command{color:#E6E9F7}.command:hover{background:#202B49;color:#B6FF4A}
-.reveal{will-change:transform,opacity}
-@keyframes signalFloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-13px,0) rotate(3deg)}}
-@keyframes signalSweep{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(250%) skewX(-18deg)}}
-@keyframes neonPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(182,255,74,.2))}50%{filter:drop-shadow(0 0 18px rgba(182,255,74,.65))}}
-.brand-icon{animation:signalFloat 5s ease-in-out infinite}
-.console:after{content:"";position:absolute;inset:-40% auto -40% -30%;width:30%;background:linear-gradient(90deg,transparent,rgba(182,255,74,.09),transparent);animation:signalSweep 8s ease-in-out infinite;pointer-events:none}
-.section-head{align-items:end}
-.kinetic-slide .slide-art{transition:filter .5s,transform .6s}
-.kinetic-slide:hover .slide-art{filter:saturate(1.25);transform:scale(.985)}
-.graph-pulses circle{filter:drop-shadow(0 0 5px #B6FF4A)}
-@media(max-width:850px){.wrap{width:min(100% - 34px,720px)}.hero{min-height:auto;padding-top:72px;padding-bottom:64px;gap:35px}.console{transform:none}.section{padding-top:76px;padding-bottom:76px}.kinetic-slide{flex-basis:84vw}.ticker{margin-bottom:10px}#contact{padding:38px 24px}}
-@media(max-width:600px){h1{font-size:clamp(50px,14vw,76px)}.hero-copy{font-size:15px}.hero-meta{gap:10px;flex-wrap:wrap}.kinetic-stage{border-radius:20px}.kinetic-track{padding-inline:6vw}.kinetic-slide{flex-basis:88vw;transform:none!important}.kinetic-slide.is-active{transform:scale(1)!important}.section-title{font-size:42px}#contact{padding:30px 20px}}
-@media(prefers-reduced-motion:reduce){.brand-icon,.console:after{animation:none!important}.kinetic-slide,.console,.btn{transition:none!important}}
+.console-head{background:#1B1517;border-color:#39272A;color:#D1B9B8}
+.console-body{background:radial-gradient(ellipse at 85% 0,rgba(255,48,56,.11),transparent 45%),#0E0D0F;padding:28px}
+.console-title,.terminal-line,.terminal-output,.console-bottom{color:#D0C6C1}
+.prompt{color:#FF454C}.cmd{color:#F4A3A0}.terminal-output strong{color:#FF555B}
+.console-bottom{border-color:#39272A}.console-bottom b{color:#FF454C}
+.orbital-canvas{opacity:.9;mix-blend-mode:screen}
+.ticker{background:#FF3038;border:0;color:#09090B;padding:17px 0;transform:rotate(-.8deg) scale(1.02);margin:0 0 42px}
+.ticker-item{color:#09090B;font-weight:900;letter-spacing:.1em}.ticker-item i{color:#FFF0E8}
+.section{padding:116px 0}
+.section-title{color:#F8F4F0;font-size:clamp(42px,5.8vw,78px);letter-spacing:-.08em;line-height:.94}
+.section-note{color:#A79E99}
+.kinetic-stage{background:#111012;border:1px solid #5A292D;border-radius:4px;padding:22px 0 20px;box-shadow:0 34px 100px rgba(0,0,0,.5)}
+.kinetic-stage:before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;background:radial-gradient(ellipse at 12% 15%,rgba(255,48,56,.22),transparent 32%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.025),transparent 60%)}
+.kinetic-stage-top{color:#C1B4B0;position:relative;z-index:1}.drag-hint b{color:#FF454C}
+.kinetic-track{gap:20px;padding:22px 8vw 34px;perspective:1500px}
+.kinetic-slide{flex-basis:min(65vw,650px);min-width:290px;background:#191517;border:1px solid #493236;border-radius:3px;padding:18px 18px 15px;box-shadow:0 20px 65px rgba(0,0,0,.32);transform:rotateY(-6deg) scale(.95);transition:transform .65s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.kinetic-slide:nth-child(even){transform:rotateY(6deg) scale(.95)}
+.kinetic-slide.is-active{transform:rotateY(0) scale(1);border-color:#FF454C;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 0 1px rgba(255,48,56,.14)}
+.slide-top,.slide-foot{color:#B2A5A1}.slide-bottom h3{color:#FFF5F0;font-size:32px}.slide-bottom p{color:#B8ABA6}
+.slide-bottom>a{border-color:#684044;color:#FF656A}.slide-bottom>a:hover{background:#FF3038;color:#09090B}
+.slide-skill .slide-art{background:radial-gradient(circle at 50% 50%,#5B171E 0,#241316 48%,#100E10 100%)}
+.slide-audit .slide-art{background:linear-gradient(140deg,#381417,#211416 55%,#0F0D0F)}
+.slide-net .slide-art{background:radial-gradient(circle at 50% 45%,#67232A,#241316 65%,#100E10)}
+.slide-dish .slide-art{background:linear-gradient(135deg,#4A1A21,#231417 52%,#111012)}
+.skill-orbit{border-color:rgba(255,70,78,.8)}.orbit-b{border-color:rgba(255,180,170,.5)}
+.skill-core{background:#FF3038;color:#09090B;box-shadow:0 0 60px rgba(255,48,56,.35)}
+.skill-node{background:#181315;border-color:#FF454C;color:#FFF5F0}
+.scanline{background:linear-gradient(transparent,rgba(255,48,56,.18),transparent)}
+.proof-strip{border-color:#453034;color:#B9AAA5;background:#151113;border-radius:3px;padding:24px}
+.proof-strip strong,.proof-mark{color:#FF454C}
+.approach{background:linear-gradient(180deg,transparent,rgba(255,48,56,.035),transparent)}
+.statement{color:#F8F4F0}.statement em{color:#FF454C}
+.approach-copy,.principle p{color:#B6AAA5}
+.principle{border-color:#493438;background:#151113;border-radius:3px;padding:25px}
+.principle .n{color:#FF454C}.principle h3{color:#FFF5F0}
+.skills-console{background:#111012;border:1px solid #583236;border-radius:3px;box-shadow:0 30px 90px rgba(0,0,0,.42)}
+.skills-console-head{border-color:#39272A;color:#B8A9A4}
+.live-indicator{color:#FF555B}.live-indicator i{background:#FF3038;box-shadow:0 0 13px #FF3038}
+.skill-graph-wrap{border-color:#39272A}
+.graph-links path{stroke:#8B4449}.graph-pulses{fill:#FF454C}
+.skill-node circle{fill:#211719;stroke:#A94B52;stroke-width:1.5;transition:fill .3s,stroke .3s,filter .3s}
+.skill-node:hover circle,.skill-node:focus circle,.skill-node.active circle{fill:#4A1C22;stroke:#FF454C;filter:drop-shadow(0 0 13px rgba(255,48,56,.4))}
+.skill-node text{fill:#FFF4EF}.skill-node .node-sub{fill:#B9A9A4}
+.graph-core circle{fill:#34181D;stroke:#FF454C}.graph-core text{fill:#FF666B}
+.skill-inspector{color:#FFF4EF}.skill-inspector p,.skill-levels{color:#B6AAA5}.skill-inspector h3{color:#FF656A}
+.project-row{border-color:#3D2D30}
+.project-row:hover,.project-row.expanded{border-color:#814046}
+.project-main h3{color:#FFF4EF}.project-main>p{color:#B6AAA5}
+.project-toggle{background:#1A1315;border-color:#674047;color:#FF555B}
+#contact{background:radial-gradient(ellipse at 80% 20%,rgba(255,48,56,.2),transparent 42%),linear-gradient(130deg,#1D1114,#0B0A0B);border:1px solid #603238;border-radius:4px;padding:70px;margin:55px auto 80px}
+#contact .section-title{font-size:clamp(50px,7.5vw,96px)}
+.footer{border-color:#39272A;color:#9E918D}.footer a{color:#FF454C}
+.palette-backdrop{background:rgba(4,3,4,.88);backdrop-filter:blur(22px)}
+.palette{background:#171214;border:1px solid #694047;color:#FFF4EF}
+.palette-search,.palette-label,.palette-foot{border-color:#3E2B2F;color:#B6AAA5}
+.command{color:#F3EAE6}.command:hover{background:#32171B;color:#FF666B}
+@keyframes redlinePulse{0%,100%{box-shadow:0 0 0 0 rgba(255,48,56,0)}50%{box-shadow:0 0 0 7px rgba(255,48,56,.08)}}
+@keyframes redlineScan{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes redlineFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+.brand-icon{animation:redlineFloat 5s ease-in-out infinite}
+.console:after{content:"";position:absolute;inset:-40% auto -40% -28%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,48,56,.13),transparent);animation:redlineScan 7s ease-in-out infinite;pointer-events:none}
+.kinetic-slide .slide-art{transition:filter .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.kinetic-slide:hover .slide-art{filter:saturate(1.3) contrast(1.05);transform:scale(.975)}
+.graph-pulses circle{filter:drop-shadow(0 0 6px #FF3038)}
+.signal-rack{position:relative;margin:22px 0 14px;padding:15px 16px 12px;border:1px solid #39272A;background:rgba(255,255,255,.018);overflow:hidden}
+.signal-rack:before{content:"VISUAL SIGNAL / INTERACTIVE";display:block;font:8px var(--mono);letter-spacing:.17em;color:#A98F8D;margin-bottom:12px}
+.signal-bars{height:52px;display:flex;align-items:center;gap:3px}
+.signal-bars i{display:block;flex:1;height:var(--h,18%);min-width:2px;background:linear-gradient(0deg,#8C171F,#FF454C);opacity:.82;transform-origin:center;transition:height .18s ease,opacity .2s}
+.signal-rack:hover .signal-bars i{opacity:1}
+.signal-rack-controls{display:flex;gap:14px;margin-top:13px;flex-wrap:wrap}
+.signal-control{display:flex;align-items:center;gap:7px;color:#BBAEAA;font:8px var(--mono);letter-spacing:.1em;flex:1;min-width:110px}
+.signal-control input{width:100%;accent-color:#FF3038;cursor:ew-resize}
+.signal-control output{color:#FF666B;min-width:20px;text-align:right}
+.signal-rack .signal-note{font:8px var(--mono);color:#776B69;margin-top:9px}
+.signal-rack:focus-within{border-color:#A94B52}
+@media(max-width:850px){.wrap{width:min(100% - 36px,740px)}.hero{min-height:auto;padding:72px 0 64px;gap:34px}.console{transform:none}.section{padding:78px 0}.kinetic-slide{flex-basis:84vw}#contact{padding:42px 26px}}
+@media(max-width:600px){.wrap{width:calc(100% - 30px)}h1{font-size:clamp(49px,13.5vw,78px)}.hero-copy{font-size:15px}.hero-meta{gap:10px;flex-wrap:wrap}.kinetic-stage{border-radius:3px}.kinetic-track{padding-inline:6vw}.kinetic-slide{flex-basis:88vw;transform:none!important}.kinetic-slide.is-active{transform:scale(1)!important}.section-title{font-size:43px}#contact{padding:32px 20px}.signal-rack{margin-inline:0}.signal-control{min-width:90px}}
+@media(prefers-reduced-motion:reduce){.brand-icon,.console:after{animation:none!important}.kinetic-slide,.console,.btn{transition:none!important}html{scroll-behavior:auto}}
 
 </style>
 </head>
 <body>
 <div class="topline" id="topline"></div>
-<header class="wrap"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><g class="brand-orbit" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M14 34A16 16 0 0 1 34 14"/><path d="M34 14A16 16 0 0 1 14 34"/></g><circle cx="24" cy="24" r="5.5" stroke="currentColor" stroke-width="2.7"/><circle cx="34" cy="14" r="3.1" fill="#222522" stroke="currentColor" stroke-width="2.7"/><circle cx="14" cy="34" r="3.1" fill="#222522" stroke="currentColor" stroke-width="2.7"/></svg></span><span>MS <small class="brand-sub">/ SIGNAL LAB</small></span></a>
+<header class="wrap"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><g class="brand-orbit" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M14 34A16 16 0 0 1 34 14"/><path d="M34 14A16 16 0 0 1 14 34"/></g><circle cx="24" cy="24" r="5.5" stroke="currentColor" stroke-width="2.7"/><circle cx="34" cy="14" r="3.1" fill="#222522" stroke="currentColor" stroke-width="2.7"/><circle cx="14" cy="34" r="3.1" fill="#222522" stroke="currentColor" stroke-width="2.7"/></svg></span><span>MS <small class="brand-sub">/ REDLINE</small></span></a>
 <nav id="nav"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#stack">Toolbox</a><a href="#contact">Contact</a></nav>
 <div class="header-right"><span class="status"><i></i> Building & learning</span><button class="kbd" id="openPalette" aria-label="Open command menu">⌘ K</button><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></div></header>
 <main id="top">
 <section class="wrap hero"><div>
 <div class="eyebrow mono reveal">AI ENGINEERING / BACKEND SYSTEMS / 2027</div>
-<h1 class="reveal">Build systems.<br>Make signals<br><span>mean something.</span></h1>
-<p class="hero-copy reveal delay1">I’m <strong>Gowtham M S</strong> — a computer science student exploring AI engineering and backend systems. I turn messy inputs into useful signals: software that can be inspected, tested and improved.</p>
+<h1 class="reveal">Ideas in motion.<br>Systems with<br><span>a pulse.</span></h1>
+<p class="hero-copy reveal delay1">I’m <strong>Gowtham M S</strong>, a computer science student building at the intersection of AI engineering and backend systems. I like turning complex workflows into software you can inspect, challenge and trust.</p>
 <div class="actions reveal delay2"><a class="btn primary" href="#work">Explore selected work <span class="arr">↘</span></a><a class="btn" href="https://github.com/Gowtham232004" target="_blank" rel="noreferrer">GitHub profile <span class="arr">↗</span></a></div>
 <div class="hero-meta mono reveal delay2"><span><b>01</b> Builder mindset</span><span><b>02</b> Evidence first</span><span><b>03</b> Systems thinking</span></div>
 </div>
-<div class="console reveal delay1" aria-label="Animated terminal-style project summary"><canvas class="orbital-canvas" id="orbitalStage" aria-hidden="true"></canvas><div class="console-head"><span class="mono">ms / signal-lab.log</span><div class="dots"><i></i><i></i><i></i></div></div><div class="console-body"><div class="console-title"><span>SIGNAL LAB / LIVE FEED</span><span>LOCAL ENVIRONMENT</span></div>
+<div class="console reveal delay1" aria-label="Animated terminal-style project summary"><canvas class="orbital-canvas" id="orbitalStage" aria-hidden="true"></canvas><div class="console-head"><span class="mono">ms / redline.console</span><div class="dots"><i></i><i></i><i></i></div></div><div class="console-body"><div class="console-title"><span>REDLINE / SYSTEM TRACE</span><span>LOCAL ENVIRONMENT</span></div>
 <div class="terminal-line"><span class="prompt">➜</span><span class="cmd">focus --current</span></div><div class="terminal-output">AI engineering <strong>+</strong> backend systems</div>
 <div class="terminal-line"><span class="prompt">➜</span><span class="cmd">inspect ./selected-work</span></div><div class="terminal-output">[ok] skillproof / repository-grounded evaluation<br>[ok] github-auditor / commit-pattern analysis<br>[ok] netsentinel / network operations lab</div>
-<div class="terminal-line"><span class="prompt">➜</span><span class="cmd">principle --show</span></div><div class="terminal-output">evidence over adjectives.<br>systems over isolated features.<br><span style="color:#d68b6b">// trust the trace, not the hype.</span></div>
-<div class="console-bottom"><span>STATUS <b>ITERATING</b></span><span>READY <i class="cursor-block"></i></span></div></div></div>
+<div class="terminal-line"><span class="prompt">➜</span><span class="cmd">principle --show</span></div><div class="terminal-output">evidence over adjectives.<br>systems over isolated features.<br><span style="color:#d68b6b">// make the invisible, visible.</span></div>
+<div class="signal-rack" aria-label="Interactive visual signal mixer">
+<div class="signal-bars" id="signalBars" aria-hidden="true"><i style="--h:21%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:35%"></i><i style="--h:15%"></i><i style="--h:32%"></i><i style="--h:12%"></i><i style="--h:29%"></i><i style="--h:46%"></i><i style="--h:26%"></i><i style="--h:43%"></i><i style="--h:23%"></i><i style="--h:40%"></i><i style="--h:20%"></i><i style="--h:37%"></i><i style="--h:17%"></i><i style="--h:34%"></i><i style="--h:14%"></i><i style="--h:31%"></i><i style="--h:48%"></i><i style="--h:28%"></i><i style="--h:45%"></i><i style="--h:25%"></i><i style="--h:42%"></i><i style="--h:22%"></i><i style="--h:39%"></i><i style="--h:19%"></i><i style="--h:36%"></i><i style="--h:16%"></i><i style="--h:33%"></i><i style="--h:13%"></i><i style="--h:30%"></i><i style="--h:47%"></i><i style="--h:27%"></i><i style="--h:44%"></i><i style="--h:24%"></i><i style="--h:41%"></i><i style="--h:21%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:35%"></i><i style="--h:15%"></i></div>
+<div class="signal-rack-controls">
+<label class="signal-control">MODEL <input type="range" min="0" max="100" value="68" data-signal="model"><output>68</output></label>
+<label class="signal-control">DATA <input type="range" min="0" max="100" value="82" data-signal="data"><output>82</output></label>
+<label class="signal-control">SYSTEM <input type="range" min="0" max="100" value="54" data-signal="system"><output>54</output></label>
+</div><div class="signal-note">VISUAL CONTROLS · NOT PERFORMANCE METRICS</div></div><div class="console-bottom"><span>STATUS <b>ITERATING</b></span><span>READY <i class="cursor-block"></i></span></div></div></div>
 </section>
 <div class="ticker"><div class="ticker-track"><div class="ticker-set"><span class="ticker-item">JAVA <i>✳</i></span><span class="ticker-item">PYTHON <i>✳</i></span><span class="ticker-item">SPRING BOOT <i>✳</i></span><span class="ticker-item">FASTAPI <i>✳</i></span><span class="ticker-item">REACT / NEXT.JS <i>✳</i></span><span class="ticker-item">TYPESCRIPT <i>✳</i></span><span class="ticker-item">DOCKER <i>✳</i></span><span class="ticker-item">POSTGRESQL <i>✳</i></span><span class="ticker-item">LLM APPLICATIONS <i>✳</i></span></div><div class="ticker-set" aria-hidden="true"><span class="ticker-item">JAVA <i>✳</i></span><span class="ticker-item">PYTHON <i>✳</i></span><span class="ticker-item">SPRING BOOT <i>✳</i></span><span class="ticker-item">FASTAPI <i>✳</i></span><span class="ticker-item">REACT / NEXT.JS <i>✳</i></span><span class="ticker-item">TYPESCRIPT <i>✳</i></span><span class="ticker-item">DOCKER <i>✳</i></span><span class="ticker-item">POSTGRESQL <i>✳</i></span><span class="ticker-item">LLM APPLICATIONS <i>✳</i></span></div></div></div>
 <section class="wrap section" id="work"><div class="section-head reveal"><div><div class="section-label mono">01 / SELECTED WORK</div><h2 class="section-title">Built to be explored.</h2></div><p class="section-note">A few systems and experiments. Each project links to its source so you can inspect the implementation.</p></div>
@@ -288,6 +286,61 @@ if(canvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
      slide.style.setProperty('--tilt-y',(x*5)+'deg');
    });
    slide.addEventListener('pointerleave',()=>{slide.style.removeProperty('--tilt-x');slide.style.removeProperty('--tilt-y')});
+ });
+})();
+</script><script>
+(()=> {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const bars=[...document.querySelectorAll('#signalBars i')];
+ const controls=[...document.querySelectorAll('[data-signal]')];
+ let values={model:68,data:82,system:54},tick=0,raf=0;
+ const render=()=>{
+   tick+=.055;
+   const energy=(values.model*.34+values.data*.33+values.system*.33)/100;
+   bars.forEach((bar,i)=>{
+     const wave=(Math.sin(tick+i*.42)+Math.cos(tick*.63+i*.17))*.5;
+     const h=Math.max(5,Math.min(98,10+energy*43+(wave+1)*18+(i%7===0?10:0)));
+     bar.style.height=h+'%';
+   });
+   raf=requestAnimationFrame(render);
+ };
+ controls.forEach(input=>{
+   input.addEventListener('input',()=>{
+     values[input.dataset.signal]=Number(input.value);
+     input.nextElementSibling.value=input.value;
+     input.nextElementSibling.textContent=input.value;
+   });
+ });
+ if(bars.length&&!reduced)render();
+ else bars.forEach((b,i)=>b.style.height=(15+(i*13)%60)+'%');
+ // Scroll progress as a fine red rail, without hijacking native scrolling.
+ const rail=document.getElementById('topline');
+ let scheduled=false;
+ window.addEventListener('scroll',()=>{
+   if(scheduled)return;scheduled=true;
+   requestAnimationFrame(()=>{
+     const max=document.documentElement.scrollHeight-innerHeight;
+     rail.style.transformOrigin='left';
+     rail.style.transform='scaleX('+ (max>0?scrollY/max:0) +')';
+     scheduled=false;
+   });
+ },{passive:true});
+ // Small pointer parallax on the terminal; disabled for touch and reduced motion.
+ const hero=document.querySelector('.hero'),panel=document.querySelector('.console');
+ if(hero&&panel&&!reduced&&matchMedia('(pointer:fine)').matches){
+   hero.addEventListener('pointermove',e=>{
+     const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     panel.style.transform='perspective(1200px) rotateY('+(-4+x*7)+'deg) rotateX('+(1-y*4)+'deg) translateY(-2px)';
+   });
+   hero.addEventListener('pointerleave',()=>panel.style.removeProperty('transform'));
+ }
+ document.querySelectorAll('.kinetic-slide').forEach(slide=>{
+   slide.addEventListener('pointermove',e=>{
+     if(reduced||!matchMedia('(pointer:fine)').matches)return;
+     const r=slide.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     slide.style.transform='perspective(900px) rotateX('+(-y*4)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)';
+   });
+   slide.addEventListener('pointerleave',()=>slide.style.removeProperty('transform'));
  });
 })();
 </script></body></html>
