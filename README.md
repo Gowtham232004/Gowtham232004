@@ -1,6 +1,7 @@
 <div align="center">
   <img src="banner.svg" alt="Gowtham M S — AI engineering and backend systems. Animated terminal showing real work across project repositories." width="100%" />
 
+[![Portfolio](https://img.shields.io/badge/EXPLORE-INTERACTIVE_PORTFOLIO-d7ff64?style=for-the-badge&labelColor=10110e)](https://gowtham232004.github.io/Gowtham232004/)
 [![GitHub](https://img.shields.io/badge/GITHUB-Gowtham232004-19d3c5?style=for-the-badge&labelColor=0b1a24&logo=github&logoColor=white)](https://github.com/Gowtham232004)
 [![SkillProof](https://img.shields.io/badge/FLAGSHIP-SkillProof-19d3c5?style=for-the-badge&labelColor=0b1a24)](https://github.com/Gowtham232004/Skill_Proof)
 [![GitHub Auditor](https://img.shields.io/badge/PROJECT-GitHub_Auditor-19d3c5?style=for-the-badge&labelColor=0b1a24)](https://github.com/Gowtham232004/github-auditor)
