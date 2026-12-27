@@ -1,10 +1,10 @@
 <div align="center">
   <img src="banner.svg" alt="Gowtham M S — AI engineering and backend systems. Animated terminal showing real work across project repositories." width="100%" />
 
-[![Portfolio](https://img.shields.io/badge/EXPLORE-PORTFOLIO-FF3038?style=for-the-badge&labelColor=09090B)](https://gowtham232004.github.io/Gowtham232004/)
-[![GitHub](https://img.shields.io/badge/GITHUB-Gowtham232004-FF3038?style=for-the-badge&labelColor=09090B&logo=github&logoColor=white)](https://github.com/Gowtham232004)
-[![SkillProof](https://img.shields.io/badge/FLAGSHIP-SkillProof-FF3038?style=for-the-badge&labelColor=09090B)](https://github.com/Gowtham232004/Skill_Proof)
-[![GitHub Auditor](https://img.shields.io/badge/PROJECT-GitHub_Auditor-FF3038?style=for-the-badge&labelColor=09090B)](https://github.com/Gowtham232004/github-auditor)
+[![Portfolio](https://img.shields.io/badge/EXPLORE-PORTFOLIO-5B7CFF?style=for-the-badge&labelColor=0A1020)](https://gowtham232004.github.io/Gowtham232004/)
+[![GitHub](https://img.shields.io/badge/GITHUB-Gowtham232004-5B7CFF?style=for-the-badge&labelColor=0A1020&logo=github&logoColor=white)](https://github.com/Gowtham232004)
+[![SkillProof](https://img.shields.io/badge/FLAGSHIP-SkillProof-5B7CFF?style=for-the-badge&labelColor=0A1020)](https://github.com/Gowtham232004/Skill_Proof)
+[![GitHub Auditor](https://img.shields.io/badge/PROJECT-GitHub_Auditor-5B7CFF?style=for-the-badge&labelColor=0A1020)](https://github.com/Gowtham232004/github-auditor)
 
 <!--START_STATS-->
 **6** original repositories · **11** languages · **1,280 KB** of code · refreshed `26 Dec 2026` (UTC)
