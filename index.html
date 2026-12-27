@@ -136,6 +136,29 @@ h1{font-size:clamp(54px,6.2vw,92px);line-height:.98;letter-spacing:-.075em;overf
 @media(max-width:620px){.hero{padding:42px 0 34px;gap:24px}.stage{height:300px;width:100%;margin:0;border-radius:19px}.stage:after{inset:8px;border-radius:13px}#hero3d{inset:7%;width:86%;height:86%}.stage-label{top:6%;left:6%;font-size:7px}.stage-label b{font-size:7px}.stage-coord{right:6%;bottom:6%;font-size:7px}.orbit-caption{left:6%;bottom:6%;font-size:7px;padding:7px 9px;max-width:150px}}
 @media(prefers-reduced-motion:reduce){.work-list .work-item,.work-stage,.principles .principle,.skill-atlas .skill-node,.stack-list .stack-row,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}}
 
+
+/* MS Paint Signal — hero interaction layer */
+.stage{height:clamp(390px,43vw,540px);overflow:hidden;isolation:isolate;border:1px solid rgba(137,169,222,.18);border-radius:28px;background:radial-gradient(ellipse at 50% 48%,rgba(71,108,192,.22),transparent 58%),linear-gradient(145deg,#101d35 0%,#0a1223 100%);box-shadow:inset 0 0 90px rgba(91,124,255,.08),0 28px 90px rgba(0,0,0,.22);cursor:crosshair}
+.stage:after{content:"";position:absolute;inset:12px;border:1px solid rgba(185,232,255,.1);border-radius:19px;pointer-events:none;z-index:4}
+#hero3d{inset:0;width:100%;height:100%;z-index:2;display:block}
+.stage-grid{inset:8%;opacity:.42}
+.stage-halo{width:260px;height:260px;background:radial-gradient(circle,rgba(91,124,255,.25),rgba(185,232,255,.06) 50%,transparent 72%);filter:blur(20px)}
+.stage-label{top:7%;left:7%;z-index:5}.stage-coord{right:7%;bottom:7%;z-index:5}
+.orbit-caption{left:7%;bottom:18%;z-index:5;max-width:210px}
+.stage-copy{position:absolute;z-index:5;right:7%;top:34%;width:min(48%,250px);display:grid;gap:10px;text-align:right;pointer-events:none}
+.stage-copy-kicker{font:8px var(--mono);letter-spacing:.16em;color:#8fa4c7}
+.stage-copy strong{font:600 clamp(18px,2.2vw,27px)/1.05 var(--display);letter-spacing:-.055em;color:#edf3ff;text-wrap:balance;transition:opacity .22s,transform .22s}
+.stage-copy>span:last-child{font:10px/1.65 var(--mono);color:#9fb1d0}
+.stage-replay{position:absolute;z-index:7;right:7%;bottom:7%;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(185,232,255,.22);border-radius:99px;background:rgba(8,16,31,.68);color:#d7ff6b;font:10px var(--mono);cursor:pointer;backdrop-filter:blur(12px)}
+.stage-replay span{color:#b5c5df;font-size:8px;letter-spacing:.1em}
+.stage.is-burst .stage-copy strong{animation:signalText .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes signalText{0%{opacity:0;transform:translateY(12px);filter:blur(8px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.stage.is-burst:before{content:"";position:absolute;z-index:3;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#d7ff6b;box-shadow:0 0 45px 22px rgba(215,255,107,.28);transform:translate(-50%,-50%) scale(0);animation:paintFlash .8s ease-out forwards;pointer-events:none}
+@keyframes paintFlash{15%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(28);opacity:0}}
+@media(max-width:1000px){.stage{height:clamp(370px,62vw,470px);max-width:760px}.stage-copy{top:35%;width:42%}}
+@media(max-width:620px){.stage{height:340px;border-radius:20px}.stage:after{inset:8px;border-radius:13px}.stage-copy{top:34%;right:6%;width:44%;gap:7px}.stage-copy strong{font-size:18px}.stage-copy>span:last-child{font-size:8px}.stage-copy-kicker{font-size:7px}.stage-label{top:6%;left:6%;font-size:7px}.stage-coord{right:6%;bottom:6%;font-size:7px}.orbit-caption{left:6%;bottom:19%;font-size:7px;max-width:150px;padding:7px 9px}.stage-replay{right:6%;bottom:6%;padding:7px 8px}.stage-replay span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.stage.is-burst:before,.stage.is-burst .stage-copy strong{animation:none}}
+
 </style>
 </head>
 <body>
@@ -154,7 +177,7 @@ h1{font-size:clamp(54px,6.2vw,92px);line-height:.98;letter-spacing:-.075em;overf
 <div class="hero-actions"><a class="btn primary" href="#work">Explore the work <span class="arrow">↘</span></a><a class="btn" href="https://github.com/Gowtham232004" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
 <div class="hero-meta mono"><span><b>01</b> REPOSITORY-GROUNDED AI</span><span><b>02</b> BACKEND SYSTEMS</span><span><b>03</b> EVIDENCE-LED BUILDS</span></div>
 </div>
-<div class="stage" id="heroStage"><div class="stage-grid"></div><div class="stage-halo"></div><canvas id="hero3d" aria-label="Animated 3D signal sculpture"></canvas><div class="stage-label">FIG. 01 / SIGNAL OBJECT<b>LIVE FIELD · POINTER RESPONSIVE</b></div><div class="orbit-caption">INPUT <b>→</b> CONTEXT <b>→</b> DECISION<br>AN INTERACTIVE STUDY IN SYSTEMS</div><div class="stage-coord">MS / 001<strong>ENGINEERING IN MOTION</strong>01—26</div></div>
+<div class="stage" id="heroStage"><div class="stage-grid"></div><div class="stage-halo"></div><canvas id="hero3d" aria-label="Animated 3D signal sculpture"></canvas><div class="stage-label">FIG. 01 / SIGNAL OBJECT<b>LIVE FIELD · POINTER RESPONSIVE</b></div><div class="orbit-caption">INPUT <b>→</b> CONTEXT <b>→</b> DECISION<br>AN INTERACTIVE STUDY IN SYSTEMS</div><div class="stage-coord">MS / 001<strong>ENGINEERING IN MOTION</strong>01—26</div><div class="stage-copy" aria-live="polite"><span class="stage-copy-kicker">SCROLL-RESPONSIVE SIGNAL / MS-01</span><strong id="heroDynamicLabel">AI WITH EVIDENCE</strong><span id="heroDynamicHint">Repository context → targeted questions → evaluated output</span></div><button class="stage-replay" type="button" aria-label="Replay paint burst">↻ <span>REPLAY THE SIGNAL</span></button></div>
 </section>
 <div class="ticker" aria-label="Technologies"><div class="ticker-track"><div class="ticker-set"><span class="ticker-item">JAVA<i>✳</i></span><span class="ticker-item">SPRING BOOT<i>✳</i></span><span class="ticker-item">PYTHON<i>✳</i></span><span class="ticker-item">FASTAPI<i>✳</i></span><span class="ticker-item">TYPESCRIPT<i>✳</i></span><span class="ticker-item">REACT<i>✳</i></span><span class="ticker-item">POSTGRESQL<i>✳</i></span><span class="ticker-item">DOCKER<i>✳</i></span><span class="ticker-item">LLM EVALUATION<i>✳</i></span></div><div class="ticker-set" aria-hidden="true"><span class="ticker-item">JAVA<i>✳</i></span><span class="ticker-item">SPRING BOOT<i>✳</i></span><span class="ticker-item">PYTHON<i>✳</i></span><span class="ticker-item">FASTAPI<i>✳</i></span><span class="ticker-item">TYPESCRIPT<i>✳</i></span><span class="ticker-item">REACT<i>✳</i></span><span class="ticker-item">POSTGRESQL<i>✳</i></span><span class="ticker-item">DOCKER<i>✳</i></span><span class="ticker-item">LLM EVALUATION<i>✳</i></span></div></div></div>
 <section class="wrap section" id="work">
@@ -232,36 +255,66 @@ document.getElementById('workStage').addEventListener('pointermove',e=>{const r=
 </script>
 <script type="module">
 const canvas=document.getElementById('hero3d');
-if(canvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const host=document.getElementById('heroStage');
+const label=document.getElementById('heroDynamicLabel');
+const hint=document.getElementById('heroDynamicHint');
+if(canvas&&host){
  try{
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-  const host=canvas.parentElement,scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,8.6);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,1,.1,80);camera.position.set(0,0,7.6);
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);
-  const sculpture=new THREE.Group();scene.add(sculpture);
-  const makeStroke=(points,radius,material)=>{const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,120,radius,14,false),material);sculpture.add(mesh);return mesh};
-  const blue=new THREE.MeshPhysicalMaterial({color:0x668cff,metalness:.62,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
-  const ice=new THREE.MeshPhysicalMaterial({color:0xb9e8ff,metalness:.42,roughness:.18,clearcoat:1});
-  const lime=new THREE.MeshPhysicalMaterial({color:0xd7ff6b,metalness:.3,roughness:.24,clearcoat:.9});
-  // A bespoke continuous MS ribbon: two sculpted strokes, not a stock orbit/ring composition.
-  makeStroke([[-1.45,-1.0,0],[-1.25,.88,.1],[-.92,.34,.28],[-.35,-.42,-.08],[.02,.86,.12],[.42,-.95,0]],.105,blue);
-  makeStroke([[.35,.78,-.18],[.88,1.02,-.05],[1.42,.72,.1],[1.18,.16,.22],[.55,-.08,-.12],[.4,-.58,.05],[.92,-1.0,.16],[1.48,-.72,0]],.09,ice);
-  const core=new THREE.Mesh(new THREE.OctahedronGeometry(.25,2),new THREE.MeshPhysicalMaterial({color:0xd7ff6b,metalness:.2,roughness:.12,emissive:0x536b16,emissiveIntensity:.3}));core.position.set(0,0,.25);sculpture.add(core);
-  // Three shallow framed planes create depth without particles escaping a surrounding ring.
-  const frameMat=new THREE.LineBasicMaterial({color:0x8caeff,transparent:true,opacity:.24});
-  [-.52,0,.52].forEach((z,i)=>{const shape=new THREE.Shape();shape.moveTo(-1.72,-1.22);shape.lineTo(1.72,-1.22);shape.lineTo(1.72,1.22);shape.lineTo(-1.72,1.22);shape.closePath();const geo=new THREE.BufferGeometry().setFromPoints([...shape.getPoints(64).map(p=>new THREE.Vector3(p.x,p.y,z))]);sculpture.add(new THREE.LineLoop(geo,frameMat));});
-  const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,12,12),lime);bead.position.set(1.58,.96,.2);sculpture.add(bead);
-  scene.add(new THREE.AmbientLight(0xffffff,.9));const light=new THREE.PointLight(0x91b5ff,24,12);light.position.set(2,3,4);scene.add(light);const light2=new THREE.PointLight(0xd7ff6b,8,9);light2.position.set(-3,-2,2);scene.add(light2);
-  let px=0,py=0,visible=!document.hidden,raf=0,reduce=false;
+  const world=new THREE.Group();scene.add(world);
+  const ambient=new THREE.AmbientLight(0xffffff,1.1);scene.add(ambient);
+  const key=new THREE.PointLight(0x8ebaff,36,18);key.position.set(2.8,2.7,4);scene.add(key);
+  const rim=new THREE.PointLight(0xd7ff6b,19,15);rim.position.set(-3,-2,2);scene.add(rim);
+  // A liquid glass paint-drop with animated vertex displacement.
+  const blobGeo=new THREE.IcosahedronGeometry(1.03,7);
+  const blobMat=new THREE.ShaderMaterial({transparent:true,uniforms:{uTime:{value:0},uOpacity:{value:1}},vertexShader:`
+   varying vec3 vN; varying vec3 vP; uniform float uTime;
+   void main(){vec3 p=position;float n=sin(p.x*4.0+uTime*1.2)*cos(p.y*3.4-uTime)*0.075+sin(p.z*5.0+uTime*.7)*.045;p+=normal*n;vN=normalize(normalMatrix*normal);vP=(modelViewMatrix*vec4(p,1.0)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}
+  `,fragmentShader:`
+   varying vec3 vN; varying vec3 vP; uniform float uOpacity;
+   void main(){vec3 N=normalize(vN);vec3 V=normalize(-vP);float fres=pow(1.0-max(dot(N,V),0.0),2.4);float light=max(dot(N,normalize(vec3(.4,.8,1.0))),0.0);vec3 col=mix(vec3(.20,.34,.85),vec3(.72,.91,1.0),fres);col=mix(col,vec3(.84,1.0,.42),smoothstep(.55,.98,fres)*.48);col+=light*.10;gl_FragColor=vec4(col,(.78+fres*.2)*uOpacity);}
+  `,side:THREE.DoubleSide});
+  const blob=new THREE.Mesh(blobGeo,blobMat);world.add(blob);
+  // Paint droplets orbit the centre, then become the MS wordmark.
+  const dropGeo=new THREE.SphereGeometry(.045,12,12);
+  const drops=[];
+  for(let i=0;i<11;i++){const m=new THREE.Mesh(dropGeo,new THREE.MeshPhysicalMaterial({color:i%3===0?0xd7ff6b:(i%2?0xb9e8ff:0x668cff),metalness:.2,roughness:.17,clearcoat:1}));world.add(m);drops.push(m);}
+  const textCanvas=document.createElement('canvas');textCanvas.width=900;textCanvas.height=440;
+  const ctx=textCanvas.getContext('2d');ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 310px Arial';ctx.fillText('MS',450,222);
+  const pixels=ctx.getImageData(0,0,900,440).data;const targets=[];
+  for(let y=35;y<410;y+=7)for(let x=45;x<855;x+=7){if(pixels[(y*900+x)*4+3]>100)targets.push([(x/900-.5)*3.55,(.5-y/440)*1.72,(Math.random()-.5)*.18]);}
+  // Deterministic distribution keeps the particle logo stable between visits.
+  let seed=23;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+  const count=Math.min(targets.length,1250),positions=new Float32Array(count*3),from=new Float32Array(count*3),to=new Float32Array(count*3),colors=new Float32Array(count*3);
+  for(let i=0;i<count;i++){const t=targets[Math.floor(i*targets.length/count)];to.set(t,i*3);const a=rnd()*Math.PI*2,z=rnd()*2-1,r=.24+rnd()*.9;from.set([Math.cos(a)*r,Math.sin(a)*r,z*.8],i*3);positions.set(from.slice(i*3,i*3+3),i*3);const c=i%7===0?[.84,1,.42]:i%3===0?[.42,.58,1]:[.68,.87,1];colors.set(c,i*3);}
+  const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));particleGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  const particleMat=new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.98,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+  const particles=new THREE.Points(particleGeo,particleMat);particles.visible=false;world.add(particles);
   const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
   new ResizeObserver(resize).observe(host);resize();
-  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5});
-  host.addEventListener('pointerleave',()=>{px=0;py=0});
+  let pointerX=0,pointerY=0,scrollP=0,burstAt=performance.now(),manualBurst=0,raf=0,visible=!document.hidden;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const smooth=v=>v*v*(3-2*v);
+  const copy=[['AI WITH EVIDENCE','Repository context → targeted questions → evaluated output'],['BACKEND SYSTEMS','APIs → persistence → authentication → reliable workflows'],['NETWORK INTELLIGENCE','Topology → incident signals → evidence-led recovery']];
+  const setCopy=p=>{const i=Math.min(2,Math.floor(p*3));if(label&&label.dataset.index!==String(i)){label.dataset.index=String(i);label.textContent=copy[i][0];if(hint)hint.textContent=copy[i][1];}};
+  const onScroll=()=>{const r=host.getBoundingClientRect();scrollP=clamp((innerHeight*.88-r.top)/(innerHeight*.95),0,1);setCopy(scrollP);};addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const burst=()=>{manualBurst=performance.now();host.classList.remove('is-burst');void host.offsetWidth;host.classList.add('is-burst');if(hint)hint.textContent='SIGNAL RELEASED · SCROLL TO EXPLORE';};host.querySelector('.stage-replay')?.addEventListener('click',e=>{e.stopPropagation();burst()});host.addEventListener('click',e=>{if(!e.target.closest('.stage-replay'))burst()});
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;});
+  host.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0});
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)animate()});
-  function animate(){if(!visible||raf)return;const frame=()=>{raf=0;if(!visible)return;const t=performance.now()*.00022;sculpture.rotation.y+=(px*.18+Math.sin(t)*.055-sculpture.rotation.y)*.035;sculpture.rotation.x+=(py*.12+Math.cos(t*.7)*.035-sculpture.rotation.x)*.035;sculpture.rotation.z=Math.sin(t*.45)*.025;core.rotation.x=t*.5;core.rotation.y=t*.7;bead.position.set(1.58+Math.sin(t)*.07,.96+Math.cos(t*1.3)*.06,.2);renderer.render(scene,camera);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+  function animate(){if(!visible||raf)return;const frame=()=>{raf=0;if(!visible)return;const now=performance.now(),elapsed=(now-burstAt)/1000,t=now*.00035;const intro=smooth(clamp(elapsed/2.0,0,1));const manual=manualBurst?1-smooth(clamp((now-manualBurst)/1200,0,1)):0;const progress=Math.max(intro,scrollP*.94,manual);
+   blobMat.uniforms.uTime.value=t;blobMat.uniforms.uOpacity.value=(1-smooth(clamp((elapsed-1.05)/.95,0,1)))*(1-scrollP*.9);
+   blob.scale.setScalar(1+Math.sin(t*2)*.045);blob.rotation.set(t*.13+pointerY*.12,t*.18+pointerX*.18,t*.08);
+   for(let i=0;i<drops.length;i++){const a=t*(.5+i*.035)+i*2.4;const rr=.95+Math.sin(t+i)*.12;drops[i].position.set(Math.cos(a)*rr,Math.sin(a*1.3)*.72,Math.sin(a)*.65);drops[i].scale.setScalar(.55+(.5+.5*Math.sin(t*2+i))*1.2);}
+   if(elapsed>1.0||scrollP>.02){particles.visible=true;const arr=particleGeo.attributes.position.array;const spread=scrollP*.9+manual*.55;for(let i=0;i<count;i++){const k=i*3,tx=to[k],ty=to[k+1],tz=to[k+2];const phase=(i%17)/17;const drift=Math.sin(t*1.4+i*.17)*.025;const targetX=tx+(tx/(1.8))*spread*(.45+phase);const targetY=ty+(ty/1.0)*spread*(.35+phase)+drift;const targetZ=tz+Math.sin(i*.21+t)*spread*.55;const p=smooth(intro);arr[k]=from[k]*(1-p)+targetX*p;arr[k+1]=from[k+1]*(1-p)+targetY*p;arr[k+2]=from[k+2]*(1-p)+targetZ*p;}particleGeo.attributes.position.needsUpdate=true;particleMat.opacity=.98-scrollP*.18;}
+   world.rotation.y+=(pointerX*.19+Math.sin(t)*.035-world.rotation.y)*.035;world.rotation.x+=(pointerY*.13+Math.cos(t*.8)*.025-world.rotation.x)*.035;world.scale.setScalar(1-scrollP*.10);
+   renderer.render(scene,camera);raf=requestAnimationFrame(frame);};raf=requestAnimationFrame(frame);}
   animate();
- }catch(e){canvas.hidden=true;console.info('3D fallback active',e)}
+ }catch(e){console.error('3D scene unavailable',e);host.classList.add('scene-fallback');}
 }
 </script>
 </body></html>
