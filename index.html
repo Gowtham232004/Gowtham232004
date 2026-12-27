@@ -293,23 +293,89 @@ body{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.paint-splash,.wipe-prompt span{animation:none!important}.paint-splash{opacity:.15;transform:translate(-50%,-50%) scale(.9)}}
 
-.ms-screen-intro{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;background:#081326;isolation:isolate}.ms-screen-intro.active{display:grid}.ms-screen-burst{position:absolute;width:42vmin;height:42vmin;min-width:230px;min-height:230px;max-width:560px;max-height:560px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.015) rotate(-20deg);opacity:0;filter:drop-shadow(0 0 38px #8db9ff66);animation:msScreenPaint 1.75s cubic-bezier(.12,.76,.2,1) .2s both}.ms-screen-burst svg{width:100%;height:100%;overflow:visible}.ms-screen-wordmark{z-index:2;display:grid;justify-items:center;gap:10px;text-align:center;animation:msScreenIdentity 2.25s ease both}.ms-screen-wordmark>span,.ms-screen-wordmark small{font:9px var(--mono);letter-spacing:.24em;color:#c1d2ec}.ms-screen-wordmark strong{font:800 clamp(120px,26vw,240px)/.78 var(--display);letter-spacing:-.11em;padding-right:.11em;color:#f3f7ff;text-shadow:0 0 55px #90baff55}.ms-screen-wordmark strong span{color:#d7ff6b}.ms-screen-wordmark small{color:#d7ff6b;font-size:8px}#msIntroSkip{position:absolute;z-index:4;right:22px;top:22px;padding:10px 14px;border:1px solid #7185a755;border-radius:99px;background:#0d1b32cc;color:#eaf2ff;font:9px var(--mono);letter-spacing:.12em}.ms-screen-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#263a5c}.ms-screen-progress i{display:block;width:100%;height:100%;background:#d7ff6b;transform:scaleX(0);transform-origin:left;animation:msIntroProgress 2.35s linear both}@keyframes msScreenPaint{0%{opacity:0;transform:translate(-50%,-50%) scale(.015) rotate(-20deg)}12%{opacity:1}48%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(12deg)}78%{opacity:.92;transform:translate(-50%,-50%) scale(3.2) rotate(29deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.8) rotate(40deg)}}@keyframes msScreenIdentity{0%,8%{opacity:0;transform:translateY(15px) scale(.9);filter:blur(9px)}20%{opacity:1;filter:blur(0)}72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1.06)}}@keyframes msIntroProgress{to{transform:scaleX(1)}}@media(max-width:620px){.ms-screen-burst{width:76vmin;height:76vmin;min-width:0;min-height:0}.ms-screen-wordmark strong{font-size:clamp(120px,34vw,190px)}#msIntroSkip{right:14px;top:14px}}@media(prefers-reduced-motion:reduce){.ms-screen-burst,.ms-screen-wordmark,.ms-screen-progress i{animation:none!important}.ms-screen-burst{opacity:.18;transform:translate(-50%,-50%) scale(1)}.ms-screen-wordmark{opacity:1}}</style>
+.ms-screen-intro{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;background:#081326;isolation:isolate}.ms-screen-intro.active{display:grid}.ms-screen-burst{position:absolute;width:42vmin;height:42vmin;min-width:230px;min-height:230px;max-width:560px;max-height:560px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.015) rotate(-20deg);opacity:0;filter:drop-shadow(0 0 38px #8db9ff66);animation:msScreenPaint 1.75s cubic-bezier(.12,.76,.2,1) .2s both}.ms-screen-burst svg{width:100%;height:100%;overflow:visible}.ms-screen-wordmark{z-index:2;display:grid;justify-items:center;gap:10px;text-align:center;animation:msScreenIdentity 2.25s ease both}.ms-screen-wordmark>span,.ms-screen-wordmark small{font:9px var(--mono);letter-spacing:.24em;color:#c1d2ec}.ms-screen-wordmark strong{font:800 clamp(120px,26vw,240px)/.78 var(--display);letter-spacing:-.11em;padding-right:.11em;color:#f3f7ff;text-shadow:0 0 55px #90baff55}.ms-screen-wordmark strong span{color:#d7ff6b}.ms-screen-wordmark small{color:#d7ff6b;font-size:8px}#msIntroSkip{position:absolute;z-index:4;right:22px;top:22px;padding:10px 14px;border:1px solid #7185a755;border-radius:99px;background:#0d1b32cc;color:#eaf2ff;font:9px var(--mono);letter-spacing:.12em}.ms-screen-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#263a5c}.ms-screen-progress i{display:block;width:100%;height:100%;background:#d7ff6b;transform:scaleX(0);transform-origin:left;animation:msIntroProgress 2.35s linear both}@keyframes msScreenPaint{0%{opacity:0;transform:translate(-50%,-50%) scale(.015) rotate(-20deg)}12%{opacity:1}48%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(12deg)}78%{opacity:.92;transform:translate(-50%,-50%) scale(3.2) rotate(29deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.8) rotate(40deg)}}@keyframes msScreenIdentity{0%,8%{opacity:0;transform:translateY(15px) scale(.9);filter:blur(9px)}20%{opacity:1;filter:blur(0)}72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1.06)}}@keyframes msIntroProgress{to{transform:scaleX(1)}}@media(max-width:620px){.ms-screen-burst{width:76vmin;height:76vmin;min-width:0;min-height:0}.ms-screen-wordmark strong{font-size:clamp(120px,34vw,190px)}#msIntroSkip{right:14px;top:14px}}@media(prefers-reduced-motion:reduce){.ms-screen-burst,.ms-screen-wordmark,.ms-screen-progress i{animation:none!important}.ms-screen-burst{opacity:.18;transform:translate(-50%,-50%) scale(1)}.ms-screen-wordmark{opacity:1}}
+/* KINETIC MS / dimensional identity system */
+:root{--bg:#090d16;--bg2:#111a2b;--panel:#121d30;--panel2:#182842;--ink:#f1f4f8;--muted:#9aa9bd;--line:#2b3b50;--blue:#7ca9ff;--ice:#a9f0ed;--acid:#d7ff70;--lav:#b8a5ff}
+body:before{background:radial-gradient(ellipse at 78% 18%,rgba(95,133,222,.19),transparent 34%),radial-gradient(ellipse at 12% 78%,rgba(77,197,187,.09),transparent 34%),linear-gradient(135deg,#090d16,#101a2a 56%,#090d16)}
+.brand-mark{width:46px;height:42px;border:1px solid rgba(169,240,237,.48);border-radius:12px;background:linear-gradient(145deg,#1b3047,#0b1422);display:flex;align-items:center;justify-content:center;gap:1px;box-shadow:0 7px 24px #0007,inset 0 1px #ffffff20;transform:rotate(-5deg)}
+.brand-mark b{font:800 16px/.9 var(--display);color:#eaf8f7;letter-spacing:-.12em}.brand-mark i{font:500 13px var(--mono);font-style:normal;color:var(--acid);margin:0 2px}
+.hero{grid-template-columns:minmax(0,.92fr) minmax(360px,1.08fr);gap:clamp(25px,4vw,66px)}
+.hero h1{letter-spacing:-.075em}
+.hero h1 .outline{display:block;font:500 clamp(12px,1.15vw,15px)/1.3 var(--mono);letter-spacing:.22em;color:var(--acid);-webkit-text-stroke:0;margin-top:22px}
+.signal-stage{height:clamp(430px,43vw,570px);min-height:430px;border-radius:30px;background:radial-gradient(ellipse at 50% 47%,#243b5b 0%,#111d30 42%,#0b1422 78%);border:1px solid #8ca9d333;box-shadow:inset 0 0 90px #5e87c51a,0 35px 90px #0005;isolation:isolate}
+.signal-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#b4d5ff09 49%,transparent 70%);pointer-events:none}
+.signal-stage:after{inset:10px;border-radius:22px;border-color:#b7d8ff16}
+.signal-art{position:absolute;inset:58px 10px 95px;display:grid;place-items:center;perspective:1050px;perspective-origin:50% 48%;overflow:visible}
+.kinetic-world{position:relative;width:min(100%,540px);height:100%;min-height:300px;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .22s ease-out;will-change:transform}
+.world-grid{position:absolute;inset:8% 7%;transform:rotateX(62deg) translateZ(-105px);background-image:linear-gradient(#9dc8e811 1px,transparent 1px),linear-gradient(90deg,#9dc8e811 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse,#000 20%,transparent 72%)}
+.core-shadow{position:absolute;left:50%;top:51%;width:245px;height:95px;transform:translate(-50%,-50%) rotateX(76deg) translateZ(-72px);border-radius:50%;background:#030812;filter:blur(20px);box-shadow:0 0 70px #75a9ff38}
+.core-shell{position:absolute;left:50%;top:49%;width:190px;height:190px;transform:translate(-50%,-50%) rotateX(-12deg) rotateY(-24deg) rotateZ(-8deg);transform-style:preserve-3d;animation:coreDrift 8s ease-in-out infinite}
+.core-face{position:absolute;inset:0;border-radius:34px;clip-path:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%);backface-visibility:hidden}
+.core-back{transform:translateZ(-23px) rotateY(180deg);background:linear-gradient(140deg,#172844,#0b1422);border:1px solid #b6d8ff66}
+.core-front{transform:translateZ(22px);background:linear-gradient(145deg,#30496a 0%,#192e4c 38%,#0d1728 100%);border:1px solid #c0e8ff9c;box-shadow:inset 0 1px 0 #fff6,inset 0 -25px 45px #050b16a8,0 0 55px #6c9dff38}
+.core-front:before{content:"";position:absolute;inset:9px;border:1px solid #b9e8ff45;border-radius:26px;clip-path:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%)}
+.core-edge{position:absolute;inset:0;border:1px solid #a9f0ed7a;border-radius:34px;clip-path:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%);transform:translateZ(-7px)}
+.edge-two{transform:translateZ(-15px);opacity:.4}
+.core-letter{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:0;transform:translateZ(29px);font:800 78px/.8 var(--display);letter-spacing:-.16em;padding-right:.16em;color:#f2fbff;text-shadow:1px 1px 0 #a8c9e8,2px 2px 0 #7698bd,3px 3px 0 #52739a,4px 4px 0 #344e70,5px 5px 0 #203a5b,0 0 22px #a4dcff99}
+.core-letter span:last-child{color:#d7ff70;text-shadow:1px 1px 0 #a4c44b,2px 2px 0 #77943b,3px 3px 0 #526a2b,4px 4px 0 #34471f,0 0 25px #d7ff7066}
+.core-glint{position:absolute;z-index:3;left:18%;top:13%;width:42%;height:18%;border-radius:50%;background:#e9f8ff30;filter:blur(13px);transform:translateZ(34px) rotate(-35deg)}
+.orbit{position:absolute;left:50%;top:49%;border:1px solid #a9f0ed55;border-radius:50%;transform-style:preserve-3d;pointer-events:none}
+.orbit-a{width:310px;height:130px;margin:-65px 0 0 -155px;transform:rotateX(69deg) rotateZ(-24deg);animation:orbitSpin 13s linear infinite}
+.orbit-b{width:370px;height:180px;margin:-90px 0 0 -185px;transform:rotateX(72deg) rotateZ(48deg);border-color:#8aaeff58;animation:orbitSpin 18s linear infinite reverse}
+.orbit-c{width:255px;height:255px;margin:-127px 0 0 -127px;border-color:#d7ff7038;transform:rotateY(72deg) rotateX(18deg);animation:orbitSpin 22s linear infinite}
+.orbit i{position:absolute;width:8px;height:8px;border-radius:50%;background:#d7ff70;box-shadow:0 0 18px #d7ff70;top:50%;left:-4px}
+.orbit i:nth-child(2){left:auto;right:12%;top:8%;width:5px;height:5px;background:#a9f0ed;box-shadow:0 0 14px #a9f0ed}
+.orbit i:nth-child(3){left:78%;top:auto;bottom:-4px;width:6px;height:6px;background:#9db8ff}
+.float-node{position:absolute;z-index:5;display:grid;gap:4px;min-width:130px;padding:11px 13px;border:1px solid #a9c9e344;border-radius:11px;background:linear-gradient(145deg,#1a2b43df,#0d1727e8);box-shadow:0 12px 32px #0005;backdrop-filter:blur(10px);transform:translateZ(60px);animation:nodeHover 5s ease-in-out infinite}
+.float-node small,.float-node span{font:7px var(--mono);letter-spacing:.12em;color:#91a9c7}
+.float-node b{font:600 14px var(--display);color:#f0f7ff;letter-spacing:.02em}
+.float-node b em{font-style:normal;color:var(--acid);float:right}
+.node-ai{left:2%;top:15%}.node-api{right:1%;top:21%;animation-delay:-1.8s}.node-cloud{left:10%;bottom:4%;animation-delay:-3.1s}
+.data-ribbon{position:absolute;z-index:4;left:50%;white-space:nowrap;font:8px var(--mono);letter-spacing:.18em;color:#9eb4d0;transform:translateX(-50%) translateZ(22px)}
+.ribbon-top{top:1%}.ribbon-bottom{bottom:0;color:#d7ff70}
+@keyframes coreDrift{0%,100%{transform:translate(-50%,-50%) rotateX(-12deg) rotateY(-24deg) rotateZ(-8deg)}50%{transform:translate(-50%,-53%) rotateX(-4deg) rotateY(22deg) rotateZ(4deg)}}
+@keyframes orbitSpin{to{rotate:0 0 1 360deg}}
+@keyframes nodeHover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.scene-caption{left:6%;bottom:22px;max-width:62%}.scene-controls{right:6%;bottom:30px}
+.scene-dot{width:7px;height:7px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.signal-stage{width:100%;height:440px;min-height:440px}.signal-art{inset:55px 0 92px}.kinetic-world{max-width:540px}}
+@media(max-width:620px){
+ .hero{padding-top:42px;padding-bottom:30px;gap:20px}
+ .hero h1{font-size:clamp(47px,13.8vw,70px);line-height:.98}
+ .hero h1 .outline{font-size:9px;letter-spacing:.16em;margin-top:14px}
+ .signal-stage{height:370px;min-height:370px;margin:0;border-radius:20px}
+ .signal-art{inset:45px -4px 86px;overflow:hidden}
+ .kinetic-world{min-height:250px;transform:scale(.83) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+ .core-shell{width:145px;height:145px}
+ .core-letter{font-size:61px}
+ .orbit-a{width:240px;height:100px;margin:-50px 0 0 -120px}
+ .orbit-b{width:285px;height:140px;margin:-70px 0 0 -142px}
+ .orbit-c{width:205px;height:205px;margin:-102px 0 0 -102px}
+ .float-node{min-width:103px;padding:8px 9px}
+ .float-node small,.float-node span{font-size:6px}
+ .float-node b{font-size:11px}
+ .node-ai{left:0;top:12%}.node-api{right:0;top:18%}.node-cloud{left:5%;bottom:3%}
+ .data-ribbon{font-size:6px;letter-spacing:.11em}
+ .scene-topline{font-size:7px;top:15px;left:15px;right:15px}
+ .scene-caption{left:5%;bottom:16px;max-width:70%}
+ .scene-caption strong{font-size:16px}.scene-caption p{font-size:7px}
+ .scene-controls{right:5%;bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){.core-shell,.orbit,.float-node{animation:none!important}.kinetic-world{transition:none}}
+</style>
 </head>
 <body>
 <div class="top-progress" id="progress"></div><div class="cursor-orb" id="cursor"></div>
 <header><div class="header-inner">
-<a class="brand" href="#top" aria-label="MS home"><span class="brand-mark" aria-label="MS"><svg viewBox="0 0 64 64" role="img" aria-label="MS"><path d="M7 49V15L21 35L32 15L44 35L57 15V49" fill="none" stroke="#D7FF6B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 47C40 53 50 51 54 45C59 36 49 34 44 32C37 29 40 22 48 22C52 22 55 24 57 27" fill="none" stroke="#B9E8FF" stroke-width="4" stroke-linecap="round"/></svg></span><span><span class="brand-name">MS / GOWTHAM</span><span class="brand-sub">AI · BACKEND · SYSTEMS</span></span></a>
+<a class="brand" href="#top" aria-label="MS home"><span class="brand-mark" aria-label="MS"><b>M</b><i>/</i><b>S</b></span><span><span class="brand-name">MS / GOWTHAM</span><span class="brand-sub">AI · BACKEND · SYSTEMS</span></span></a>
 <nav id="nav"><a href="#work">Selected work</a><a href="#method">Approach</a><a href="#skills">Skill map</a><a href="#stack">Toolkit</a><a href="#contact">Contact</a></nav>
 <div class="nav-right"><span class="availability"><i></i> OPEN TO OPPORTUNITIES</span><button class="menu" id="menu" aria-label="Open navigation">☰</button></div>
 </div></header>
-<div class="ms-screen-intro" id="msScreenIntro" aria-hidden="true">
-<div class="ms-screen-burst"><svg viewBox="0 0 1000 1000"><defs><radialGradient id="screenPaint"><stop stop-color="#F2F7FF"/><stop offset=".3" stop-color="#A8D9FF"/><stop offset=".7" stop-color="#7189FF"/><stop offset="1" stop-color="#D5F36B"/></radialGradient></defs><path fill="url(#screenPaint)" d="M501 18C551 54 566 119 626 108C697 95 732 143 697 205C667 258 727 278 798 261C883 240 931 301 861 363C806 411 840 454 920 493C1001 532 966 600 881 610C803 620 790 674 832 729C881 794 829 859 751 816C682 778 644 817 630 901C616 985 537 1005 503 920C472 842 421 839 359 891C292 947 222 902 267 826C304 761 270 715 191 731C105 747 68 677 142 623C203 578 190 528 113 491C34 453 57 380 145 387C221 393 251 350 221 280C187 201 248 153 312 212C369 264 421 238 430 153C438 76 465 -17 501 18Z"/><g fill="#DDF2FF"><circle cx="176" cy="190" r="21"/><circle cx="805" cy="182" r="15"/><circle cx="891" cy="745" r="24"/><circle cx="132" cy="790" r="17"/><circle cx="512" cy="68" r="11"/><circle cx="61" cy="493" r="12"/><circle cx="955" cy="480" r="10"/></g></svg></div>
-<div class="ms-screen-wordmark"><span>GOWTHAM M S</span><strong>MS<span>.</span></strong><small>AI · BACKEND · SYSTEMS</small></div>
-<button type="button" id="msIntroSkip">SKIP INTRO ↗</button><div class="ms-screen-progress"><i></i></div></div><main id="top">
+<main id="top">
 <section class="wrap hero" id="intro">
 <div class="hero-copy">
 <div class="eyebrow mono">INDEPENDENT ENGINEERING PORTFOLIO / 2026</div>
-<h1>Build systems<br><span class="line2">that think.</span><span class="outline">Build systems</span><br><span class="line2">that work.</span></h1>
+<h1>Ideas into<br><span class="line2">real systems.</span><span class="outline">AI · BACKEND · SYSTEMS</span></h1>
 <p class="hero-desc">I'm <strong>Gowtham M S</strong> — a computer science student building AI-backed products and dependable backend systems. I care about what happens <strong>after the demo</strong>: evidence, failure modes, security and the details that make software useful.</p>
 <div class="hero-actions"><a class="btn primary" href="#work">Explore the work <span class="arrow">↘</span></a><a class="btn" href="https://github.com/Gowtham232004" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
 <div class="hero-meta mono"><span><b>01</b> REPOSITORY-GROUNDED AI</span><span><b>02</b> BACKEND SYSTEMS</span><span><b>03</b> EVIDENCE-LED BUILDS</span></div>
@@ -317,24 +383,25 @@ body{overflow-x:clip}
 <div class="stage signal-stage" id="heroStage" aria-label="Interactive engineering signal illustration">
 <div class="stage-grid"></div><div class="stage-halo"></div>
 <div class="scene-topline"><span>MS / FIELD NOTES 001</span><span class="live-dot">SYSTEMS ONLINE</span></div>
-<div class="signal-art" id="signalArt">
-<svg viewBox="0 0 620 430" role="img" aria-label="A custom MS monogram connected to an AI and backend system map">
-<defs>
- <linearGradient id="msGrad" x1="80" y1="70" x2="540" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#B9E8FF"/><stop offset=".48" stop-color="#668CFF"/><stop offset="1" stop-color="#D7FF6B"/></linearGradient>
- <filter id="msGlow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g class="scene-gridlines" stroke="#7895C4" stroke-opacity=".15" stroke-width="1"><path d="M45 90H575M45 170H575M45 250H575M45 330H575"/><path d="M105 45V385M205 45V385M305 45V385M405 45V385M505 45V385"/></g>
-<g class="signal-wires" fill="none" stroke="url(#msGrad)" stroke-width="2"><path d="M310 210L150 105L85 105M310 210L470 105L535 105M310 210L150 315L85 315M310 210L470 315L535 315"/><path d="M150 105L150 170M470 105L470 170M150 315L150 250M470 315L470 250" stroke-dasharray="5 8"/></g>
-<g class="signal-nodes" font-family="monospace" font-size="11" text-anchor="middle">
- <g transform="translate(85 105)"><rect x="-48" y="-24" width="96" height="48" rx="9" fill="#142746" stroke="#668CFF"/><text y="4" fill="#DDEAFF">AI / RAG</text></g>
- <g transform="translate(535 105)"><rect x="-48" y="-24" width="96" height="48" rx="9" fill="#142746" stroke="#B9E8FF"/><text y="4" fill="#DDEAFF">API / JAVA</text></g>
- <g transform="translate(85 315)"><rect x="-48" y="-24" width="96" height="48" rx="9" fill="#142746" stroke="#B9E8FF"/><text y="4" fill="#DDEAFF">DATA</text></g>
- <g transform="translate(535 315)"><rect x="-48" y="-24" width="96" height="48" rx="9" fill="#142746" stroke="#D7FF6B"/><text y="4" fill="#DDEAFF">CLOUD</text></g>
-</g>
-<g class="ms-mark" filter="url(#msGlow)"><text x="310" y="245" text-anchor="middle" fill="url(#msGrad)" font-family="Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="-12">MS</text></g>
-<circle class="pulse-ring" cx="310" cy="210" r="118" fill="none" stroke="#B9E8FF" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 10"/>
-<circle class="signal-core" cx="310" cy="210" r="5" fill="#D7FF6B"/>
-</svg>
+<div class="signal-art" id="signalArt" aria-label="Interactive three-dimensional MS kinetic system sculpture">
+<div class="kinetic-world" id="kineticWorld">
+ <div class="world-grid"></div>
+ <div class="orbit orbit-a"><i></i><i></i><i></i></div>
+ <div class="orbit orbit-b"><i></i><i></i></div>
+ <div class="orbit orbit-c"><i></i></div>
+ <div class="core-shadow"></div>
+ <div class="core-shell">
+  <div class="core-face core-back"></div><div class="core-face core-front"></div>
+  <div class="core-edge edge-one"></div><div class="core-edge edge-two"></div>
+  <div class="core-letter"><span>M</span><span>S</span></div>
+  <div class="core-glint"></div>
+ </div>
+ <div class="float-node node-ai"><small>01 / INTELLIGENCE</small><b>AI <em>↗</em></b><span>RAG · AGENTS · EVAL</span></div>
+ <div class="float-node node-api"><small>02 / ENGINEERING</small><b>BACKEND <em>↗</em></b><span>JAVA · PYTHON · API</span></div>
+ <div class="float-node node-cloud"><small>03 / SYSTEMS</small><b>INFRA <em>↗</em></b><span>LINUX · CLOUD · NETWORK</span></div>
+ <div class="data-ribbon ribbon-top">SIGNAL → MODEL → SYSTEM → EVIDENCE</div>
+ <div class="data-ribbon ribbon-bottom">BUILT TO BE INSPECTED / NOT JUST DEMOED</div>
+</div>
 </div>
 <div class="scene-caption"><span class="caption-index">01 — 04</span><strong id="sceneTitle">Ideas into systems.</strong><p id="sceneDesc">AI workflows, backend architecture and reliable software — connected by evidence.</p></div>
 <div class="scene-controls" aria-label="Scene focus">
@@ -389,7 +456,7 @@ body{overflow-x:clip}
 <footer class="wrap footer"><span>© <span id="year"></span> GOWTHAM M S / MS</span><span>REVA UNIVERSITY · COMPUTER SCIENCE · 2027</span><a href="#top">BACK TO TOP ↑</a></footer>
 <div class="command-backdrop" id="commandBackdrop" role="dialog" aria-modal="true" aria-label="Quick navigation"><div class="command-box"><div class="command-search"><span>⌕</span><input id="commandInput" placeholder="Jump to a section…" autocomplete="off"><span class="mono muted">ESC</span></div><div class="command-list"><a href="#work">Selected work <span>↵</span></a><a href="#method">Approach <span>↵</span></a><a href="#skills">Skill map <span>↵</span></a><a href="#stack">Toolkit <span>↵</span></a><a href="#contact">Contact <span>↵</span></a></div><div class="command-foot"><span>CTRL / ⌘ + K</span><span>ESC TO CLOSE</span></div></div></div>
 <script>
-(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const intro=document.getElementById('msScreenIntro');if(intro&&!reduce){let seen=false;try{seen=sessionStorage.getItem('ms-screen-intro')==='1';if(!seen)sessionStorage.setItem('ms-screen-intro','1')}catch(e){}if(!seen){intro.classList.add('active');intro.setAttribute('aria-hidden','false');let closed=false;const close=()=>{if(closed)return;closed=true;intro.classList.remove('active');intro.setAttribute('aria-hidden','true')};document.getElementById('msIntroSkip')?.addEventListener('click',close);setTimeout(close,2450)}}const progress=document.getElementById('progress');let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max?scrollY/max:0)+')';ticking=false})},{passive:true});document.getElementById('year').textContent=new Date().getFullYear();
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const world=document.getElementById('kineticWorld'),stage=document.getElementById('heroStage');if(world&&stage&&!reduce){let px=0,py=0,raf=0;const move=e=>{const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*13;py=((e.clientY-r.top)/r.height-.5)*-11;if(!raf)raf=requestAnimationFrame(()=>{world.style.setProperty('--tilt-y',px.toFixed(2)+'deg');world.style.setProperty('--tilt-x',py.toFixed(2)+'deg');raf=0})};stage.addEventListener('pointermove',move,{passive:true});stage.addEventListener('pointerleave',()=>{world.style.setProperty('--tilt-y','0deg');world.style.setProperty('--tilt-x','0deg')},{passive:true});addEventListener('scroll',()=>{const r=stage.getBoundingClientRect();const p=Math.max(-1,Math.min(1,(innerHeight*.55-r.top)/Math.max(1,innerHeight+r.height)));world.style.setProperty('--scroll-turn',(p*12).toFixed(1)+'deg')},{passive:true})};const progress=document.getElementById('progress');let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max?scrollY/max:0)+')';ticking=false})},{passive:true});document.getElementById('year').textContent=new Date().getFullYear();
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 const reveal=[...document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.work-shell,.principles,.skill-map,.stack-list')];reveal.forEach(el=>el.classList.add('in'));
 const chapters=[...document.querySelectorAll('.chapter-link')],chapterSections=chapters.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);let activeChapter=0;const goChapter=(i)=>{const n=Math.max(0,Math.min(chapterSections.length-1,i));chapterSections[n]?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});};document.getElementById('chapterPrev')?.addEventListener('click',()=>goChapter(activeChapter-1));document.getElementById('chapterNext')?.addEventListener('click',()=>goChapter(activeChapter+1));chapters.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();goChapter(i)}));if('IntersectionObserver'in window){const chapterSpy=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){activeChapter=chapterSections.indexOf(e.target);chapters.forEach((a,i)=>{a.classList.toggle('active',i===activeChapter);a.setAttribute('aria-current',i===activeChapter?'location':'false')});document.getElementById('chapterCurrent').textContent=String(activeChapter+1).padStart(2,'0')}}),{rootMargin:'-38% 0px -48% 0px',threshold:0});chapterSections.forEach(s=>chapterSpy.observe(s));}document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable)return;if(e.altKey&&e.key==='ArrowDown'){e.preventDefault();goChapter(activeChapter+1)}if(e.altKey&&e.key==='ArrowUp'){e.preventDefault();goChapter(activeChapter-1)}});const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];if('IntersectionObserver'in window){const spy=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-42% 0px -48% 0px'});sections.forEach(s=>spy.observe(s))}
