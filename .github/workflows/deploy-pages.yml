@@ -9,6 +9,7 @@ on:
       - "project-scene.js"
       - "case-atlas.css"
       - "case-atlas.js"
+      - "case-motion.js"
       - "hero-scene.js"
       - "atelier.css"
       - "atelier.js"
@@ -35,7 +36,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html experience.css project-scene.js case-atlas.css case-atlas.js atelier.css atelier.js dist/
+          cp index.html experience.css project-scene.js case-atlas.css case-atlas.js case-motion.js atelier.css atelier.js dist/
           mkdir -p dist/js
           cp js/paint.js js/brushes.js dist/js/
           cp THIRD_PARTY_NOTICES.md dist/
