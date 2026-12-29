@@ -13,7 +13,7 @@ let timer=0;
 function current(){const t=document.getElementById('caseTitle')?.textContent||'';return t==='GitHub Auditor'?'auditor':t==='NetSentinel'?'netsentinel':t==='Dish Management'?'dish':'skillproof'}
 function render(){
  if(!dialog.open||host.dataset.atelierAtlas===current())return;
- const id=current(),spec=layouts[id],mobile=host.clientWidth<620,sx=mobile?.78:1,sy=mobile?1.05:1;
+ const id=current(),spec=layouts[id],mobile=host.clientWidth<620,sx=mobile?.78:1,sy=mobile?1.05:1,vbW=mobile?720:920,cx=460*sx;
  const pts=spec.points.map(p=>[p[0]*sx,p[1]*sy]);
  const old=[...host.querySelectorAll('.flow-node')];
  const nodes=old.map((g,i)=>({name:g.querySelector('.node-text,.node-title')?.textContent||'Component '+(i+1),meta:g.querySelector('.node-role,.node-meta')?.textContent||'SYSTEM COMPONENT'}));
@@ -23,13 +23,13 @@ function render(){
   const st=[A[0]+ux*88,A[1]+uy*42],en=[B[0]-ux*88,B[1]-uy*42],bend=(i%2?1:-1)*(mobile?30:46),mx=(st[0]+en[0])/2-uy*bend,my=(st[1]+en[1])/2+ux*bend;
   return {d:'M'+st[0]+' '+st[1]+' Q'+mx+' '+my+' '+en[0]+' '+en[1],mx:mx,my:my,label:edge[2]};
  });
- let out='<svg viewBox="0 0 920 560" role="group" aria-label="'+id+' exploded system anatomy" xmlns="http://www.w3.org/2000/svg">'+
+ let out='<svg viewBox="0 0 '+vbW+' 560" role="group" aria-label="'+id+' exploded system anatomy" xmlns="http://www.w3.org/2000/svg">'+
  '<defs><linearGradient id="plateTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#d6d1c4"/></linearGradient><linearGradient id="plateCore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2947d7"/><stop offset="1" stop-color="#142779"/></linearGradient><filter id="plateShadow" x="-40%" y="-40%" width="190%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
- '<rect width="920" height="560" fill="#e9e7df"/><g class="atlas-grid">';
+ '<rect width="'+vbW+'" height="560" fill="#e9e7df"/><g class="atlas-grid">';
  for(let i=0;i<20;i++)out+='<path d="M'+(i*50)+' 0V560"/>';
  for(let i=0;i<13;i++)out+='<path d="M0 '+(i*48)+'H920"/>';
  out+='</g><g class="atlas-rings"><ellipse cx="460" cy="280" rx="340" ry="210"/><ellipse cx="460" cy="280" rx="240" ry="150"/><ellipse cx="460" cy="280" rx="120" ry="75"/></g>'+
- '<text class="atlas-overline" x="24" y="30">SYSTEM ANATOMY / '+id.toUpperCase()+'</text><text class="atlas-overline" x="896" y="30" text-anchor="end">EXPLODED VIEW · 01—05</text>';
+ '<text class="atlas-overline" x="24" y="30">SYSTEM ANATOMY / '+id.toUpperCase()+'</text><text class="atlas-overline" x="'+(vbW-24)+'" y="30" text-anchor="end">EXPLODED VIEW · 01—05</text>';
  paths.forEach((p,i)=>{out+='<path class="atlas-wire-shadow" d="'+p.d+'"/><path class="atlas-wire" data-edge="'+i+'" d="'+p.d+'"/><text class="atlas-wire-label" x="'+p.mx+'" y="'+(p.my-11)+'" text-anchor="middle">'+esc(p.label)+'</text>';if(!reduced)out+='<circle class="atlas-packet" r="4"><animateMotion dur="'+(3.3+i*.47)+'s" begin="'+(i*.28)+'s" repeatCount="indefinite" path="'+p.d+'"/></circle>'});
  nodes.forEach((node,i)=>{
   const x=pts[i][0],y=pts[i][1],core=i===2,w=core?204:190,h=core?96:86,l=x-w/2,t=y-h/2,title=node.name.length>22?node.name.slice(0,21)+'…':node.name;
