@@ -62,3 +62,17 @@
  .case-map .graph-node .node-body{transition:none}
  .case-map .graph-packet{display:none}
 }
+
+/* Spatial atlas refinements */
+.case-map .graph-tick{stroke:#7e8992;stroke-width:1;opacity:.28}
+.case-map .graph-node .node-body{fill:#202b34;stroke:#66727c;stroke-width:1;rx:3}
+.case-map .graph-node .node-rail{stroke:url(#atlasRail);stroke-width:2.5;fill:none}
+.case-map .graph-node.core-node .node-body{fill:#29343c;stroke:#b6a477;stroke-width:1.6}
+.case-map .graph-node.core-node .node-rail{stroke:#d6c49c;stroke-width:3}
+.case-map .graph-edge{stroke:#75818b;stroke-width:1.25;opacity:.66}
+.case-map .graph-edge-label{fill:#a3adb5;font-size:7px;letter-spacing:.13em}
+.case-map .graph-packet{fill:#d8c69b;filter:drop-shadow(0 0 4px #d8c69b80)}
+.case-map .graph-node.selected .node-body,.case-map .graph-node:focus-visible .node-body{fill:#34414a;stroke:#d0bc8d;stroke-width:2;filter:drop-shadow(0 0 8px #d0bc8d40)}
+.case-map .graph-node.selected .node-rail{stroke:#e3d3ad}
+.case-map .graph-port{fill:#d2bf91;stroke:#18232b;stroke-width:2}
+@media(max-width:620px){.case-map:after{font-size:7px}.case-map .graph-edge-label{font-size:8px}}
