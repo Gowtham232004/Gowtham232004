@@ -1,78 +1,63 @@
 
-/* CASE STUDY / GRAPH ATELIER — restrained editorial system visualisation */
-.case-dialog{width:min(1040px,calc(100% - 24px));max-height:min(92dvh,980px);background:#e9e7e0;color:#17202a;border:1px solid #c9c6bc;box-shadow:0 32px 100px #05090f80}
-.case-dialog::backdrop{background:#090f18d9;backdrop-filter:blur(10px)}
-.case-shell{padding:clamp(18px,3.2vw,38px)}
-.case-header{border-color:#17202a22}
-.case-header .mono,.case-map-label{color:#69717a}
-.case-header h2{font-weight:650;letter-spacing:-.07em}
-.case-close{border-radius:50%;width:38px;height:38px;font-size:24px;color:#17202a;border-color:#17202a40}
-.case-lede{color:#49515a;max-width:760px}
-.case-tabs{border-color:#17202a25}
-.case-tabs button{color:#737980;border-bottom-width:2px}
-.case-tabs button[aria-selected=true]{color:#17202a;border-color:#b69a5a}
-.case-map{padding:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;position:relative;border-radius:12px;border:1px solid #25313c!important;background:#101923!important;box-shadow:0 14px 34px #10192322}
-.case-map:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#aeb9c5 0.65px,transparent .65px);background-size:17px 17px;mask-image:linear-gradient(130deg,transparent,#000 25%,#000 80%,transparent)}
-.case-map:after{content:"SYSTEM GRAPH  /  CONCEPTUAL ARCHITECTURE";position:absolute;z-index:3;top:14px;left:17px;color:#9da8b2;font:600 8px var(--mono);letter-spacing:.17em;pointer-events:none}
-.case-map svg{display:block;position:relative;z-index:1;width:100%;height:auto;min-height:0!important;max-height:none!important;overflow:visible}
-.case-map .graph-orbit{fill:none;stroke:#8c99a6;stroke-width:1;stroke-dasharray:2 9;opacity:.22}
-.case-map .graph-zone{fill:#ffffff04;stroke:#9aa8b41e;stroke-width:1}
-.case-map .graph-edge{fill:none;stroke:#657585;stroke-width:1.5;opacity:.65}
-.case-map .graph-edge.secondary{stroke-dasharray:3 7;opacity:.38}
-.case-map .graph-edge-label{fill:#84919d;font:600 8px var(--mono);letter-spacing:.09em}
-.case-map .graph-node{cursor:pointer;outline:none}
-.case-map .graph-node .node-body{fill:#1c2935;stroke:#586572;stroke-width:1.15;transition:fill .25s,stroke .25s,filter .25s}
-.case-map .graph-node .node-rail{fill:#b6a06b}
-.case-map .graph-node .node-title{fill:#f1f0eb;font:600 12px var(--mono);letter-spacing:-.025em}
-.case-map .graph-node .node-meta{fill:#9ba7b2;font:500 8px var(--mono);letter-spacing:.1em}
-.case-map .graph-node .node-number{fill:#a9b3bc;font:600 8px var(--mono)}
-.case-map .graph-node.selected .node-body,.case-map .graph-node:focus-visible .node-body{fill:#263746;stroke:#c7ad73;stroke-width:2;filter:drop-shadow(0 0 9px #c7ad7340)}
-.case-map .graph-node.selected .node-rail{fill:#e0c78e}
-.case-map .graph-port{fill:#c7ad73;stroke:#101923;stroke-width:2}
-.case-map .graph-packet{fill:#e3c78a;filter:drop-shadow(0 0 4px #e3c78a90)}
-.case-map .graph-hud{fill:#9da9b4;font:600 8px var(--mono);letter-spacing:.13em}
-.trace-panel{margin-top:12px;background:#17232e!important;color:#eeeae1;border:1px solid #34424e!important;border-radius:12px;box-shadow:none;min-height:0;padding:18px 20px}
-.trace-panel-top .mono{color:#aab3bb!important}
-.trace-panel h3{color:#f1eee7!important;font-size:clamp(20px,3vw,28px)}
-.trace-panel p{color:#b9c1c8!important}
-.trace-tags span{background:#24333f;color:#d7dce0;border:1px solid #51606d}
-.trace-run{background:#c6ad77!important;color:#17202a!important;border-radius:2px;letter-spacing:.12em}
-.trace-run:hover{background:#ddc797!important}
-.case-map-note{color:#69717a}
-.case-focus{background:#e2dfd6;border-color:#17202a20}
-.case-focus b{color:#82704c}
-.case-focus p{color:#38424c}
-.case-footer{border-color:#17202a25}
-.case-footer a{color:#75613c}
-.case-dialog[open]{animation:caseIn .34s cubic-bezier(.2,.8,.2,1)}
-@media(max-width:620px){
- .case-dialog{width:calc(100% - 12px);max-height:94dvh;border-radius:12px}
- .case-shell{padding:16px}
- .case-map{border-radius:9px}
- .case-map:after{top:11px;left:12px;font-size:7px}
- .case-map svg{width:100%;height:auto}
- .case-tabs{gap:4px;margin-bottom:16px}
- .case-tabs button{padding:12px 10px;font-size:8px}
- .trace-panel{padding:15px!important}
- .trace-panel-top .mono{font-size:8px}
- .trace-run{font-size:8px;padding:10px}
-}
-@media(prefers-reduced-motion:reduce){
- .case-dialog[open]{animation:none}
- .case-map .graph-node .node-body{transition:none}
- .case-map .graph-packet{display:none}
-}
-
-/* Spatial atlas refinements */
-.case-map .graph-tick{stroke:#7e8992;stroke-width:1;opacity:.28}
-.case-map .graph-node .node-body{fill:#202b34;stroke:#66727c;stroke-width:1;rx:3}
-.case-map .graph-node .node-rail{stroke:url(#atlasRail);stroke-width:2.5;fill:none}
-.case-map .graph-node.core-node .node-body{fill:#29343c;stroke:#b6a477;stroke-width:1.6}
-.case-map .graph-node.core-node .node-rail{stroke:#d6c49c;stroke-width:3}
-.case-map .graph-edge{stroke:#75818b;stroke-width:1.25;opacity:.66}
-.case-map .graph-edge-label{fill:#a3adb5;font-size:7px;letter-spacing:.13em}
-.case-map .graph-packet{fill:#d8c69b;filter:drop-shadow(0 0 4px #d8c69b80)}
-.case-map .graph-node.selected .node-body,.case-map .graph-node:focus-visible .node-body{fill:#34414a;stroke:#d0bc8d;stroke-width:2;filter:drop-shadow(0 0 8px #d0bc8d40)}
-.case-map .graph-node.selected .node-rail{stroke:#e3d3ad}
-.case-map .graph-port{fill:#d2bf91;stroke:#18232b;stroke-width:2}
-@media(max-width:620px){.case-map:after{font-size:7px}.case-map .graph-edge-label{font-size:8px}}
+/* ART DIRECTION V3 — unify the case-study system with the paper/ink/cobalt site */
+.case-dialog{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:0 32px 110px #11182755!important}
+.case-dialog::backdrop{background:#111722c9!important;backdrop-filter:blur(12px)}
+.case-shell{background:var(--paper)}
+.case-header,.case-footer,.case-tabs{border-color:var(--line)!important}
+.case-header .mono,.case-map-label,.case-footer .mono{color:var(--muted)!important}
+.case-header h2{color:var(--ink)!important}
+.case-close{border-color:var(--line)!important;color:var(--ink)!important}
+.case-lede{color:#565c64!important}
+.case-tabs button{color:#767a80!important}
+.case-tabs button[aria-selected=true]{color:var(--blue)!important;border-color:var(--blue)!important}
+.case-map{background:#e9e7df!important;border:1px solid #c9c7bd!important;border-radius:2px!important;box-shadow:inset 0 0 0 8px #f3f0e8!important}
+.case-map:before{opacity:.18!important;background-image:radial-gradient(#5d6670 .55px,transparent .55px)!important}
+.case-map:after{content:none!important}
+.case-map svg{min-height:0!important;max-height:none!important}
+.case-map .graph-kicker,.case-map .graph-foot{fill:#777b80;font:600 8px var(--m);letter-spacing:.16em}
+.case-map .graph-orbit{fill:none;stroke:#203bd52a;stroke-width:1;stroke-dasharray:2 8}
+.case-map .graph-orbit.inner{stroke:#176b5126;stroke-dasharray:1 7}
+.case-map .graph-edge{fill:none;stroke:#78828c;stroke-width:1.2;opacity:.72}
+.case-map .graph-edge-label{fill:#666f78;font:600 7px var(--m);letter-spacing:.08em}
+.case-map .graph-edge.edge-live{stroke:var(--blue);stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 4px #203bd54d)}
+.case-map .node-shadow{fill:#17202b;opacity:.09}
+.case-map .node-body{fill:#f7f5ef;stroke:#aeb2b3;stroke-width:1}
+.case-map .core-node .node-body{fill:#203bd5;stroke:#172ba9}
+.case-map .node-accent{stroke:#176b51;stroke-width:2;fill:none}
+.case-map .core-node .node-accent{stroke:#ffd52f}
+.case-map .node-text{fill:var(--ink);font:600 11px var(--d);letter-spacing:-.025em}
+.case-map .core-node .node-text{fill:#fff}
+.case-map .node-role{fill:#777f86;font:500 7px var(--m);letter-spacing:.09em}
+.case-map .core-node .node-role{fill:#dce2ff}
+.case-map .node-index{fill:#777f86;font:600 8px var(--m)}
+.case-map .core-node .node-index{fill:#dce2ff}
+.case-map .node-port{fill:var(--yellow);stroke:var(--ink);stroke-width:1.4}
+.case-map .flow-node{cursor:pointer}
+.case-map .flow-node.selected .node-body,.case-map .flow-node:focus-visible .node-body{stroke:var(--yellow);stroke-width:2.5;filter:drop-shadow(0 5px 8px #17202b25)}
+.case-map .graph-packet{fill:var(--orange);filter:drop-shadow(0 0 3px #f47a3880)}
+.case-map.trace-running .graph-edge{transition:stroke .25s}
+.trace-panel{background:var(--ink)!important;color:var(--paper)!important;border:1px solid #17202b!important;border-radius:2px!important;box-shadow:5px 5px 0 #203bd51c!important}
+.trace-panel h3{color:var(--paper)!important}
+.trace-panel p{color:#c3c7ca!important}
+.trace-panel-top .mono{color:#a8afb7!important}
+.trace-tags span{background:#252d38!important;color:#e7e8e5!important;border:1px solid #414b57!important}
+.trace-run{background:var(--yellow)!important;color:var(--ink)!important;border-radius:0!important}
+.trace-run:hover{background:#ffe16a!important}
+.case-map-note{color:var(--muted)!important}
+.case-focus{background:#e9e7df!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.case-focus b{color:var(--green)!important}
+.case-focus p{color:#414852!important}
+.case-footer a{color:var(--blue)!important}
+.case-dialog[open]{animation:caseIn .42s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:620px){.case-dialog{width:calc(100% - 12px)!important;max-height:94dvh!important}.case-shell{padding:15px!important}.case-map{padding:0!important}.case-map svg{width:100%;height:auto}.case-map .graph-edge-label{font-size:7px}.trace-panel{padding:14px!important}}
+@media(prefers-reduced-motion:reduce){.case-dialog[open]{animation:none}.case-map .graph-packet{display:none}}
+/* Interactive hero sculpture */
+.hero-art{isolation:isolate;min-height:400px}
+#heroScene{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab;outline:none}
+#heroScene:active{cursor:grabbing}
+#heroScene:focus-visible{outline:2px solid var(--blue);outline-offset:-5px}
+.hero-art:has(#heroScene) .sun,.hero-art:has(#heroScene) .loop,.hero-art:has(#heroScene) .brush{opacity:.16;mix-blend-mode:multiply}
+.hero-art:has(#heroScene) .art-note{z-index:2;pointer-events:none}
+.hero-art:after{content:"DRAG TO ORBIT / SYSTEM STUDY 001";position:absolute;z-index:2;right:2%;bottom:3%;font:8px var(--m);letter-spacing:.14em;color:var(--muted);pointer-events:none}
+@media(max-width:760px){.hero-art{min-height:330px}#heroScene{min-height:300px}}
+@media(prefers-reduced-motion:reduce){#heroScene{cursor:default}}
