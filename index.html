@@ -382,7 +382,8 @@ function arrowGroup(selector,attr){const nodes=[...document.querySelectorAll(sel
 arrowGroup('.work-item');arrowGroup('.skill-node');
 document.querySelectorAll('[data-case-tab]').forEach((b,i,all)=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();all[(i+(e.key==='ArrowRight'?1:-1)+all.length)%all.length].focus();all[(i+(e.key==='ArrowRight'?1:-1)+all.length)%all.length].click()}));
 })();
-</script><script src="./project-scene.js" defer></script><canvas id="atelierBrushes" aria-hidden="true"></canvas>
+</script><script src="./case-motion.js" defer></script>
+<script src="./project-scene.js" defer></script><canvas id="atelierBrushes" aria-hidden="true"></canvas>
 <script src="./js/paint.js" defer></script>
 <script src="./js/brushes.js" defer></script>
 <script src="./atelier.js" defer></script>
