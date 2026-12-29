@@ -55,7 +55,23 @@ try{
  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x66788b,size:.018,transparent:true,opacity:.55}));root.add(stars);
  const halo=new THREE.Mesh(new THREE.TorusGeometry(2.62,.009,4,180),new THREE.MeshBasicMaterial({color:0x9eabb7,transparent:true,opacity:.28}));halo.rotation.set(1.2,.4,.2);root.add(halo);
  const clock=new THREE.Clock();
- function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=mobile?9.1:8.0;camera.updateProjectionMatrix();wake()}
+ function resize(){
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),aspect=w/h;
+  const isNarrow=aspect<.9;
+  camera.aspect=aspect;
+  camera.fov=isNarrow?52:34;
+  camera.updateProjectionMatrix();
+  // Fit the sculpture to the limiting camera axis, not just the canvas height.
+  // Portrait screens have a much narrower horizontal frustum.
+  const radius=2.95;
+  const vHalf=THREE.MathUtils.degToRad(camera.fov/2);
+  const hHalf=Math.atan(Math.tan(vHalf)*aspect);
+  const fitHalf=Math.min(vHalf,hHalf);
+  camera.position.set(0,0,radius/Math.sin(fitHalf)*1.12);
+  camera.lookAt(0,0,0);
+  renderer.setSize(w,h,false);
+  wake();
+}
  function render(){raf=0;if(!visible)return;const t=clock.getElapsedTime();if(!drag&&!reduced){targetY+=.0019;targetX=-.22+Math.sin(t*.18)*.08+scroll*.00006}
  root.rotation.y+=(targetY-root.rotation.y)*.045;root.rotation.x+=(targetX-root.rotation.x)*.045;root.rotation.z=Math.sin(t*.16)*.045;
  core.rotation.y=t*.12;core.rotation.x=Math.sin(t*.2)*.08;coreWire.rotation.copy(core.rotation);inner.rotation.set(t*.22,t*.31,t*.14);
@@ -68,9 +84,11 @@ try{
  const stop=()=>{drag=false;wake()};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')targetY-=.15;else if(e.key==='ArrowRight')targetY+=.15;else if(e.key==='ArrowUp')targetX-=.12;else if(e.key==='ArrowDown')targetX+=.12;else return;e.preventDefault();wake()});
  addEventListener('scroll',()=>{scroll=scrollY;wake()},{passive:true});addEventListener('resize',resize,{passive:true});
+ if('ResizeObserver'in window){const ro=new ResizeObserver(resize);ro.observe(canvas);}
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting);if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}}).observe(canvas);
  canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Interactive precision-engineered 3D kinetic sculpture. Drag to rotate; use arrow keys.');
- if(fallback)fallback.style.opacity='0';
+ if(fallback){fallback.style.opacity='0';fallback.style.display='none'}
+ const hero=document.querySelector('.hero-art');if(hero)hero.classList.add('hero-3d-ready');
  resize();wake();
 }catch(error){console.warn('3D hero unavailable; retaining lightweight fallback.',error);canvas.style.display='none';if(fallback)fallback.style.opacity='1'}
 })();
