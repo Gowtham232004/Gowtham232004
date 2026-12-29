@@ -27,10 +27,10 @@ function render(){
  '<defs><linearGradient id="plateTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#d6d1c4"/></linearGradient><linearGradient id="plateCore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2947d7"/><stop offset="1" stop-color="#142779"/></linearGradient><filter id="plateShadow" x="-40%" y="-40%" width="190%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
  '<rect width="'+vbW+'" height="560" fill="#e9e7df"/><g class="atlas-grid">';
  for(let i=0;i<20;i++)out+='<path d="M'+(i*50)+' 0V560"/>';
- for(let i=0;i<13;i++)out+='<path d="M0 '+(i*48)+'H920"/>';
+ for(let i=0;i<13;i++)out+='<path d="M0 '+(i*48)+'H'+vbW+'"/>';
  out+='</g><g class="atlas-rings"><ellipse cx="460" cy="280" rx="340" ry="210"/><ellipse cx="460" cy="280" rx="240" ry="150"/><ellipse cx="460" cy="280" rx="120" ry="75"/></g>'+
  '<text class="atlas-overline" x="24" y="30">SYSTEM ANATOMY / '+id.toUpperCase()+'</text><text class="atlas-overline" x="'+(vbW-24)+'" y="30" text-anchor="end">EXPLODED VIEW · 01—05</text>';
- paths.forEach((p,i)=>{out+='<path class="atlas-wire-shadow" d="'+p.d+'"/><path class="atlas-wire" data-edge="'+i+'" d="'+p.d+'"/><text class="atlas-wire-label" x="'+p.mx+'" y="'+(p.my-11)+'" text-anchor="middle">'+esc(p.label)+'</text>';if(!reduced)out+='<circle class="atlas-packet" r="4"><animateMotion dur="'+(3.3+i*.47)+'s" begin="'+(i*.28)+'s" repeatCount="indefinite" path="'+p.d+'"/></circle>'});
+ paths.forEach((p,i)=>{out+='<path class="atlas-wire-shadow" d="'+p.d+'"/><path class="graph-edge atlas-wire" id="case-edge-'+i+'" d="'+p.d+'"/><text class="atlas-wire-label" x="'+p.mx+'" y="'+(p.my-11)+'" text-anchor="middle">'+esc(p.label)+'</text>';if(!reduced)out+='<circle class="atlas-packet" r="4"><animateMotion dur="'+(3.3+i*.47)+'s" begin="'+(i*.28)+'s" repeatCount="indefinite" path="'+p.d+'"/></circle>'});
  nodes.forEach((node,i)=>{
   const x=pts[i][0],y=pts[i][1],core=i===2,w=core?204:190,h=core?96:86,l=x-w/2,t=y-h/2,title=node.name.length>22?node.name.slice(0,21)+'…':node.name;
   const poly=(l+9)+','+t+' '+(l+w-9)+','+t+' '+(l+w)+','+(t+12)+' '+(l+w-9)+','+(t+h)+' '+(l+9)+','+(t+h)+' '+l+','+(t+h-12);
@@ -45,7 +45,7 @@ function render(){
    '<text class="atlas-meta" x="'+(x+4)+'" y="'+(y+18)+'" text-anchor="middle">'+esc(node.meta.slice(0,24))+'</text>'+
    '<path class="atlas-underlight" d="M'+(l+24)+' '+(t+h-8)+'H'+(l+w-24)+'"/></g>';
  });
- out+='<g class="atlas-center-mark"><circle cx="460" cy="280" r="8"/><circle cx="460" cy="280" r="18"/><path d="M460 246V260M460 300V314M426 280H442M478 280H494"/></g><text class="atlas-foot" x="24" y="536">SELECT A MODULE · INSPECT ITS CONTRACT · TRACE THE SIGNAL</text></svg>';
+ out+='<g class="atlas-center-mark"><circle cx="'+cx+'" cy="280" r="8"/><circle cx="'+cx+'" cy="280" r="18"/><path d="M'+cx+' 246V260M'+cx+' 300V314M'+(cx-34)+' 280H'+(cx-18)+'M'+(cx+18)+' 280H'+(cx+34)+'"/></g><text class="atlas-foot" x="24" y="536">SELECT A MODULE · INSPECT ITS CONTRACT · TRACE THE SIGNAL</text></svg>';
  host.innerHTML=out;host.dataset.atelierAtlas=id;
 }
 const obs=new MutationObserver(()=>{if(dialog.open&&host.dataset.atelierAtlas!==current())requestAnimationFrame(render)});
