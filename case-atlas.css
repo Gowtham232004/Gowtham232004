@@ -98,3 +98,18 @@
 .hero-art.hero-paint-ready:after{content:"BRUSH STUDY / 001  ·  TAP TO REPAINT";position:absolute;z-index:3;right:2%;bottom:3%;font:7px var(--m);letter-spacing:.13em;color:var(--muted);pointer-events:none}
 @media(max-width:760px){.hero-art{min-height:360px}#heroScene{min-height:340px}}
 @media(prefers-reduced-motion:reduce){.hero-art.hero-paint-ready:after{content:"BRUSH STUDY / 001  ·  FINISHED PAINTING"}}
+
+/* Atelier v7 — actual WebGL paint relief + individually modelled 3D brushes */
+.paint-surface{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#paint{position:absolute;left:0;top:0;display:block;pointer-events:none}
+#brushes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+main{position:relative;z-index:1}
+.hero-art{isolation:isolate;overflow:visible;min-height:440px}
+.hero-art .sun,.hero-art .loop,.hero-art .brush{display:none!important}
+.hero-art .art-note{z-index:4;pointer-events:none}
+.atelier-live .hero-art:before{content:"";position:absolute;inset:3% 1% 6%;z-index:0;background:radial-gradient(ellipse at 52% 52%,#e6d9b52a 0%,transparent 68%);pointer-events:none}
+.atelier-live .hero-art:after{content:"THE ATELIER  /  A STUDY IN PIGMENT & LIGHT";position:absolute;right:0;bottom:1%;font:8px var(--m);letter-spacing:.14em;color:var(--muted);z-index:4;pointer-events:none}
+.atelier-live .hero-art.atelier-painted:after{content:"STUDY NO. 001  /  FINISHED BY HAND"}
+.atelier-flat #brushes,.atelier-flat .paint-surface{display:none}
+@media(max-width:760px){.hero-art{min-height:390px}#brushes{opacity:.98}}
+@media(prefers-reduced-motion:reduce){.atelier-live .hero-art:after{content:"STUDY NO. 001  /  STILL LIFE"}}
