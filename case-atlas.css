@@ -1,45 +1,64 @@
 
-/* PREMIUM CASE ATLAS — layered engineering exhibit */
-.case-map{--atlas-ink:#101a29;--atlas-panel:#142238;--atlas-line:#4b6384;position:relative;isolation:isolate;min-height:490px;padding:0!important;overflow:hidden!important;border:1px solid #20344f!important;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,#243a57 0%,#142238 48%,#0d1726 100%)!important;box-shadow:inset 0 1px #ffffff18,0 22px 50px #10151d20}
-.case-map:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(#8ba5c51c 1px,transparent 1px),linear-gradient(90deg,#8ba5c51c 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.case-map:after{content:"SYSTEM TOPOLOGY / LIVE TRACE";position:absolute;left:18px;top:15px;color:#9bb1ca;font:700 8px var(--mono);letter-spacing:.18em;pointer-events:none}
-.case-map svg{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:none!important;min-height:0!important;overflow:visible}
-.case-map .atlas-zone{fill:#ffffff04;stroke:#9bb2d52c;stroke-dasharray:3 7}
-.case-map .atlas-zone-label{fill:#a9bfd8;font:700 9px var(--mono);letter-spacing:1.5px}
-.case-map .atlas-edge{fill:none;stroke:#7894b6;stroke-width:1.5;opacity:.62}
-.case-map .atlas-edge.active{stroke:#ffd52f;stroke-width:2.5;opacity:1;filter:drop-shadow(0 0 5px #ffd52f80)}
-.case-map .atlas-edge-glow{fill:none;stroke:#8acfc3;stroke-width:7;opacity:.08;filter:blur(4px)}
-.case-map .atlas-edge-label{fill:#9fb4cc;font:700 8px var(--mono);letter-spacing:.8px}
-.case-map .atlas-node{cursor:pointer;outline:none;transition:opacity .25s}
-.case-map .atlas-node .node-shell{fill:#1b2d45;stroke:#7891b0;stroke-width:1.2;filter:url(#atlasShadow);transition:stroke .25s,fill .25s,filter .25s}
-.case-map .atlas-node .node-accent{opacity:.9}
-.case-map .atlas-node .atlas-title{fill:#f5f2e9;font:700 12px var(--mono);letter-spacing:-.3px}
-.case-map .atlas-node .atlas-sub{fill:#a9bdd4;font:500 8px var(--mono);letter-spacing:.6px}
-.case-map .atlas-node .atlas-index{fill:#ffd52f;font:700 8px var(--mono)}
-.case-map .atlas-node.selected .node-shell,.case-map .atlas-node:focus-visible .node-shell{stroke:#ffd52f;stroke-width:2.7;fill:#263c59;filter:url(#atlasShadow) drop-shadow(0 0 9px #ffd52f55)}
-.case-map .atlas-node.selected .node-accent{opacity:1}
-.case-map .atlas-node:not(.selected){opacity:.83}
-.case-map .atlas-node:hover{opacity:1}
-.case-map .atlas-port{fill:#ffd52f;stroke:#142238;stroke-width:2}
-.case-map .atlas-packet{filter:drop-shadow(0 0 5px #ffd52f)}
-.case-map .atlas-orbit{fill:none;stroke:#8acfc3;stroke-width:1;opacity:.2;stroke-dasharray:2 8}
-.case-map .atlas-hud{fill:#c2d1e2;font:700 8px var(--mono);letter-spacing:1px}
-.case-map .atlas-hud-value{fill:#ffd52f;font:700 9px var(--mono)}
-.trace-panel{background:#111f32!important;color:#eef2f4;border:1px solid #8aa3c12b!important;border-radius:14px;box-shadow:0 12px 35px #10151d1c}
-.trace-panel-top .mono{color:#9fb3cb!important}
-.trace-panel h3{color:#f7f2e8!important}
-.trace-panel p{color:#c2cfdd!important}
-.trace-tags span{color:#dfe8f1;background:#1d3049;border-color:#8aa3c13d}
-.trace-run{background:#ffd52f!important;color:#101a29!important;border-radius:3px}
-.case-map-note{color:#596675}
-.case-dialog{background:#eeece4}
+/* CASE STUDY / GRAPH ATELIER — restrained editorial system visualisation */
+.case-dialog{width:min(1040px,calc(100% - 24px));max-height:min(92dvh,980px);background:#e9e7e0;color:#17202a;border:1px solid #c9c6bc;box-shadow:0 32px 100px #05090f80}
+.case-dialog::backdrop{background:#090f18d9;backdrop-filter:blur(10px)}
+.case-shell{padding:clamp(18px,3.2vw,38px)}
+.case-header{border-color:#17202a22}
+.case-header .mono,.case-map-label{color:#69717a}
+.case-header h2{font-weight:650;letter-spacing:-.07em}
+.case-close{border-radius:50%;width:38px;height:38px;font-size:24px;color:#17202a;border-color:#17202a40}
+.case-lede{color:#49515a;max-width:760px}
+.case-tabs{border-color:#17202a25}
+.case-tabs button{color:#737980;border-bottom-width:2px}
+.case-tabs button[aria-selected=true]{color:#17202a;border-color:#b69a5a}
+.case-map{padding:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;position:relative;border-radius:12px;border:1px solid #25313c!important;background:#101923!important;box-shadow:0 14px 34px #10192322}
+.case-map:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#aeb9c5 0.65px,transparent .65px);background-size:17px 17px;mask-image:linear-gradient(130deg,transparent,#000 25%,#000 80%,transparent)}
+.case-map:after{content:"SYSTEM GRAPH  /  CONCEPTUAL ARCHITECTURE";position:absolute;z-index:3;top:14px;left:17px;color:#9da8b2;font:600 8px var(--mono);letter-spacing:.17em;pointer-events:none}
+.case-map svg{display:block;position:relative;z-index:1;width:100%;height:auto;min-height:0!important;max-height:none!important;overflow:visible}
+.case-map .graph-orbit{fill:none;stroke:#8c99a6;stroke-width:1;stroke-dasharray:2 9;opacity:.22}
+.case-map .graph-zone{fill:#ffffff04;stroke:#9aa8b41e;stroke-width:1}
+.case-map .graph-edge{fill:none;stroke:#657585;stroke-width:1.5;opacity:.65}
+.case-map .graph-edge.secondary{stroke-dasharray:3 7;opacity:.38}
+.case-map .graph-edge-label{fill:#84919d;font:600 8px var(--mono);letter-spacing:.09em}
+.case-map .graph-node{cursor:pointer;outline:none}
+.case-map .graph-node .node-body{fill:#1c2935;stroke:#586572;stroke-width:1.15;transition:fill .25s,stroke .25s,filter .25s}
+.case-map .graph-node .node-rail{fill:#b6a06b}
+.case-map .graph-node .node-title{fill:#f1f0eb;font:600 12px var(--mono);letter-spacing:-.025em}
+.case-map .graph-node .node-meta{fill:#9ba7b2;font:500 8px var(--mono);letter-spacing:.1em}
+.case-map .graph-node .node-number{fill:#a9b3bc;font:600 8px var(--mono)}
+.case-map .graph-node.selected .node-body,.case-map .graph-node:focus-visible .node-body{fill:#263746;stroke:#c7ad73;stroke-width:2;filter:drop-shadow(0 0 9px #c7ad7340)}
+.case-map .graph-node.selected .node-rail{fill:#e0c78e}
+.case-map .graph-port{fill:#c7ad73;stroke:#101923;stroke-width:2}
+.case-map .graph-packet{fill:#e3c78a;filter:drop-shadow(0 0 4px #e3c78a90)}
+.case-map .graph-hud{fill:#9da9b4;font:600 8px var(--mono);letter-spacing:.13em}
+.trace-panel{margin-top:12px;background:#17232e!important;color:#eeeae1;border:1px solid #34424e!important;border-radius:12px;box-shadow:none;min-height:0;padding:18px 20px}
+.trace-panel-top .mono{color:#aab3bb!important}
+.trace-panel h3{color:#f1eee7!important;font-size:clamp(20px,3vw,28px)}
+.trace-panel p{color:#b9c1c8!important}
+.trace-tags span{background:#24333f;color:#d7dce0;border:1px solid #51606d}
+.trace-run{background:#c6ad77!important;color:#17202a!important;border-radius:2px;letter-spacing:.12em}
+.trace-run:hover{background:#ddc797!important}
+.case-map-note{color:#69717a}
+.case-focus{background:#e2dfd6;border-color:#17202a20}
+.case-focus b{color:#82704c}
+.case-focus p{color:#38424c}
+.case-footer{border-color:#17202a25}
+.case-footer a{color:#75613c}
+.case-dialog[open]{animation:caseIn .34s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:620px){
- .case-map{min-height:0!important;border-radius:12px}
- .case-map:after{left:10px;top:10px;font-size:7px}
+ .case-dialog{width:calc(100% - 12px);max-height:94dvh;border-radius:12px}
+ .case-shell{padding:16px}
+ .case-map{border-radius:9px}
+ .case-map:after{top:11px;left:12px;font-size:7px}
  .case-map svg{width:100%;height:auto}
+ .case-tabs{gap:4px;margin-bottom:16px}
+ .case-tabs button{padding:12px 10px;font-size:8px}
  .trace-panel{padding:15px!important}
+ .trace-panel-top .mono{font-size:8px}
+ .trace-run{font-size:8px;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .case-map .atlas-node,.case-map .node-shell{transition:none}
- .case-map .atlas-packet{display:none}
+ .case-dialog[open]{animation:none}
+ .case-map .graph-node .node-body{transition:none}
+ .case-map .graph-packet{display:none}
 }
