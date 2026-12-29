@@ -98,3 +98,38 @@
 .hero-art.hero-paint-ready:after{content:"BRUSH STUDY / 001  ·  TAP TO REPAINT";position:absolute;z-index:3;right:2%;bottom:3%;font:7px var(--m);letter-spacing:.13em;color:var(--muted);pointer-events:none}
 @media(max-width:760px){.hero-art{min-height:360px}#heroScene{min-height:340px}}
 @media(prefers-reduced-motion:reduce){.hero-art.hero-paint-ready:after{content:"BRUSH STUDY / 001  ·  FINISHED PAINTING"}}
+
+/* Atelier Atlas — engraved, exploded system anatomy */
+.case-map{background:#e9e7df!important;border:1px solid #c3c0b6!important;box-shadow:inset 0 0 0 7px #f3f0e8!important;overflow:hidden!important}
+.case-map svg{display:block;width:100%;height:auto;max-height:none!important;min-height:0!important}
+.atlas-grid path{stroke:#203bd50b;stroke-width:1;fill:none}
+.atlas-rings ellipse{stroke:#203bd52b;stroke-width:1;stroke-dasharray:2 7;fill:none}
+.atlas-overline,.atlas-foot{font:600 9px var(--m);letter-spacing:.14em;fill:#72766f}
+.atlas-wire-shadow{stroke:#171b2420;stroke-width:5;fill:none;stroke-linecap:round}
+.atlas-wire{stroke:#65727a;stroke-width:1.5;stroke-dasharray:7 7;fill:none;stroke-linecap:round;animation:atlasFlow 1.6s linear infinite}
+.atlas-wire-label{font:600 8px var(--m);letter-spacing:.1em;fill:#68716f;paint-order:stroke;stroke:#e9e7df;stroke-width:5px;stroke-linejoin:round}
+.atlas-packet{fill:#f47a38;stroke:#fff3d5;stroke-width:1.5;filter:drop-shadow(0 0 3px #f47a38)}
+.atlas-component{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.atlas-component:hover,.atlas-component:focus-visible{transform:translateY(-6px);outline:none}
+.atlas-extrusion{fill:#858b88;stroke:#4c575b;stroke-width:1}
+.atlas-face{fill:url(#plateTop);stroke:#6e7778;stroke-width:1.1}
+.atlas-inlay{fill:#203bd5;opacity:.92}
+.atlas-circuit{stroke:#176b51;stroke-width:1.4;fill:none;opacity:.75}
+.atlas-port{fill:#f47a38;stroke:#29323b;stroke-width:1}
+.atlas-number{font:600 8px var(--m);fill:#626a6a}
+.atlas-title{font:700 14px var(--d);letter-spacing:-.04em;fill:#202630}
+.atlas-meta{font:500 7px var(--m);letter-spacing:.08em;fill:#727a7b}
+.atlas-underlight{stroke:#fff;stroke-width:1.4;opacity:.8}
+.atlas-core .atlas-face{fill:url(#plateCore);stroke:#152b93;stroke-width:1.6}
+.atlas-core .atlas-extrusion{fill:#101d5c;stroke:#0b174f}
+.atlas-core .atlas-title{fill:#fff}
+.atlas-core .atlas-meta,.atlas-core .atlas-number{fill:#d9e0ff}
+.atlas-core .atlas-inlay{fill:#ffd52f}
+.atlas-core .atlas-circuit{stroke:#ffd52f}
+.atlas-core .atlas-port{fill:#ffd52f}
+.atlas-component.selected .atlas-face,.atlas-component:focus-visible .atlas-face{stroke:#f47a38;stroke-width:3}
+.atlas-component.selected .atlas-extrusion{fill:#6f746f}
+.atlas-center-mark{fill:none;stroke:#f47a38;stroke-width:1.2;opacity:.8;pointer-events:none}
+@keyframes atlasFlow{to{stroke-dashoffset:-28}}
+@media(max-width:620px){.case-map{padding:0!important}.case-map svg{min-height:0!important;width:100%;height:auto}.atlas-overline,.atlas-foot{font-size:8px}.atlas-title{font-size:14px}.atlas-wire-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.atlas-wire{animation:none;stroke-dasharray:none}.atlas-packet{display:none}.atlas-component{transition:none}}
