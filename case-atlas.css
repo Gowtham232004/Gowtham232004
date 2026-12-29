@@ -74,3 +74,17 @@
 .hero-art:after{z-index:3;color:#4f5c68;right:2%;bottom:2%}
 @media(max-width:760px){.hero-art{min-height:360px}#heroScene3d{min-height:340px}}
 @media(prefers-reduced-motion:reduce){#heroScene3d{cursor:default}#heroScene{transition:none}}
+
+/* V5 — portrait-safe camera framing: keep the entire sculpture inside the hero artboard */
+.hero-art{position:relative;overflow:hidden;min-width:0}
+#heroScene3d{inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.hero-art.hero-3d-ready .sun,
+.hero-art.hero-3d-ready .loop,
+.hero-art.hero-3d-ready .brush{display:none!important}
+.hero-art.hero-3d-ready #heroScene{display:none!important}
+.hero-art.hero-3d-ready:after{content:"DRAG TO ORBIT / KINETIC SYSTEM 001";right:3%;bottom:3%;font-size:7px;letter-spacing:.12em}
+@media(max-width:760px){
+ .hero-art{min-height:380px}
+ #heroScene3d{inset:0;width:100%;height:100%}
+}
+@media(prefers-reduced-motion:reduce){.hero-art.hero-3d-ready:after{content:"INTERACTIVE 3D STUDY / SYSTEM 001"}}
