@@ -10,7 +10,6 @@ on:
       - "case-atlas.css"
       - "case-atlas.js"
       - "hero-scene.js"
-      - "hero-scene-3d.js"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -31,7 +30,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html experience.css project-scene.js case-atlas.css case-atlas.js hero-scene.js hero-scene-3d.js dist/
+          cp index.html experience.css project-scene.js case-atlas.css case-atlas.js hero-scene.js dist/
           touch dist/.nojekyll
           printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
 
