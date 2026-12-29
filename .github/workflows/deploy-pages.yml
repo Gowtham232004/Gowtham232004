@@ -1,6 +1,22 @@
 name: Deploy portfolio to GitHub Pages
 
 on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "experience.css"
+      - "project-scene.js"
+      - "case-atlas.css"
+      - "case-atlas.js"
+      - "case-motion.js"
+      - "hero-scene.js"
+      - "atelier.css"
+      - "atelier.js"
+      - "js/paint.js"
+      - "js/brushes.js"
+      - "THIRD_PARTY_NOTICES.md"
+      - ".github/workflows/deploy-pages.yml"
   push:
     branches: ["main"]
     paths:
@@ -43,12 +59,30 @@ jobs:
           touch dist/.nojekyll
           printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
 
+      - name: Validate JavaScript and local assets
+        run: |
+          node --check case-motion.js
+          node --check project-scene.js
+          node --check atelier.js
+          node --check js/paint.js
+          node --check js/brushes.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const refs = [...html.matchAll(/(?:src|href)=["'](\.\/[^"']+)["']/g)].map(m => m[1].replace(/^\.\//, ''));
+          const missing = refs.filter(p => !fs.existsSync(p));
+          if (missing.length) { console.error('Missing local assets:', missing); process.exit(1); }
+          const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim());
+          for (const source of inline) new Function(source);
+          console.log('Checked', refs.length, 'local assets and', inline.length, 'inline scripts.');
+          NODE
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
