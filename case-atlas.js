@@ -104,4 +104,5 @@ const title=document.getElementById('caseTitle');if(title)new MutationObserver((
 const dialog=document.getElementById('caseDialog');if(dialog)dialog.addEventListener('close',stop);
 const ro=new ResizeObserver(()=>{const next=getId();active='';render();selectNode(selected)});ro.observe(host);
 render();selectNode(0);
+window.renderCaseAtlas=()=>{stop();active='';render();selectNode(0)};
 })();
