@@ -186,6 +186,31 @@ html.js-reveal .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 
 .case-focus{transition:transform .25s,background .25s}
 .case-focus:hover{transform:translateY(-3px);background:#eeece5}
 @media(max-width:620px){.case-map .node-text{font-size:9px}.preview-foot{align-items:flex-start}}
+
+/* Interactive system trace */
+.trace-panel{margin-top:14px;padding:19px 20px;background:#e4e1d8;border:1px solid #171b2420;position:relative;min-height:154px}
+.trace-panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.trace-panel-top .mono{font-size:9px;letter-spacing:.14em;color:#626977}
+.trace-run{border:0;background:#203bd5;color:white;padding:10px 13px;font:700 9px var(--mono);letter-spacing:.1em;cursor:pointer}
+.trace-run:hover{background:#172ba9}
+.trace-panel h3{font-size:clamp(21px,3vw,30px);letter-spacing:-.055em;margin:18px 0 7px}
+.trace-panel p{font-size:13px;line-height:1.6;max-width:700px;color:#444c57;margin:0}
+.trace-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.trace-tags span{padding:6px 9px;border:1px solid #171b2430;background:#f1efe8;font:700 8px var(--mono);letter-spacing:.07em}
+.case-map svg{display:block;width:100%;height:auto;max-height:640px;overflow:visible}
+.case-map .flow-node{cursor:pointer;outline:none}
+.case-map .flow-node rect{transition:stroke-width .2s,filter .2s,opacity .2s}
+.case-map .flow-node.selected rect{stroke:#f47a38;stroke-width:5;filter:drop-shadow(0 7px 7px #171b2440)}
+.case-map .flow-node:focus-visible rect{stroke:#203bd5;stroke-width:5}
+.case-map .flow-node:not(.selected){opacity:.87}
+.case-map .flow-node:hover{opacity:1}
+.case-map .node-index{font:700 9px var(--mono);fill:#171b24;opacity:.65}
+.case-map .node-text{font:700 11px var(--mono);fill:#171b24;text-anchor:middle;pointer-events:none}
+.case-map .flow-packet{filter:drop-shadow(0 0 5px #f47a38)}
+.case-map .flow-line{animation:caseDash 1.1s linear infinite}
+@keyframes caseDash{to{stroke-dashoffset:-28}}
+@media(max-width:620px){.case-map{overflow:hidden;min-height:0;padding:8px}.case-map svg{max-height:none;min-height:0}.case-map .node-text{font-size:10px}.trace-panel{padding:15px;min-height:0}.trace-panel h3{margin-top:15px}.trace-run{padding:10px}.trace-tags span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.case-map .flow-line{animation:none}.case-map .flow-packet{display:none}.case-map .flow-node rect{transition:none}.trace-run{transition:none}}
 </style></head><body><canvas id="paintFX" aria-hidden="true"></canvas><div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <header><div class="head"><a class="brand" href="#top" aria-label="MS home"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-label="MS"><defs><linearGradient id="brandMS"><stop stop-color="#203bd5"/><stop offset=".6" stop-color="#176b51"/><stop offset="1" stop-color="#f47a38"/></linearGradient></defs><path d="M7 49V15L21 35L32 15L44 35L57 15V49" fill="none" stroke="url(#brandMS)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path class="s" d="M54 23C49 17 39 19 37 26C34 34 45 35 50 38C58 43 53 53 44 53C39 53 35 51 32 47" fill="none" stroke="#f47a38" stroke-width="3.7" stroke-linecap="round"/></svg><i class="spark"></i></span><span><span class="brand-name">MS / GOWTHAM</span><span class="brand-sub">AI · BACKEND · SYSTEMS</span></span></a><nav id="nav"><a href="#atelier">Paint reveal</a><a href="#work">Selected work</a><a href="#method">Approach</a><a href="#skills">Skill map</a><a href="#stack">Toolkit</a><a class="nav-cta" href="#contact">Contact ↗</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 <main id="top"><section class="wrap hero" id="intro"><div class="hero-grid"><div><div class="eyebrow mono">INDEPENDENT ENGINEERING PORTFOLIO / 2026</div><h1>Ideas into<span class="painted">real systems.</span><span class="outline">AI · BACKEND · SYSTEMS</span></h1><p class="hero-desc">I'm <strong>Gowtham M S</strong> — a computer science student building AI-backed products and dependable backend systems. I care about what happens <strong>after the demo</strong>: evidence, failure modes, security and the details that make software useful.</p><div class="actions"><a class="btn primary" href="#work">Explore the work ↘</a><a class="btn" href="https://github.com/Gowtham232004" target="_blank" rel="noreferrer">GitHub profile ↗</a></div><div class="meta"><span><b>01</b> REPOSITORY-GROUNDED AI</span><span><b>02</b> BACKEND SYSTEMS</span><span><b>03</b> EVIDENCE-LED BUILDS</span></div></div><div class="hero-art" aria-label="Painted sun and brush illustration"><div class="sun"></div><div class="loop"></div><div class="brush"><i class="bristles"></i><i class="ferrule"></i><i class="handle"></i></div><div class="art-note">FIELD NOTES / 001<b>MAKE THE INVISIBLE VISIBLE.</b></div></div></div><div class="scroll-note">SCROLL TO EXPLORE ↓</div></section>
@@ -202,7 +227,13 @@ html.js-reveal .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 
   <header class="case-header"><div><div class="mono" id="caseKicker">ENGINEERING CASE / 001</div><h2 id="caseTitle">SkillProof</h2></div><button class="case-close" id="caseClose" type="button" aria-label="Close case study">×</button></header>
   <p class="case-lede" id="caseLede"></p>
   <div class="case-tabs" role="tablist" aria-label="Case study views"><button type="button" role="tab" aria-selected="true" data-case-tab="map">SYSTEM MAP</button><button type="button" role="tab" aria-selected="false" data-case-tab="focus">ENGINEERING FOCUS</button></div>
-  <section class="case-view" id="caseMapView" role="tabpanel"><div class="case-map-label mono">COMPONENT FLOW / CONCEPTUAL SYSTEM VIEW</div><div class="case-map" id="caseMap"></div><p class="case-map-note" id="caseMapNote"></p></section>
+  <section class="case-view" id="caseMapView" role="tabpanel"><div class="case-map-label mono">COMPONENT FLOW / CONCEPTUAL SYSTEM VIEW</div><div class="case-map" id="caseMap"></div>
+  <div class="trace-panel" aria-live="polite">
+   <div class="trace-panel-top"><span class="mono" id="caseNodeCount">COMPONENT 01 / 05</span><button type="button" id="caseRunFlow" class="trace-run">TRACE FLOW <span aria-hidden="true">↗</span></button></div>
+   <h3 id="caseNodeTitle">Select a component</h3><p id="caseNodeDescription">Choose any node in the system map to inspect its role.</p>
+   <div class="trace-tags" id="caseNodeTags"></div>
+  </div>
+  <p class="case-map-note" id="caseMapNote"></p></section>
   <section class="case-view" id="caseFocusView" role="tabpanel" hidden><div class="case-map-label mono">WHAT MATTERS IN THE BUILD</div><div class="case-focus-grid" id="caseFocus"></div></section>
   <footer class="case-footer"><span class="mono" id="caseFooterNote">PROJECT BUILD / SOURCE AVAILABLE</span><a id="caseSource" href="https://github.com/Gowtham232004/Skill_Proof" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></footer>
  </div>
@@ -276,15 +307,66 @@ auditor:{name:'GitHub Auditor',kicker:'ENGINEERING CASE / 002',lede:'A webhook-d
 netsentinel:{name:'NetSentinel',kicker:'ENGINEERING CASE / 003',lede:'A final-year network operations lab that connects simulated topology, incident evidence and operator workflows.',nodes:['Lab topology','Network events','Spring Boot API','Incident evidence','React operator view'],colors:['#ffd52f','#176b51','#203bd5','#f47a38','#8acfc3'],note:'High-level lab workflow. NetSentinel is a final-year project and is not presented as a public production service.',focus:[['TOPOLOGY AWARENESS','The lab models network relationships so incidents can be understood in context.'],['EVIDENCE FIRST','Incident state should be traceable to recorded evidence and explicit workflow stages.'],['OPERATOR CONTROL','Automation is advisory and bounded; operator visibility and validation remain central.'],['SAFE LAB BOUNDARY','The project is designed around a simulated environment rather than access to real networks.']],source:''},
 dish:{name:'Dish Management',kicker:'ENGINEERING CASE / 004',lede:'A full-stack application with authenticated workflows, relational persistence and real-time communication.',nodes:['React client','Spring Security + JWT','Spring services / JPA','MySQL persistence','Socket.IO updates'],colors:['#ffd52f','#203bd5','#f47a38','#176b51','#8acfc3'],note:'Conceptual application flow showing the technologies used in the project, not a deployment topology.',focus:[['AUTHENTICATION','Spring Security and JWT provide the application’s authentication and access-control layer.'],['PERSISTENCE','JPA maps application data to MySQL for relational storage.'],['REAL-TIME UPDATES','Socket.IO supports communication for updates that should appear without a full page refresh.'],['FULL-STACK CONTRACT','The React interface, backend services and persistence layer need clear contracts and predictable failure handling.']],source:''}
 };
+const nodeDetails={
+skillproof:[
+{title:'Developer',body:'The candidate starts by choosing a code repository to use as the evidence base for an assessment.',tags:['Candidate','Repository selection','Entry point']},
+{title:'GitHub OAuth',body:'The GitHub connection provides an authenticated path to the candidate’s selected repository. This is a conceptual product step, not a claim about a specific OAuth deployment configuration.',tags:['OAuth','Authorization','GitHub']},
+{title:'Repository context',body:'The selected codebase supplies context so the assessment can relate to the candidate’s actual work rather than generic questions.',tags:['Code context','Repository signals','Evidence']},
+{title:'Question + evaluation',body:'Questions and follow-ups are used to assess the candidate’s responses against repository-grounded context.',tags:['Questions','Follow-ups','Evaluation']},
+{title:'HMAC badge',body:'The result can be represented by a badge whose integrity is supported by an HMAC-based verification mechanism.',tags:['HMAC','Integrity','Verifiable result']}
+],
+auditor:[
+{title:'GitHub event',body:'A repository activity event begins the analysis workflow and gives the system a reason to process updated repository information.',tags:['Webhook event','Repository activity','Trigger']},
+{title:'Webhook receiver',body:'The backend receives the webhook request and acts as the entry point for the event-driven analysis path.',tags:['HTTP endpoint','FastAPI','Event intake']},
+{title:'FastAPI analysis',body:'The Python service performs the repository-analysis work and turns incoming repository context into reviewable signals.',tags:['Python','FastAPI','Analysis']},
+{title:'Repository signals',body:'The analysis output is organised into findings that can be inspected instead of presenting an opaque score alone.',tags:['Findings','Signals','Review']},
+{title:'Next.js review',body:'The web interface presents the analysis so a developer can understand and review the repository signals.',tags:['Next.js','Interface','Developer review']}
+],
+netsentinel:[
+{title:'Lab topology',body:'A simulated network topology provides the relationships needed to reason about the lab environment.',tags:['Simulation','Topology','Lab boundary']},
+{title:'Network events',body:'Events from the lab represent changes or conditions that may need operator attention. They are not real-world network telemetry.',tags:['Lab events','State changes','Evidence input']},
+{title:'Spring Boot API',body:'The backend coordinates the application workflow and exposes the information needed by the operator interface.',tags:['Java','Spring Boot','API']},
+{title:'Incident evidence',body:'Incident records and evidence help explain why an issue is being shown and what stage the workflow has reached.',tags:['Incident lifecycle','Evidence','Validation']},
+{title:'React operator view',body:'The interface gives the operator a view of topology, incidents and workflow state. Automated actions remain bounded and advisory.',tags:['React','Operator workflow','Visibility']}
+],
+dish:[
+{title:'React client',body:'The client presents the application workflow and sends requests to backend services.',tags:['React','User interface','Client']},
+{title:'Spring Security + JWT',body:'The authentication layer uses Spring Security and JWT-based authentication to protect application workflows.',tags:['Spring Security','JWT','Authentication']},
+{title:'Spring services / JPA',body:'Backend services handle application operations, while JPA maps application objects to relational persistence.',tags:['Spring','Services','JPA']},
+{title:'MySQL persistence',body:'MySQL stores the application’s relational data through the persistence layer.',tags:['MySQL','Relational data','Persistence']},
+{title:'Socket.IO updates',body:'Real-time communication supports updates that should reach connected clients without relying only on a full page refresh.',tags:['Socket.IO','Events','Real-time']}
+]
+};
 let active='skillproof',previous=null;
-function diagram(nodes,colors){const width=900,height=270,left=24,gap=width/nodes.length,nodeW=Math.min(148,gap-18),nodeH=84;let parts=[];nodes.forEach((n,i)=>{let x=left+i*gap+(gap-nodeW)/2,y=90,cx=x+nodeW/2;if(i<nodes.length-1){let nx=left+(i+1)*gap+(gap-nodeW)/2;parts.push('<path class="flow-line" d="M '+(x+nodeW)+' 132 C '+(x+nodeW+28)+' 132, '+(nx-28)+' 132, '+nx+' 132" fill="none" stroke="#203bd5" stroke-width="4" stroke-linecap="round"/>')}parts.push('<g class="flow-node"><rect x="'+x+'" y="'+y+'" width="'+nodeW+'" height="'+nodeH+'" rx="12" fill="'+colors[i]+'" stroke="#171b24" stroke-width="2"/><circle cx="'+(x+16)+'" cy="'+(y+16)+'" r="5" fill="#171b24"/><text class="node-text" x="'+cx+'" y="'+(y+48)+'">'+n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text></g>')});return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Conceptual component flow: '+nodes.join(', ')+'"><path d="M0 220H900" stroke="#171b2420" stroke-width="1"/>'+parts.join('')+'</svg>'}
+function diagram(projectId,nodes,colors){
+ const narrow=matchMedia('(max-width:620px)').matches,width=narrow?360:900,height=narrow?nodes.length*104+28:270,left=narrow?0:24,gap=narrow?104:width/nodes.length,nodeW=narrow?270:Math.min(148,gap-18),nodeH=72;
+ const positions=nodes.map((n,i)=>({x:narrow?(width-nodeW)/2:left+i*gap+(gap-nodeW)/2,y:narrow?14+i*gap:90,cx:narrow?width/2:left+i*gap+(gap-nodeW)/2+nodeW/2,cy:narrow?50+i*gap:132}));
+ const path=positions.map((p,i)=>(i?'L ':'M ')+p.cx+' '+p.cy).join(' ');
+ let parts=['<defs><filter id="nodeShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#171b24" flood-opacity=".16"/></filter></defs>'];
+ parts.push('<path id="flowPath" d="'+path+'" fill="none" stroke="#203bd5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>');
+ positions.forEach((p,i)=>{
+  if(i<positions.length-1){const q=positions[i+1];parts.push('<path class="flow-line" d="M '+p.cx+' '+p.cy+' L '+q.cx+' '+q.cy+'" fill="none" stroke="#203bd5" stroke-width="3" stroke-dasharray="5 9" opacity=".65"/>')}
+  const words=nodes[i].split(' '),lines=[''];words.forEach(w=>{let k=lines.length-1;if((lines[k]+' '+w).trim().length>(narrow?27:17))lines.push(w);else lines[k]=(lines[k]+' '+w).trim()});
+  const text=lines.map((line,j)=>'<tspan x="'+p.cx+'" dy="'+(j?14:0)+'">'+line.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</tspan>').join('');
+  parts.push('<g class="flow-node" data-node-index="'+i+'" role="button" tabindex="0" aria-label="Inspect '+nodes[i].replace(/&/g,'&amp;')+'" aria-pressed="'+(i===0?'true':'false')+'"><rect x="'+p.x+'" y="'+p.y+'" width="'+nodeW+'" height="'+nodeH+'" rx="12" fill="'+colors[i]+'" stroke="#171b24" stroke-width="2" filter="url(#nodeShadow)"/><circle cx="'+(p.x+17)+'" cy="'+(p.y+17)+'" r="5" fill="#171b24"/><text class="node-text" x="'+p.cx+'" y="'+(p.y+42-(lines.length-1)*7)+'">'+text+'</text><text class="node-index" x="'+(p.x+nodeW-17)+'" y="'+(p.y+19)+'" text-anchor="end">'+String(i+1).padStart(2,'0')+'</text></g>');
+ });
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)parts.push('<circle class="flow-packet" r="6" fill="#f47a38" stroke="#fff" stroke-width="2"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#flowPath"/></animateMotion></circle>');
+ return '<svg viewBox="0 0 '+width+' '+height+'" role="group" aria-label="Interactive conceptual component flow for '+projectId+'">'+parts.join('')+'</svg>';
+}
+function renderNode(projectId,index){
+ const p=data[projectId],d=nodeDetails[projectId][index];if(!d)return;
+ $('#caseNodeCount').textContent='COMPONENT '+String(index+1).padStart(2,'0')+' / '+String(p.nodes.length).padStart(2,'0');
+ $('#caseNodeTitle').textContent=d.title;$('#caseNodeDescription').textContent=d.body;
+ $('#caseNodeTags').replaceChildren(...d.tags.map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+ document.querySelectorAll('#caseMap .flow-node').forEach((el,i)=>{const on=i===index;el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on))});
+}
 function selectTab(which){const map=which==='map';$('#caseMapView').hidden=!map;$('#caseFocusView').hidden=map;document.querySelectorAll('[data-case-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.caseTab===which)))}
-function show(id){active=id;const p=data[id];$('#caseKicker').textContent=p.kicker;$('#caseTitle').textContent=p.name;$('#caseLede').textContent=p.lede;$('#caseMap').innerHTML=diagram(p.nodes,p.colors);$('#caseMapNote').textContent=p.note;$('#caseFocus').replaceChildren(...p.focus.map(([title,copy])=>{const box=document.createElement('article');box.className='case-focus';const b=document.createElement('b');b.textContent=title;const para=document.createElement('p');para.textContent=copy;box.append(b,para);return box}));$('#caseFooterNote').textContent=p.source?'PROJECT BUILD / REPOSITORY AVAILABLE':'PROJECT BUILD / NO PUBLIC SOURCE LINK';const a=$('#caseSource');a.hidden=!p.source;if(p.source)a.href=p.source;selectTab('map')}
+let traceTimer=null;function stopTrace(){if(traceTimer){clearInterval(traceTimer);traceTimer=null}$('#caseRunFlow').textContent='TRACE FLOW ↗'}function show(id){stopTrace();active=id;const p=data[id];$('#caseKicker').textContent=p.kicker;$('#caseTitle').textContent=p.name;$('#caseLede').textContent=p.lede;$('#caseMap').innerHTML=diagram(id,p.nodes,p.colors);$('#caseMapNote').textContent=p.note;renderNode(id,0);$('#caseFocus').replaceChildren(...p.focus.map(([title,copy])=>{const box=document.createElement('article');box.className='case-focus';const b=document.createElement('b');b.textContent=title;const para=document.createElement('p');para.textContent=copy;box.append(b,para);return box}));$('#caseFooterNote').textContent=p.source?'PROJECT BUILD / REPOSITORY AVAILABLE':'PROJECT BUILD / NO PUBLIC SOURCE LINK';const a=$('#caseSource');a.hidden=!p.source;if(p.source)a.href=p.source;selectTab('map')}
 function launch(id){previous=document.activeElement;show(id);if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');close.focus()}
 open.addEventListener('click',()=>launch(document.querySelector('.work-item.active')?.dataset.project||'skillproof'));
-close.addEventListener('click',()=>dialog.close?dialog.close():dialog.removeAttribute('open'));
+close.addEventListener('click',()=>dialog.close?dialog.close():dialog.removeAttribute('open'));$('#caseMap').addEventListener('click',e=>{const node=e.target.closest('.flow-node');if(node){stopTrace();renderNode(active,Number(node.dataset.nodeIndex))}});$('#caseMap').addEventListener('keydown',e=>{const node=e.target.closest('.flow-node');if(node&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stopTrace();renderNode(active,Number(node.dataset.nodeIndex))}});$('#caseRunFlow').addEventListener('click',()=>{if(traceTimer){stopTrace();return}let i=0;const step=()=>{renderNode(active,i);i=(i+1)%data[active].nodes.length};step();$('#caseRunFlow').textContent='STOP TRACE ■';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)traceTimer=setInterval(step,1150)});
 dialog.addEventListener('click',e=>{if(e.target===dialog){if(dialog.close)dialog.close();else dialog.removeAttribute('open')}});
-dialog.addEventListener('close',()=>{if(previous&&previous.focus)previous.focus()});
+dialog.addEventListener('close',()=>{stopTrace();if(previous&&previous.focus)previous.focus()});
 document.querySelectorAll('[data-case-tab]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.caseTab)));
 document.querySelectorAll('.work-item').forEach(b=>b.addEventListener('click',()=>{if(dialog.open)show(b.dataset.project)}));
 document.querySelectorAll('.atelier-tile').forEach((tile,i)=>tile.addEventListener('dblclick',()=>{const ids=['skillproof','auditor','netsentinel','dish'];document.querySelector('.work-item[data-project="'+ids[i]+'"]')?.click();launch(ids[i])}));
