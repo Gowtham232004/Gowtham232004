@@ -9,7 +9,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse=matchMedia('(pointer: coarse)').matches;
 const C={blue:'#203bd5',blueHi:'#4566ec',blueDeep:'#182b9b',yellow:'#ffd52f',yellowHi:'#ffe783',orange:'#e8874d',terracotta:'#b85d43',green:'#416e58',greenHi:'#78936c',cream:'#f3f0e8',ink:'#272a31',paper:'#e8e1d3'};
 window.PAINT=C;
-let ok=false,painting,raf=0,last=0,visible=true,started=false,complete=false,artRect;
+let ok=false,painting,raf=0,last=0,visible=!document.hidden,complete=false;
 try{ok=Paint.init(paintCanvas)&&Brushes.init(brushCanvas)}catch(e){console.error('Atelier renderer unavailable',e)}
 if(!ok){document.documentElement.classList.add('atelier-flat');return}
 document.documentElement.classList.add('atelier-live');
@@ -54,10 +54,10 @@ function compose(){
  leaf([w*.68,h*.24],[w*.72,h*.16],[w*.78,h*.17],[w*.77,h*.25],[C.green,C.greenHi]);
  // Sunflower head: 13 curved petals and a warm umber centre.
  const px=w*.27,py=h*.16,rx=Math.min(w*.09,46),ry=rx*.85;
- for(let i=0;i<13;i++){const a=i/13*Math.PI*2;const p0=[px+Math.cos(a)*rx*.28,py+Math.sin(a)*ry*.28],p1=[px+Math.cos(a-.28)*rx*1.02,py+Math.sin(a-.28)*ry*1.25],p2=[px+Math.cos(a+.28)*rx*1.02,py+Math.sin(a+.28)*ry*1.25],p3=[px+Math.cos(a)*rx*.28,py+Math.sin(a)*ry*.28];add('petal-'+i,'brush',bezier(p0,p1,p2,p3,18),{width:11,c:i%2?[C.yellow,C.yellowHi,C.orange]:[C.orange,C.yellow,C.yellowHi],speed:750,body:1.25,rag:.28})}
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const p0=[px+Math.cos(a)*rx*.28,py+Math.sin(a)*ry*.28],p1=[px+Math.cos(a-.28)*rx*1.02,py+Math.sin(a-.28)*ry*1.25],p2=[px+Math.cos(a+.28)*rx*1.02,py+Math.sin(a+.28)*ry*1.25],p3=[px+Math.cos(a)*rx*.28,py+Math.sin(a)*ry*.28];add('petal-'+i,'brush',bezier(p0,p1,p2,p3,18),{width:11,c:i%2?[C.yellow,C.yellowHi,C.orange]:[C.orange,C.yellow,C.yellowHi],speed:750,body:1.25,rag:.28})}
  add('flower-centre','brush',ellipse(px,py,rx*.31,ry*.34,0,Math.PI*2,44),{width:13,c:['#8a5435',C.orange,C.yellow],speed:900,body:1.5});
  // Fine impasto highlights: directional marks follow the vessel's curved volume.
- for(let i=0;i<8;i++){const yy=top+vh*(.25+i*.075);add('vase-glint-'+i,'brush',bezier([vx-vw*.18,yy],[vx-vw*.12,yy-5],[vx+vw*.08,yy+4],[vx+vw*.18,yy-2],14),{width:3.2,c:i%2?['#f3c88c','#fff0ca']:[C.blueHi,'#91a9ef'],speed:650,body:.45,dry:.02,rag:.32})}
+ for(let i=0;i<5;i++){const yy=top+vh*(.25+i*.11);add('vase-glint-'+i,'brush',bezier([vx-vw*.18,yy],[vx-vw*.12,yy-5],[vx+vw*.08,yy+4],[vx+vw*.18,yy-2],14),{width:3.2,c:i%2?['#f3c88c','#fff0ca']:[C.blueHi,'#91a9ef'],speed:650,body:.45,dry:.02,rag:.32})}
  // Brush lettering-like signature stroke near the base, decorative but subtle.
  add('signature','pencil',bezier([w*.71,h*.78],[w*.76,h*.74],[w*.8,h*.81],[w*.86,h*.76]),{width:2.5,c:['#6d705f','#a5a18e'],speed:480,body:.2,dry:.6,rag:.3});
  // task dependencies are intentionally serial: one artist finishes each layer before the next.
@@ -72,10 +72,11 @@ function frame(t){raf=0;if(!visible)return;const dt=Math.min(.05,(t-last)/1000||
 }
 function wake(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
 function resize(){Brushes.resize();Paint.resize();painting?.measure();wake()}
-new ResizeObserver(resize).observe(art);addEventListener('resize',resize,{passive:true});
+new ResizeObserver(resize).observe(art);addEventListener('resize',resize,{passive:true});addEventListener('scroll',wake,{passive:true});
+art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();Paint.lamp.tx=Math.max(.04,Math.min(.96,(e.clientX-r.left)/r.width));Paint.lamp.ty=Math.max(.04,Math.min(.96,(e.clientY-r.top)/r.height));wake()},{passive:true});
 new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}}).observe(art);
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}});
-const replay=()=>{if(!complete)return;location.reload()};
-art.addEventListener('click',e=>{if(complete&&e.target===art)replay()});
-compose();wake();
+const replay=()=>{if(!complete)return;complete=false;art.classList.remove('atelier-painted');Crew.reset();Paint.clear();tasks.length=0;prev=[];painting=new Paint.Painting(art,C.cream);compose();wake()};
+const replayButton=document.getElementById('atelierRepaint');if(replayButton)replayButton.addEventListener('click',replay);
+resize();compose();wake();
 })();
