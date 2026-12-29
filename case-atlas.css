@@ -133,3 +133,8 @@
 @keyframes atlasFlow{to{stroke-dashoffset:-28}}
 @media(max-width:620px){.case-map{padding:0!important}.case-map svg{min-height:0!important;width:100%;height:auto}.atlas-overline,.atlas-foot{font-size:8px}.atlas-title{font-size:14px}.atlas-wire-label{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.atlas-wire{animation:none;stroke-dasharray:none}.atlas-packet{display:none}.atlas-component{transition:none}}
+
+.case-map.trace-running .atlas-wire{opacity:.28}
+.case-map .atlas-wire.edge-live{stroke:#f47a38;stroke-width:3.2;stroke-dasharray:10 5;opacity:1;filter:drop-shadow(0 0 3px #f47a3870)}
+.case-map .atlas-component.selected .atlas-face{filter:drop-shadow(0 8px 8px #17202b35)}
+@media(prefers-reduced-motion:reduce){.case-map .atlas-wire.edge-live{filter:none}}
