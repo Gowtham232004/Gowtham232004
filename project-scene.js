@@ -5,7 +5,7 @@ const canvas=document.createElement('canvas');canvas.className='project-scene';c
 const caption=document.createElement('div');caption.className='scene-caption';caption.textContent='3D SYSTEM STUDY · DRAG TO ORBIT';
 const reset=document.createElement('button');reset.className='scene-reset';reset.type='button';reset.textContent='RESET VIEW ↺';reset.setAttribute('aria-label','Reset the 3D project model view');
 host.append(canvas,caption,reset);host.classList.add('scene-ready');
-const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+const ctx=canvas.getContext('2d',{alpha:true});if(!ctx){canvas.remove();caption.remove();reset.remove();return;}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors={skillproof:['#203bd5','#176b51','#f47a38','#ffd52f'],auditor:['#f47a38','#203bd5','#8acfc3','#ffd52f'],netsentinel:['#176b51','#203bd5','#f47a38','#ffd52f'],dish:['#203bd5','#f47a38','#8acfc3','#ffd52f']};
 const ids=['skillproof','auditor','netsentinel','dish'];let width=1,height=1,dpr=1,raf=0,visible=true,drag=false,lastX=0,lastY=0,rotX=-.28,rotY=.55,targetX=-.28,targetY=.55,scrollSpin=0,active='skillproof',blend=1,from=[],to=[],points=[],edges=[],palette=colors.skillproof;
