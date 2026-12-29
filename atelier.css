@@ -4,10 +4,10 @@ body{position:relative}
 .atelier-surface{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
 #atelierPaint{position:absolute;left:0;top:0;display:block;pointer-events:none}
 main{position:relative;z-index:1}
-#atelierBrushes{position:fixed;inset:0;width:100%;height:100%;z-index:72;pointer-events:none}
+#atelierBrushes{position:fixed;inset:0;width:100%;height:100%;z-index:72;pointer-events:none;max-width:100vw}
 .hero-art.atelier-ready .sun,.hero-art.atelier-ready .loop,.hero-art.atelier-ready .brush,
 .hero-art.atelier-ready #heroScene{display:none!important}
-.hero-art.atelier-ready{isolation:isolate;overflow:visible}
+.hero-art.atelier-ready{isolation:isolate;overflow:visible;min-height:360px}
 .hero-art.atelier-ready:after{content:"A BRUSH-PAINTED STUDY · REPLAY ↺";position:absolute;right:2%;bottom:2%;font:8px var(--m);letter-spacing:.12em;color:var(--muted);pointer-events:none}
 .atelier-replay{position:absolute;z-index:4;left:0;bottom:2%;border:1px solid var(--line);background:#f3f0e8e8;padding:8px 11px;font:9px var(--m);letter-spacing:.08em;cursor:pointer}
 .atelier-replay:hover{background:var(--yellow)}
@@ -16,7 +16,7 @@ main{position:relative;z-index:1}
 .atelier-surface canvas{will-change:transform}
 @media(max-width:650px){
  #atelierBrushes{z-index:72}
- .hero-art.atelier-ready{min-height:310px}
+ .hero-art.atelier-ready{min-height:300px}
  .hero-art.atelier-ready:after{font-size:7px;right:0}
  .atelier-replay{font-size:8px;padding:7px 9px}
 }
