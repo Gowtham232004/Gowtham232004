@@ -38,12 +38,16 @@ function drawSculpture(){pc.clearRect(0,0,w,h);const f=fit();pc.save();pc.transl
  pc.restore()}
 function drawMask(p){mc.clearRect(0,0,w,h);const f=fit();mc.save();mc.translate(f.x,f.y);mc.scale(f.scale,f.scale);mc.save();mc.clip(silhouette);
  let elapsed=p*total,active=null,local=0;
- strokes.forEach((s,i)=>{const done=Math.max(0,Math.min(1,elapsed/s.duration));if(elapsed>s.duration){elapsed-=s.duration}else if(!active){active=s;local=done;elapsed=0}else elapsed=0;
-  if(done<=0)return;const path=new Path2D();path.moveTo(...s.a);path.quadraticCurveTo(...s.c,...s.b);
-  mc.lineCap='round';mc.lineJoin='round';mc.setLineDash([Math.max(1,approxLength(s)*done),approxLength(s)*2]);mc.lineDashOffset=0;mc.strokeStyle='#fff';mc.lineWidth=s.width;mc.stroke(path);mc.setLineDash([]);
-  // Bristle-separated streaks make the edge feel like loaded paint, not a circular wipe.
-  for(let k=0;k<9;k++){const off=(k-4)*4.1;mc.beginPath();const q0=quad(s,0),q1=quad(s,done);mc.moveTo(q0.x,q0.y+off);const qc={x:s.c[0],y:s.c[1]+off};mc.quadraticCurveTo(qc.x,qc.y,q1.x,q1.y+off);mc.strokeStyle='#fff';mc.lineWidth=1.1;mc.stroke()}
- });mc.restore();mc.restore();return active?{stroke:active,t:local}:null}
+ for(const stroke of strokes){const done=Math.max(0,Math.min(1,elapsed/stroke.duration));
+  if(elapsed>=stroke.duration){elapsed-=stroke.duration}else{active=stroke;local=done}
+  if(done>0){const path=new Path2D();path.moveTo(...stroke.a);path.quadraticCurveTo(...stroke.c,...stroke.b);
+   mc.lineCap='round';mc.lineJoin='round';mc.setLineDash([Math.max(1,approxLength(stroke)*done),approxLength(stroke)*2]);mc.lineDashOffset=0;mc.strokeStyle='#fff';mc.lineWidth=stroke.width;mc.stroke(path);mc.setLineDash([]);
+   // Individual bristle tracks create a feathered, pigment-loaded edge.
+   for(let k=0;k<9;k++){const off=(k-4)*4.1;mc.beginPath();const q0=quad(stroke,0),q1=quad(stroke,done);mc.moveTo(q0.x,q0.y+off);const qc={x:stroke.c[0],y:stroke.c[1]+off};mc.quadraticCurveTo(qc.x,qc.y,q1.x,q1.y+off);mc.strokeStyle='#fff';mc.lineWidth=1.1;mc.stroke()}
+  }
+  if(active)break;
+ }
+ mc.restore();mc.restore();return active?{stroke:active,t:local}:null}
 function approxLength(s){let len=0,prev=quad(s,0);for(let i=1;i<=40;i++){const q=quad(s,i/40);len+=Math.hypot(q.x-prev.x,q.y-prev.y);prev=q}return len}
 function drawBrush(x,y,angle,scale){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
  // Soft brush shadow
