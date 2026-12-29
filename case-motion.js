@@ -48,9 +48,9 @@ function render(){
  out+='<g class="atlas-center-mark"><circle cx="460" cy="280" r="8"/><circle cx="460" cy="280" r="18"/><path d="M460 246V260M460 300V314M426 280H442M478 280H494"/></g><text class="atlas-foot" x="24" y="536">SELECT A MODULE · INSPECT ITS CONTRACT · TRACE THE SIGNAL</text></svg>';
  host.innerHTML=out;host.dataset.atelierAtlas=id;
 }
-const obs=new MutationObserver(()=>{host.dataset.atelierAtlas='';requestAnimationFrame(render)});
+const obs=new MutationObserver(()=>{if(dialog.open&&host.dataset.atelierAtlas!==current())requestAnimationFrame(render)});
 obs.observe(host,{childList:true,subtree:true});
-const ro=new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{host.dataset.atelierAtlas='';render()},120)});
+let lastCompact=null;const ro=new ResizeObserver(()=>{const compact=host.clientWidth<620;if(lastCompact===null){lastCompact=compact;return}if(compact!==lastCompact){lastCompact=compact;host.dataset.atelierAtlas='';clearTimeout(timer);timer=setTimeout(render,120)}});
 ro.observe(host);
 dialog.addEventListener('close',()=>{host.dataset.atelierAtlas=''});
 new MutationObserver(()=>{if(dialog.open){host.dataset.atelierAtlas='';requestAnimationFrame(render)}}).observe(dialog,{attributes:true,attributeFilter:['open']});
