@@ -61,7 +61,7 @@ function drawBrush(x,y,angle,scale){ctx.save();ctx.translate(x,y);ctx.rotate(ang
  ctx.beginPath();ctx.moveTo(69,-5);ctx.quadraticCurveTo(78,0,69,6);ctx.strokeStyle='#2444d7';ctx.lineWidth=2.2;ctx.stroke();ctx.restore()}
 function render(now){raf=0;if(!visible)return;const dt=Math.min(.04,(now-last)/1000||.016);last=now;if(playing&&!reduced)progress=Math.min(1,progress+dt/total*.94);else if(reduced)progress=1;
  const f=fit();ctx.clearRect(0,0,w,h);drawPaper();const active=drawMask(progress);drawSketch(f.x,f.y,f.scale);
- drawSculpture();pc.globalCompositeOperation='destination-in';pc.drawImage(mask,0,0,w*dpr,h*dpr);pc.globalCompositeOperation='source-over';ctx.drawImage(paint,0,0,w,h);
+ drawSculpture();pc.globalCompositeOperation='destination-in';pc.drawImage(mask,0,0,w,h);pc.globalCompositeOperation='source-over';ctx.drawImage(paint,0,0,w,h);
  // Painted edge glints and a few pigment flecks trail the moving bristles.
  let tip=null,angle=0;if(active){tip=quad(active.stroke,active.t);const v=tangent(active.stroke,active.t);angle=Math.atan2(v.y,v.x)}
  if(tip){const x=f.x+tip.x*f.scale,y=f.y+tip.y*f.scale;ctx.save();ctx.globalAlpha=.55;for(let i=0;i<10;i++){const a=i*2.4+now*.001;ctx.beginPath();ctx.arc(x+Math.cos(a)*10,y+Math.sin(a)*7,1+(i%3)*.45,0,Math.PI*2);ctx.fillStyle=i%2?'#203bd5':'#ef9a42';ctx.fill()}ctx.restore();drawBrush(x,y,angle,f.scale*.9)}
