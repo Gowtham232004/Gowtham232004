@@ -26,7 +26,7 @@ const palettes=[
  {name:'ARCHITECTURE / FIELD STUDY',ground:'#d4d0c4'},
  {name:'MOUNTAIN / ATMOSPHERE',ground:'#d8d0c0'},
  {name:'CERAMIC / FORM STUDY',ground:'#d7d0c1'},
- {name:'ORBITAL / INK & PIGMENT',ground:'#d6d0c2'}
+ {name:'DRAFTING / INSTRUMENT STUDY',ground:'#d6d0c2'}
 ];
 function stroke(key,kind,pts,opt){return add(key,kind,pts,opt)}
 function line(x1,y1,x2,y2,bend=0,n=24){return bezier([x1,y1],[x1+(x2-x1)*.33,y1+bend],[x1+(x2-x1)*.66,y2+bend],[x2,y2],n)}
@@ -72,15 +72,28 @@ function compose(){
   stroke('ceramic-rim','brush',line(vx-vw*.16,top+4,vx+vw*.16,top+4,-3),{width:12,c:['#e9d5a7','#fff0cc'],speed:800});
   stroke('ceramic-highlight','brush',bezier([vx-vw*.2,top+vh*.28],[vx-vw*.28,top+vh*.48],[vx-vw*.22,top+vh*.65],[vx-vw*.12,top+vh*.8]),{width:4,c:['#f2d8ad','#fff0d1'],speed:950,body:.4,dry:.15});
  }else{
-  // Drafting table: inked orbit rings, brass compass and a rolled blueprint.
-  const cx=w*.5,cy=h*.47,r=Math.min(w*.27,126);
-  addEllipse('blueprint-wash',cx,cy,r*1.35,r*.9,['#b8c6ba','#d9d8c6'],18,'wide');
-  for(let i=0;i<4;i++)addEllipse('orbit-'+i,cx,cy,r*(.42+i*.22),r*(.28+i*.15),i%2?['#315b59','#6e8870']:['#2744a8','#5873b9'],i===0?5:2,'brush');
-  stroke('compass-arm-a','brush',line(cx-r*.8,cy-r*.45,cx+r*.8,cy+r*.45,0),{width:5,c:['#b17a43','#e1bd7b'],speed:900});
-  stroke('compass-arm-b','brush',line(cx-r*.8,cy+r*.45,cx+r*.8,cy-r*.45,0),{width:5,c:['#b17a43','#e1bd7b'],speed:900});
-  addEllipse('compass-hub',cx,cy,9,9,['#bd7f42','#f2d49a'],5);
-  for(let i=0;i<7;i++)stroke('blueprint-note-'+i,'brush',line(w*.12,h*(.72+i*.035),w*(.31+i*.02),h*(.72+i*.035),0,12),{width:2,c:['#456b88','#738b93'],speed:450,body:.4,dry:.45});
- }
+  // Drafting-table still life: architectural elevation, parallel rule and brass compass.
+  const cx=w*.51,cy=h*.49,r=Math.min(w*.25,118),left=w*.12,right=w*.88,top=h*.2,bottom=h*.78;
+  stroke('plan-sheet-edge','wide',line(left,top,right,top,0),{width:5,c:['#b7ae9b','#f4eddb'],speed:850,body:.35,dry:.35});
+  stroke('plan-sheet-side','wide',line(right,top,right,bottom,0),{width:5,c:['#b7ae9b','#f4eddb'],speed:850,body:.35,dry:.35});
+  stroke('plan-sheet-base','wide',line(right,bottom,left,bottom,0),{width:5,c:['#b7ae9b','#f4eddb'],speed:850,body:.35,dry:.35});
+  stroke('plan-sheet-left','wide',line(left,bottom,left,top,0),{width:5,c:['#b7ae9b','#f4eddb'],speed:850,body:.35,dry:.35});
+  for(let i=0;i<8;i++){
+   const yy=top+h*(.08+i*.055);
+   stroke('draft-rule-'+i,'brush',line(left+w*.08,yy,right-w*.08,yy,0,18),{width:i===0?3:1.6,c:i===0?['#6b7e7a']:['#81918a','#aab2a3'],speed:480,body:.35,dry:.48});
+  }
+  stroke('elevation-ground','wide',line(w*.24,h*.68,w*.78,h*.68,0),{width:5,c:['#315a61','#78908a'],speed:850,body:.45,dry:.2});
+  stroke('elevation-wall','brush',line(w*.34,h*.43,w*.34,h*.68,0),{width:5,c:['#315a61','#587d79'],speed:850});
+  stroke('elevation-wall-top','brush',line(w*.34,h*.43,w*.68,h*.43,0),{width:5,c:['#315a61','#587d79'],speed:850});
+  stroke('elevation-wall-right','brush',line(w*.68,h*.43,w*.68,h*.68,0),{width:5,c:['#315a61','#587d79'],speed:850});
+  stroke('elevation-roof-a','brush',line(w*.29,h*.44,w*.51,h*.29,-4),{width:6,c:['#b86d4c','#d49a6a'],speed:850});
+  stroke('elevation-roof-b','brush',line(w*.51,h*.29,w*.73,h*.44,4),{width:6,c:['#b86d4c','#d49a6a'],speed:850});
+  stroke('elevation-door','brush',bezier([w*.46,h*.68],[w*.45,h*.56],[w*.55,h*.56],[w*.54,h*.68]),{width:4,c:['#b86d4c','#d49a6a'],speed:850});
+  stroke('compass-arm-a','brush',line(cx-r*.72,cy-r*.45,cx+r*.62,cy+r*.5,0),{width:5,c:['#b17a43','#e1bd7b'],speed:900});
+  stroke('compass-arm-b','brush',line(cx-r*.72,cy+r*.5,cx+r*.62,cy-r*.45,0),{width:5,c:['#b17a43','#e1bd7b'],speed:900});
+  addEllipse('compass-hinge',cx-r*.72,cy-r*.45,6,6,['#bd7f42','#f2d49a'],4);
+  stroke('rolled-plan','wide',bezier([w*.74,h*.74],[w*.82,h*.72],[w*.84,h*.79],[w*.77,h*.81]),{width:15,c:['#e4d5b8','#b7a98d'],speed:900,body:.6,rag:.25});
+ }}
  for(let i=0;i<5;i++){const y=h*(.73+i*.025);stroke('dry-highlight-'+i,'brush',line(w*.2,y,w*.78,y-2,Math.sin(i)*3),{width:2.4,c:i%2?['#f1d9b4','#fff0d4']:[C.blueHi,'#91a9ef'],speed:520,body:.38,dry:.4,rag:.32})}
  if(reduce){tasks.forEach(t=>Crew.instant(t));complete=true}else{Crew.hire('wide',1);Crew.hire('brush',3);Crew.hire('pencil',1)}
 }
@@ -91,11 +104,11 @@ function beginNextScene(){
  const r=art.getBoundingClientRect(),w=r.width,h=r.height;
  // These are real wide-brush strokes loaded with the paper ground, not a CSS fade.
  // Each pass overlaps the previous one so the old pigment is physically overpainted.
- const passes=7;
+ const passes=9;
  for(let i=0;i<passes;i++){
-  const y=h*(.13+i*.115),dir=i%2?1:-1;
+  const y=h*(.09+i*.09),dir=i%2?1:-1;
   const pts=bezier([dir>0?-w*.08:w*1.08,y+5],[w*.28,y-12],[w*.72,y+12],[dir>0?w*1.08:-w*.08,y-3],36);
-  const t=task('paper-erase-'+i,'wide',pts,{width:Math.max(34,Math.min(58,w*.105)),c:[C.cream,'#eee9dd','#e5dfd1'],speed:Math.max(1300,w*2.7),body:.32,dry:.08,rag:.12,press:1},prev);
+  const t=task('paper-erase-'+i,'wide',pts,{width:Math.max(42,Math.min(72,h*.155)),c:[C.cream,'#eee9dd','#e5dfd1'],speed:Math.max(1300,w*2.7),body:.32,dry:.08,rag:.12,press:1},prev);
   eraseTasks.push(t);prev=[t];
  }
  Crew.hire('wide',3);Crew.hire('brush',2);
