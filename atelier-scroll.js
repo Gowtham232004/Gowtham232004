@@ -1,59 +1,69 @@
 /* Scroll-led atelier choreography.
-   The brush is driven by actual section progress: scrolling down paints,
-   scrolling back up retraces the stroke. No canned one-shot reveal. */
+ * Each section gets a composed, reversible brush passage. The nib is positioned
+ * from the SVG path tangent (not CSS motion-path), so the tip stays on pigment
+ * in Chromium mobile and desktop. */
 (()=>{'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sections=[...document.querySelectorAll('main > section')].filter(s=>!s.classList.contains('hero'));
 if(!sections.length)return;
-const paths={
- atelier:['M8 58 C86 8 154 78 238 42 S388 16 486 52 S660 72 790 30','M22 67 C118 35 206 86 310 58 S520 30 680 61'],
- work:['M12 66 L112 66 L142 22 L270 22 L300 66 L428 66 L458 22 L588 22 L618 66 L790 66','M22 76 L128 76 L158 32 L284 32 L314 76 L442 76'],
- method:['M8 50 C105 8 168 84 258 48 S420 8 510 48 S680 84 792 40','M22 60 C122 28 204 70 300 55 S500 26 630 54'],
- skills:['M12 44 C100 44 118 18 202 18 S306 76 394 76 S500 18 588 18 S690 50 790 50','M18 55 C112 55 132 29 216 29 S320 87 408 87 S514 29 602 29'],
- stack:['M10 48 C100 48 112 26 190 26 L610 26 C688 26 700 48 790 48','M24 62 L180 62 C228 62 236 42 286 42 L514 42 C564 42 572 62 620 62'],
- contact:['M8 64 C110 8 190 8 290 52 S470 92 560 42 S700 12 792 48','M18 76 C130 30 206 30 306 64 S486 104 576 54 S716 24 780 60']
+const NS='http://www.w3.org/2000/svg';
+const designs={
+ atelier:{a:'M12 76 C92 18 156 100 248 54 S412 12 500 54 S676 96 788 34',b:'M26 86 C116 46 202 104 300 70 S520 38 670 74',c:'#b86a4d'},
+ work:{a:'M12 78 L112 78 L148 30 L262 30 L300 78 L420 78 L456 30 L572 30 L610 78 L788 78',b:'M24 90 L126 90 L162 42 L276 42 L314 90 L434 90',c:'#203bd5'},
+ method:{a:'M10 58 C96 12 168 96 258 56 S420 12 510 56 S680 98 790 48',b:'M24 70 C122 34 206 82 300 64 S500 34 630 66',c:'#b86a4d'},
+ skills:{a:'M12 54 C104 54 118 22 204 22 S306 88 394 88 S500 22 588 22 S690 60 788 60',b:'M20 68 C112 68 132 38 216 38 S320 100 408 100 S514 38 602 38',c:'#176b51'},
+ stack:{a:'M10 54 C92 54 108 30 188 30 L610 30 C690 30 706 54 790 54',b:'M24 72 L180 72 C230 72 238 48 286 48 L514 48 C562 48 572 72 620 72',c:'#203bd5'},
+ contact:{a:'M10 82 C104 12 188 10 286 58 S468 108 558 52 S704 12 790 58',b:'M22 94 C128 36 206 32 306 72 S486 118 576 66 S716 32 780 72',c:'#b86a4d'}
 };
-const ns='http://www.w3.org/2000/svg';
 const records=[];
+function el(tag,attrs={}){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
+function addBrush(svg,color){
+ const g=el('g',{class:'atelier-follow-brush','aria-hidden':'true'});
+ g.append(
+  el('path',{d:'M-4 -102 Q-2 -108 3 -102 L7 -18 Q6 -9 4 -3 L-4 -3 Q-7 -10 -7 -18 Z',class:'atelier-tool-handle'}),
+  el('path',{d:'M-7 -20 L7 -20 L8 -3 L-8 -3 Z',class:'atelier-tool-ferrule'}),
+  el('path',{d:'M-7 -3 Q-11 7 -8 17 Q0 23 8 17 Q11 7 7 -3 M-5 -2 L-5 16 M-2 -2 L-2 19 M1 -2 L1 20 M4 -2 L5 16',class:'atelier-tool-bristles'}),
+  el('path',{d:'M-9 15 Q0 21 9 15',stroke:color,'stroke-width':2.2,fill:'none','stroke-linecap':'round'})
+ );
+ svg.append(g);return g;
+}
 sections.forEach((section,i)=>{
  const anchor=section.querySelector('.section-head,.contact-panel,.proofline,.manifesto-grid,.atelier-head');
  if(!anchor)return;
- const svg=document.createElementNS(ns,'svg');
- svg.setAttribute('class','atelier-scroll-stroke');svg.setAttribute('viewBox','0 0 800 90');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
- const [mainPath,echoPath]=paths[section.id]||paths[Object.keys(paths)[i%Object.keys(paths).length]];
- const under=document.createElementNS(ns,'path');under.setAttribute('d',mainPath);under.setAttribute('pathLength','1');under.setAttribute('class','atelier-pigment-under');
- const stroke=document.createElementNS(ns,'path');stroke.setAttribute('d',mainPath);stroke.setAttribute('pathLength','1');stroke.setAttribute('class','atelier-pigment-stroke');
- const echo=document.createElementNS(ns,'path');echo.setAttribute('d',echoPath);echo.setAttribute('pathLength','1');echo.setAttribute('class','atelier-pigment-echo');
- const nib=document.createElementNS(ns,'g');nib.setAttribute('class','atelier-brush-nib');
- const handle=document.createElementNS(ns,'path');handle.setAttribute('d','M-4 4 Q-7 -8 -5 -28 L-3 -68 Q0 -74 3 -68 L6 -28 Q8 -8 4 4 Z');handle.setAttribute('class','atelier-nib-handle');
- const ferrule=document.createElementNS(ns,'path');ferrule.setAttribute('d','M-5 2 L6 2 L5 15 L-4 15 Z');ferrule.setAttribute('class','atelier-nib-ferrule');
- const bristles=document.createElementNS(ns,'path');bristles.setAttribute('d','M-4 15 Q-8 26 -7 34 Q0 40 7 34 Q8 26 5 15 M-2 16 L-3 34 M1 16 L1 36 M4 16 L5 34');bristles.setAttribute('class','atelier-nib-bristles');
- nib.append(handle,ferrule,bristles);svg.append(under,echo,stroke,nib);anchor.append(svg);
- const rec={section,anchor,svg,stroke,echo,nib,index:i};records.push(rec);
+ const spec=designs[section.id]||designs[Object.keys(designs)[i%Object.keys(designs).length]];
+ const svg=el('svg',{class:'atelier-scroll-stroke','viewBox':'0 0 800 116','preserveAspectRatio':'none','aria-hidden':'true'});
+ const under=el('path',{d:spec.a,pathLength:1000,class:'atelier-scroll-under'});
+ const main=el('path',{d:spec.a,pathLength:1000,class:'atelier-scroll-main',style:'--stroke-ink:'+spec.c});
+ const echo=el('path',{d:spec.b,pathLength:1000,class:'atelier-scroll-echo'});
+ const brush=addBrush(svg,spec.c);
+ svg.append(under,echo,main);anchor.append(svg);
+ const length=main.getTotalLength();
+ records.push({section,svg,main,echo,brush,length});
 });
 if(!records.length)return;
-if(reduce){records.forEach(r=>{r.stroke.style.strokeDashoffset='0';r.echo.style.strokeDashoffset='0';r.nib.style.display='none'});return}
+const clamp=v=>Math.max(0,Math.min(1,v));
+if(reduce){records.forEach(r=>{r.main.style.strokeDashoffset='0';r.echo.style.strokeDashoffset='0';r.brush.style.display='none';r.section.classList.add('atelier-stroke-complete')});return}
 let raf=0;
-function clamp(v){return Math.max(0,Math.min(1,v))}
 function update(){
  raf=0;const vh=innerHeight||1;
- records.forEach(r=>{
+ for(const r of records){
   const rect=r.section.getBoundingClientRect();
-  // Start as the section approaches the lower third; finish as it passes the upper third.
-  const span=vh+rect.height;
-  const progress=clamp((vh*.82-rect.top)/(span*.72));
-  const eased=progress*progress*(3-2*progress);
-  r.stroke.style.strokeDashoffset=String(1-eased);
-  r.echo.style.strokeDashoffset=String(1-clamp((eased-.12)*1.18));
-  const pct=(eased*100).toFixed(2)+'%';
-  r.nib.style.offsetDistance=pct;
-  r.nib.style.opacity=(eased>.015&&eased<.995)?'1':'0';
+  const span=Math.max(vh+rect.height,1);
+  const p=clamp((vh*.88-rect.top)/(span*.72));
+  const eased=p*p*(3-2*p);
+  r.main.style.strokeDashoffset=String(1000*(1-eased));
+  const ep=clamp((eased-.1)/.9);
+  r.echo.style.strokeDashoffset=String(1000*(1-ep));
   r.section.style.setProperty('--atelier-progress',eased.toFixed(3));
   r.section.classList.toggle('atelier-in-motion',eased>.015&&eased<.995);
-  r.nib.style.offsetPath='path("'+r.stroke.getAttribute('d')+'")';
-  r.nib.style.offsetRotate='auto';
-  r.svg.classList.toggle('is-active',eased>.015&&eased<.995);
- });
+  r.section.classList.toggle('atelier-stroke-complete',eased>=.995);
+  const point=r.main.getPointAtLength(r.length*eased);
+  const before=r.main.getPointAtLength(Math.max(0,r.length*eased-2));
+  const after=r.main.getPointAtLength(Math.min(r.length,r.length*eased+2));
+  const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
+  r.brush.setAttribute('transform','translate('+point.x.toFixed(2)+' '+point.y.toFixed(2)+') rotate('+(angle-90).toFixed(2)+')');
+  r.brush.style.opacity=eased>.008&&eased<.998?'1':'0';
+ }
 }
 function request(){if(!raf)raf=requestAnimationFrame(update)}
 addEventListener('scroll',request,{passive:true});
