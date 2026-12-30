@@ -93,7 +93,7 @@ function compose(){
   stroke('compass-arm-b','brush',line(cx-r*.72,cy+r*.5,cx+r*.62,cy-r*.45,0),{width:5,c:['#b17a43','#e1bd7b'],speed:900});
   addEllipse('compass-hinge',cx-r*.72,cy-r*.45,6,6,['#bd7f42','#f2d49a'],4);
   stroke('rolled-plan','wide',bezier([w*.74,h*.74],[w*.82,h*.72],[w*.84,h*.79],[w*.77,h*.81]),{width:15,c:['#e4d5b8','#b7a98d'],speed:900,body:.6,rag:.25});
- }}
+ }
  for(let i=0;i<5;i++){const y=h*(.73+i*.025);stroke('dry-highlight-'+i,'brush',line(w*.2,y,w*.78,y-2,Math.sin(i)*3),{width:2.4,c:i%2?['#f1d9b4','#fff0d4']:[C.blueHi,'#91a9ef'],speed:520,body:.38,dry:.4,rag:.32})}
  if(reduce){tasks.forEach(t=>Crew.instant(t));complete=true}else{Crew.hire('wide',1);Crew.hire('brush',3);Crew.hire('pencil',1)}
 }
