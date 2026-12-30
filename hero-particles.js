@@ -1,5 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
-(()=>{'use strict';
+(async()=>{'use strict';
 const host=document.querySelector('.hero-art'),canvas=document.getElementById('heroScene');
 if(!host||!canvas)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,6 +9,7 @@ const palette={blue:new THREE.Color('#203bd5'),green:new THREE.Color('#176b51'),
 const anchors=[[-1.55,.62,0],[-.52,.92,.12],[.56,.72,-.08],[1.48,.28,.12],[.62,-.55,-.08],[-.72,-.62,.1]];
 const edges=[[0,1],[1,2],[2,3],[2,4],[4,5],[5,0],[1,5]];
 try{
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.15:1.6));
  renderer.setClearColor(0x000000,0);
@@ -34,7 +34,7 @@ try{
   const col=cols[(i*7+Math.floor(i/anchors.length))%cols.length];colors[k]=col.r;colors[k+1]=col.g;colors[k+2]=col.b;
  }
  pointGeo=new THREE.BufferGeometry();pointGeo.setAttribute('position',new THREE.BufferAttribute(from.slice(),3));pointGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
- pointMat=new THREE.PointsMaterial({size:mobile?.024:.019,vertexColors:true,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+ pointMat=new THREE.PointsMaterial({size:mobile?.052:.045,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.NormalBlending,sizeAttenuation:true});
  points=new THREE.Points(pointGeo,pointMat);root.add(points);
  const linePositions=[];edges.forEach(([a,b])=>{linePositions.push(...anchors[a],...anchors[b])});
  linkGeo=new THREE.BufferGeometry();linkGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));
@@ -71,5 +71,5 @@ try{
  if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting)&&!document.hidden;if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}},{rootMargin:'100px'}).observe(host);
  addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{resize();wake()},{passive:true});
  wake();
-}catch(err){console.warn('Signal sculpture unavailable; retaining static hero artwork.',err);host.classList.add('particle-fallback')}
+}catch(err){console.warn('Signal sculpture unavailable; using visible local fallback.',err);host.classList.add('particle-fallback');const fallback=document.createElement('div');fallback.className='hero-ms-fallback';fallback.textContent='MS';canvas.replaceWith(fallback)}
 })();
