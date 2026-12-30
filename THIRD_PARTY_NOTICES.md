@@ -2,8 +2,7 @@
 
 ## Paint Brush Portfolio rendering engine
 
-The files \`js/paint.js\` and \`js/brushes.js\` are adapted from
-[Ravi Paribrajak's Paint Brush Portfolio](https://github.com/Ravi-paribrajak/Paint_Brush_Portfolio).
+The files `paint-engine/paint.js`, `paint-engine/brushes.js`, and `paint-engine/crew.js` are adapted from [Ravi Paribrajak's Paint Brush Portfolio](https://github.com/Ravi-paribrajak/Paint_Brush_Portfolio).
 
 Copyright (c) 2026 Ravi Paribrajak.
 
