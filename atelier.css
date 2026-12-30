@@ -35,11 +35,17 @@ main{position:relative;z-index:1}
 @media(max-width:650px){.hero-art{min-height:300px;height:300px;margin-top:8px}#heroScene{max-height:300px}}
 @media(prefers-reduced-motion:reduce){.hero-art:before{display:none}}
 
-/* Scroll-led atelier marks: sparse, hand-drawn pigment gestures. */
-.atelier-scroll-stroke{position:absolute;left:0;bottom:-18px;width:min(100%,760px);height:58px;overflow:visible;pointer-events:none;z-index:0}
-.atelier-scroll-path{fill:none;stroke:#b86a4d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.82;filter:drop-shadow(0 1px 0 #fff8)}
-.atelier-scroll-path.is-painted{animation:atelier-ink-draw 1.55s cubic-bezier(.22,.7,.2,1) forwards}
-.atelier-scroll-tip{fill:#203bd5;stroke:#f3f0e8;stroke-width:3;opacity:0;offset-rotate:auto}
-@keyframes atelier-ink-draw{to{stroke-dashoffset:0}}
-.section-head,.contact-panel,.proofline{position:relative}
-@media(prefers-reduced-motion:reduce){.atelier-scroll-path{stroke-dashoffset:0}.atelier-scroll-tip{display:none}}
+
+/* Scroll-progress brushwork: each section is literally painted by the visitor's scroll. */
+.atelier-scroll-stroke{position:absolute;left:0;bottom:-27px;width:min(100%,820px);height:72px;overflow:visible;pointer-events:none;z-index:2;contain:layout style}
+.atelier-pigment-under,.atelier-pigment-stroke,.atelier-pigment-echo{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.atelier-pigment-under{stroke:#c5b99e;stroke-width:13;opacity:.22}
+.atelier-pigment-stroke{stroke:#b86a4d;stroke-width:4.4;opacity:.9;filter:drop-shadow(0 1px 0 #fff9)}
+.atelier-pigment-echo{stroke:#203bd5;stroke-width:1.25;opacity:.62}
+.atelier-brush-nib{opacity:0;offset-rotate:auto;will-change:offset-distance}
+.atelier-nib-handle{fill:#7b5239;stroke:#342b25;stroke-width:1}
+.atelier-nib-ferrule{fill:#c5a36c;stroke:#78613f;stroke-width:.8}
+.atelier-nib-bristles{fill:none;stroke:#4b4034;stroke-width:2.4;stroke-linecap:round}
+.section-head,.contact-panel,.proofline,.manifesto-grid,.atelier-head{position:relative}
+@media(max-width:650px){.atelier-scroll-stroke{bottom:-21px;height:55px;width:100%}.atelier-pigment-stroke{stroke-width:5.2}.atelier-pigment-echo{stroke-width:1.5}}
+@media(prefers-reduced-motion:reduce){.atelier-scroll-stroke{display:none}}
