@@ -5,16 +5,17 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width:650px)').matches;
 let renderer,scene,camera,root,points,pointGeo,pointMat,links,linkGeo,raf=0,visible=true,scroll=0,px=0,py=0,rx=0,ry=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=v=>v*v*(3-2*v);
-const palette={blue:new THREE.Color('#203bd5'),green:new THREE.Color('#176b51'),orange:new THREE.Color('#f47a38'),gold:new THREE.Color('#d7ad35'),ink:new THREE.Color('#26313b')};
+let palette;
 const anchors=[[-1.55,.62,0],[-.52,.92,.12],[.56,.72,-.08],[1.48,.28,.12],[.62,-.55,-.08],[-.72,-.62,.1]];
 const edges=[[0,1],[1,2],[2,3],[2,4],[4,5],[5,0],[1,5]];
 try{
  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+ palette={blue:new THREE.Color('#203bd5'),green:new THREE.Color('#176b51'),orange:new THREE.Color('#f47a38'),gold:new THREE.Color('#d7ad35'),ink:new THREE.Color('#26313b')};
  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.15:1.6));
  renderer.setClearColor(0x000000,0);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
- scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,40);camera.position.set(0,0,7.3);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,40);camera.position.set(0,0,8.25);
  root=new THREE.Group();scene.add(root);
  scene.add(new THREE.HemisphereLight(0xffffff,0x9b927f,1.8));
  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,4,5);scene.add(key);
@@ -23,7 +24,7 @@ try{
  const data=c.getImageData(0,0,900,420).data,targets=[];
  for(let y=36;y<390;y+=6)for(let x=35;x<865;x+=6)if(data[(y*900+x)*4+3]>120)targets.push([(x/900-.5)*4.15,(.5-y/420)*1.95,0]);
  let seed=173;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
- const count=Math.min(targets.length,mobile?680:1120),from=new Float32Array(count*3),logo=new Float32Array(count*3),topology=new Float32Array(count*3),colors=new Float32Array(count*3);
+ const count=Math.min(targets.length,mobile?900:1800),from=new Float32Array(count*3),logo=new Float32Array(count*3),topology=new Float32Array(count*3),colors=new Float32Array(count*3);
  const cols=[palette.blue,palette.green,palette.orange,palette.gold];
  for(let i=0;i<count;i++){
   const k=i*3,t=targets[Math.floor(i*targets.length/count)];
@@ -34,7 +35,7 @@ try{
   const col=cols[(i*7+Math.floor(i/anchors.length))%cols.length];colors[k]=col.r;colors[k+1]=col.g;colors[k+2]=col.b;
  }
  pointGeo=new THREE.BufferGeometry();pointGeo.setAttribute('position',new THREE.BufferAttribute(from.slice(),3));pointGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
- pointMat=new THREE.PointsMaterial({size:mobile?.052:.045,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.NormalBlending,sizeAttenuation:true});
+ pointMat=new THREE.PointsMaterial({size:mobile?.075:.062,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.NormalBlending,sizeAttenuation:true});
  points=new THREE.Points(pointGeo,pointMat);root.add(points);
  const linePositions=[];edges.forEach(([a,b])=>{linePositions.push(...anchors[a],...anchors[b])});
  linkGeo=new THREE.BufferGeometry();linkGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));
