@@ -1,0 +1,75 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+(()=>{'use strict';
+const host=document.querySelector('.hero-art'),canvas=document.getElementById('heroScene');
+if(!host||!canvas)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(max-width:650px)').matches;
+let renderer,scene,camera,root,points,pointGeo,pointMat,links,linkGeo,raf=0,visible=true,scroll=0,px=0,py=0,rx=0,ry=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=v=>v*v*(3-2*v);
+const palette={blue:new THREE.Color('#203bd5'),green:new THREE.Color('#176b51'),orange:new THREE.Color('#f47a38'),gold:new THREE.Color('#d7ad35'),ink:new THREE.Color('#26313b')};
+const anchors=[[-1.55,.62,0],[-.52,.92,.12],[.56,.72,-.08],[1.48,.28,.12],[.62,-.55,-.08],[-.72,-.62,.1]];
+const edges=[[0,1],[1,2],[2,3],[2,4],[4,5],[5,0],[1,5]];
+try{
+ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.15:1.6));
+ renderer.setClearColor(0x000000,0);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,40);camera.position.set(0,0,7.3);
+ root=new THREE.Group();scene.add(root);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x9b927f,1.8));
+ const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,4,5);scene.add(key);
+ const textCanvas=document.createElement('canvas');textCanvas.width=900;textCanvas.height=420;
+ const c=textCanvas.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='900 330px Arial';c.fillText('MS',450,215);
+ const data=c.getImageData(0,0,900,420).data,targets=[];
+ for(let y=36;y<390;y+=6)for(let x=35;x<865;x+=6)if(data[(y*900+x)*4+3]>120)targets.push([(x/900-.5)*4.15,(.5-y/420)*1.95,0]);
+ let seed=173;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+ const count=Math.min(targets.length,mobile?680:1120),from=new Float32Array(count*3),logo=new Float32Array(count*3),topology=new Float32Array(count*3),colors=new Float32Array(count*3);
+ const cols=[palette.blue,palette.green,palette.orange,palette.gold];
+ for(let i=0;i<count;i++){
+  const k=i*3,t=targets[Math.floor(i*targets.length/count)];
+  logo.set([t[0],t[1],(rand()-.5)*.16],k);
+  const a=rand()*Math.PI*2,r=.7+rand()*1.2;from.set([Math.cos(a)*r,Math.sin(a)*r,(rand()-.5)*2.2],k);
+  const node=i%anchors.length,anchor=anchors[node],a2=rand()*Math.PI*2,z=(rand()-.5)*.22,r2=.13+rand()*.12;
+  topology.set([anchor[0]+Math.cos(a2)*r2,anchor[1]+Math.sin(a2)*r2,anchor[2]+z],k);
+  const col=cols[(i*7+Math.floor(i/anchors.length))%cols.length];colors[k]=col.r;colors[k+1]=col.g;colors[k+2]=col.b;
+ }
+ pointGeo=new THREE.BufferGeometry();pointGeo.setAttribute('position',new THREE.BufferAttribute(from.slice(),3));pointGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+ pointMat=new THREE.PointsMaterial({size:mobile?.024:.019,vertexColors:true,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+ points=new THREE.Points(pointGeo,pointMat);root.add(points);
+ const linePositions=[];edges.forEach(([a,b])=>{linePositions.push(...anchors[a],...anchors[b])});
+ linkGeo=new THREE.BufferGeometry();linkGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));
+ links=new THREE.LineSegments(linkGeo,new THREE.LineBasicMaterial({color:0x587b9c,transparent:true,opacity:.0}));root.add(links);
+ const nodeGeo=new THREE.BufferGeometry().setFromPoints(anchors.map(a=>new THREE.Vector3(...a)));
+ const nodeMat=new THREE.PointsMaterial({color:0xf0bd45,size:.075,transparent:true,opacity:.0,sizeAttenuation:true});
+ const nodes=new THREE.Points(nodeGeo,nodeMat);root.add(nodes);
+ const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();
+ const onScroll=()=>{const r=host.getBoundingClientRect();scroll=clamp((host.offsetHeight-r.bottom)/(host.offsetHeight*.8),0,1)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5},{passive:true});
+ host.addEventListener('pointerleave',()=>{px=0;py=0});
+ const current=pointGeo.attributes.position.array;
+ function draw(now){
+  raf=0;if(!visible)return;
+  const intro=reduced?1:smooth(clamp(now/1600,0,1));
+  const morph=smooth(clamp((scroll-.12)/.72,0,1));
+  const t=now*.00035;
+  for(let i=0;i<count;i++){
+   const k=i*3,fx=from[k]*(1-intro)+logo[k]*intro,fy=from[k+1]*(1-intro)+logo[k+1]*intro,fz=from[k+2]*(1-intro)+logo[k+2]*intro;
+   current[k]=fx*(1-morph)+topology[k]*morph;
+   current[k+1]=fy*(1-morph)+topology[k+1]*morph;
+   current[k+2]=fz*(1-morph)+topology[k+2]*morph+Math.sin(t*2+i*.13)*.012;
+  }
+  pointGeo.attributes.position.needsUpdate=true;
+  pointMat.opacity=.94;
+  links.material.opacity=.06+.78*morph;nodes.material.opacity=.08+.92*morph;
+  ry+=(px*.22+Math.sin(t)*.018-ry)*.045;rx+=(py*.13+Math.cos(t*.8)*.012-rx)*.045;
+  root.rotation.set(rx,ry,0);root.scale.setScalar(1+Math.sin(t*1.4)*.012);
+  renderer.render(scene,camera);
+  if(!reduced)raf=requestAnimationFrame(draw);
+ }
+ const wake=()=>{if(!raf&&visible)raf=requestAnimationFrame(draw)};
+ document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}});
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting)&&!document.hidden;if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0}},{rootMargin:'100px'}).observe(host);
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{resize();wake()},{passive:true});
+ wake();
+}catch(err){console.warn('Signal sculpture unavailable; retaining static hero artwork.',err);host.classList.add('particle-fallback')}
+})();
