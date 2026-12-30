@@ -97,3 +97,15 @@ main{position:relative;z-index:1}
 .atelier-journey-brush{filter:drop-shadow(1px 2px 1px #30251b55);transform-origin:0 0}
 @media(max-width:650px){.atelier-journey-rail{left:3px;top:82px;width:17px;height:calc(100dvh - 100px);opacity:.7}}
 @media(prefers-reduced-motion:reduce){.atelier-journey-rail{display:none}}
+
+/* Retire legacy per-section horizontal ribbons. The page uses one narrow
+   navigation rail; no pigment path is allowed to sit over editorial copy. */
+.atelier-scroll-stroke{display:none!important}
+.atelier-journey-rail{left:5px!important;width:15px!important;z-index:30!important}
+.atelier-journey-rail .atelier-journey-track{stroke-width:1.15;opacity:.38}
+.atelier-journey-rail .atelier-journey-ink{stroke-width:2.2}
+.atelier-journey-rail .atelier-journey-tick{opacity:.5}
+@media(max-width:650px){
+ .atelier-journey-rail{left:2px!important;width:10px!important;opacity:.48}
+ .atelier-journey-brush{display:none}
+}
