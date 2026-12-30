@@ -34,3 +34,12 @@ main{position:relative;z-index:1}
 .hero-art .art-note{display:none}
 @media(max-width:650px){.hero-art{min-height:300px;height:300px;margin-top:8px}#heroScene{max-height:300px}}
 @media(prefers-reduced-motion:reduce){.hero-art:before{display:none}}
+
+/* Scroll-led atelier marks: sparse, hand-drawn pigment gestures. */
+.atelier-scroll-stroke{position:absolute;left:0;bottom:-18px;width:min(100%,760px);height:58px;overflow:visible;pointer-events:none;z-index:0}
+.atelier-scroll-path{fill:none;stroke:#b86a4d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.82;filter:drop-shadow(0 1px 0 #fff8)}
+.atelier-scroll-path.is-painted{animation:atelier-ink-draw 1.55s cubic-bezier(.22,.7,.2,1) forwards}
+.atelier-scroll-tip{fill:#203bd5;stroke:#f3f0e8;stroke-width:3;opacity:0;offset-rotate:auto}
+@keyframes atelier-ink-draw{to{stroke-dashoffset:0}}
+.section-head,.contact-panel,.proofline{position:relative}
+@media(prefers-reduced-motion:reduce){.atelier-scroll-path{stroke-dashoffset:0}.atelier-scroll-tip{display:none}}
