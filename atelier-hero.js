@@ -20,7 +20,7 @@ function task(key,kind,pts,opt={},needs=[]){const xs=pts.map(p=>p[0]),ys=pts.map
 const tasks=[];let prev=[];
 function add(key,kind,pts,opt){const t=task(key,kind,pts,opt,prev);tasks.push(t);prev=[t];return t}
 function rows(x,y,w,h,n,colors,width){for(let i=0;i<n;i++){const t=(i+.5)/n,half=Math.sin(Math.PI*t)*w*.5,cy=y+t*h;const pts=bezier([x-half,cy+4],[x-half*.45,cy-7],[x+half*.45,cy+8],[x+half,cy-2],20);add('vessel-glaze-'+i,'wide',pts,{width:width||h/n*1.5,c:colors[i%colors.length],speed:1600,body:1.35,rag:.14})}}
-let currentScene=-1,cycleTimer=null,transitioning=false;
+let currentScene=-1,cycleTimer=null,transitioning=false,phase='paint',eraseTasks=[];
 const palettes=[
  {name:'BOTANICAL / STILL LIFE',ground:'#d7d0c1'},
  {name:'ARCHITECTURE / FIELD STUDY',ground:'#d4d0c4'},
@@ -85,15 +85,35 @@ function compose(){
  if(reduce){tasks.forEach(t=>Crew.instant(t));complete=true}else{Crew.hire('wide',1);Crew.hire('brush',3);Crew.hire('pencil',1)}
 }
 function beginNextScene(){
- if(transitioning||document.hidden)return;transitioning=true;art.classList.add('atelier-erasing');
- setTimeout(()=>{Crew.reset();Paint.clear();tasks.length=0;prev=[];painting=new Paint.Painting(art,C.cream);complete=false;art.classList.remove('atelier-painted');compose();art.classList.remove('atelier-erasing');transitioning=false;wake()},760);
+ if(transitioning||document.hidden||phase!=='paint')return;
+ transitioning=true;phase='erase';complete=false;eraseTasks.length=0;tasks.length=0;prev=[];
+ art.classList.remove('atelier-painted');art.classList.add('atelier-erasing');
+ const r=art.getBoundingClientRect(),w=r.width,h=r.height;
+ // These are real wide-brush strokes loaded with the paper ground, not a CSS fade.
+ // Each pass overlaps the previous one so the old pigment is physically overpainted.
+ const passes=7;
+ for(let i=0;i<passes;i++){
+  const y=h*(.13+i*.115),dir=i%2?1:-1;
+  const pts=bezier([dir>0?-w*.08:w*1.08,y+5],[w*.28,y-12],[w*.72,y+12],[dir>0?w*1.08:-w*.08,y-3],36);
+  const t=task('paper-erase-'+i,'wide',pts,{width:Math.max(34,Math.min(58,w*.105)),c:[C.cream,'#eee9dd','#e5dfd1'],speed:Math.max(1300,w*2.7),body:.32,dry:.08,rag:.12,press:1},prev);
+  eraseTasks.push(t);prev=[t];
+ }
+ Crew.hire('wide',3);Crew.hire('brush',2);
+ transitioning=false;wake();
+}
+function finishErase(){
+ if(phase!=='erase'||!eraseTasks.length||!eraseTasks.every(t=>t.done))return;
+ phase='paint';art.classList.remove('atelier-erasing');
+ Crew.reset();Paint.clear();tasks.length=0;prev=[];eraseTasks.length=0;
+ painting=new Paint.Painting(art,C.cream);complete=false;compose();wake();
 }
 
 function frame(t){raf=0;if(!visible)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
  Crew.update(dt);Paint.lamp.tx=.52;Paint.lamp.ty=.38;Paint.lamp.x+=(Paint.lamp.tx-Paint.lamp.x)*.08;Paint.lamp.y+=(Paint.lamp.ty-Paint.lamp.y)*.08;Paint.render();
  const list=Crew.agents.filter(a=>a.seen).map(a=>({...a,y:a.y-scrollY}));Brushes.draw(list);
- if(!complete&&Crew.tasks.length&&Crew.tasks.every(t=>t.done)){complete=true;art.classList.add('atelier-painted');if(!reduce)cycleTimer=setTimeout(beginNextScene,5200)}
- if(!complete||list.length||Math.abs(Paint.lamp.x-Paint.lamp.tx)>.002)raf=requestAnimationFrame(frame)
+ if(phase==='paint'&&!complete&&tasks.length&&tasks.every(t=>t.done)){complete=true;art.classList.add('atelier-painted');if(!reduce)cycleTimer=setTimeout(beginNextScene,5200)}
+ if(phase==='erase')finishErase();
+ if(phase==='erase'||!complete||list.length||Math.abs(Paint.lamp.x-Paint.lamp.tx)>.002)raf=requestAnimationFrame(frame)
 }
 function wake(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
 function resize(){Brushes.resize();Paint.resize();painting?.measure();wake()}
