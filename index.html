@@ -229,6 +229,32 @@ html.js-reveal .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 
 .hero-art .hero-paint-layer{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:block;pointer-events:none;opacity:.92}
 .hero-art .sun,.hero-art .loop,.hero-art .brush{display:none!important}
 .hero-art .art-note{z-index:5;pointer-events:none}
+
+/* Fix the invisible mobile hero and give every project its own animated scene. */
+.hero:after{display:none!important}
+.hero-art{overflow:hidden!important;min-width:0;min-height:340px;height:430px;isolation:isolate}
+.hero-art:before{inset:7% 5%!important;border:1px solid #203bd51c!important;background:radial-gradient(ellipse at 50% 48%,#203bd512,transparent 68%)!important;filter:none!important}
+.hero-art #heroScene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;opacity:1!important;visibility:visible!important;z-index:2!important}
+.hero-art:after{content:"MS / PARTICLE IDENTITY · DRAG TO DISTURB" !important;right:2%;bottom:2%;font:7px var(--m)!important;letter-spacing:.12em;color:#62675f!important}
+.hero-art .sun,.hero-art .loop,.hero-art .brush{display:none!important}
+.atelier-stage{cursor:default!important}
+.atelier-cover,.atelier-hint,.atelier-brush,.atelier-progress{display:none!important}
+.atelier-grid{position:relative!important;inset:auto!important;min-height:600px}
+.tile-art{height:128px!important;position:relative!important;overflow:hidden!important;background:linear-gradient(145deg,#eeece3,#e1ded3)!important;border:1px solid #d0cec4!important;border-radius:2px}
+.tile-art>svg{display:none!important}
+.tile-art.scene-ready .tile-particle-scene{display:block!important;opacity:1!important}
+.tile-particle-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:2!important}
+.tile-art:before,.tile-art:after{content:none!important}
+.atelier-tile{background:#f7f5ee!important;box-shadow:0 10px 25px #171b2413!important}
+.atelier-tile:hover{box-shadow:0 18px 34px #171b2420!important}
+.preview-art{position:relative!important;min-height:220px;overflow:hidden!important}
+.preview-art.scene-ready .orb,.preview-art.scene-ready .code-note{display:none!important}
+.preview-art.scene-ready .grid-art{opacity:.35}
+.preview-art .project-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:3!important;display:block!important}
+.scene-caption{z-index:4!important}
+@media(max-width:760px){.hero-art{height:330px!important;min-height:300px!important}.atelier-grid{min-height:0!important}.tile-art{height:104px!important}.atelier-stage{height:auto!important;min-height:0!important}.atelier-tile{min-height:260px}.atelier-tile .tile-art{height:112px!important}}
+@media(max-width:420px){.atelier-grid{grid-template-columns:1fr!important;grid-template-rows:none!important}.atelier-tile{min-height:230px!important}.atelier-tile .tile-art{height:105px!important}}
+@media(prefers-reduced-motion:reduce){.hero-art:before{display:none!important}.atelier-tile,.tile-art{transition:none!important}}
 </style><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./case-atlas.css"><link rel="stylesheet" href="./atelier.css">
 </head><body>
 <canvas id="paintFX" aria-hidden="true"></canvas><div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
