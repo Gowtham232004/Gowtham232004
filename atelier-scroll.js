@@ -22,9 +22,9 @@ sections.forEach((section,i)=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){
     path.classList.add('is-painted');tip.classList.add('is-moving');
-    const length=path.getTotalLength();
-    tip.animate([{opacity:0,offsetDistance:'0%'},{opacity:1,offsetDistance:'0%'},{opacity:1,offsetDistance:'100%'},{opacity:0,offsetDistance:'100%'}],{duration:1450,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'});
     tip.style.offsetPath='path("'+variants[i%variants.length]+'")';
+    tip.style.offsetRotate='auto';
+    tip.animate([{opacity:0,offsetDistance:'0%'},{opacity:1,offsetDistance:'0%'},{opacity:1,offsetDistance:'100%'},{opacity:0,offsetDistance:'100%'}],{duration:1450,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'});
     obs.unobserve(section);
    }
   });
