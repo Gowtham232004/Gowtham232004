@@ -49,3 +49,24 @@ main{position:relative;z-index:1}
 .section-head,.contact-panel,.proofline,.manifesto-grid,.atelier-head{position:relative}
 @media(max-width:650px){.atelier-scroll-stroke{bottom:-21px;height:55px;width:100%}.atelier-pigment-stroke{stroke-width:5.2}.atelier-pigment-echo{stroke-width:1.5}}
 @media(prefers-reduced-motion:reduce){.atelier-scroll-stroke{display:none}}
+
+/* A real sign-painter's tool silhouette, with layered handle, ferrule and separated bristle tips. */
+.atelier-brush-nib{filter:drop-shadow(1px 2px 1px #30251b55);transform-origin:0 0}
+.atelier-nib-handle{fill:url(#atelier-wood);stroke:#38271f;stroke-width:1.2}
+.atelier-nib-ferrule{fill:#c5a36c;stroke:#6d5434;stroke-width:1}
+.atelier-nib-bristles{fill:#51402f;stroke:#51402f;stroke-width:1.8;stroke-linecap:round}
+.atelier-pigment-under{stroke-width:18;opacity:.19;filter:blur(1.5px)}
+.atelier-pigment-stroke{stroke-width:5.4;filter:drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 1px #6e4a3025)}
+.atelier-pigment-echo{stroke-width:1.6;stroke-dasharray:.7 .3;opacity:.5}
+.atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transform:translateY(calc((1 - var(--atelier-progress,0))*5px));}
+.atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transition:transform .08s linear}
+.atelier-tile{transform-origin:50% 60%}
+@media(max-width:650px){
+ .atelier-scroll-stroke{height:64px;bottom:-24px}
+ .atelier-brush-nib{filter:drop-shadow(1px 2px 1px #30251b66)}
+ .atelier-nib-handle{stroke-width:1.5}
+ .atelier-nib-bristles{stroke-width:2.6}
+}
+@media(prefers-reduced-motion:reduce){
+ .atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transform:none;transition:none}
+}
