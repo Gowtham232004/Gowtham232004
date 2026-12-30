@@ -58,8 +58,6 @@ main{position:relative;z-index:1}
 .atelier-pigment-under{stroke-width:18;opacity:.19;filter:blur(1.5px)}
 .atelier-pigment-stroke{stroke-width:5.4;filter:drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 1px #6e4a3025)}
 .atelier-pigment-echo{stroke-width:1.6;stroke-dasharray:.7 .3;opacity:.5}
-.atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transform:translateY(calc((1 - var(--atelier-progress,0))*5px));}
-.atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transition:transform .08s linear}
 .atelier-tile{transform-origin:50% 60%}
 @media(max-width:650px){
  .atelier-scroll-stroke{height:64px;bottom:-24px}
@@ -67,6 +65,4 @@ main{position:relative;z-index:1}
  .atelier-nib-handle{stroke-width:1.5}
  .atelier-nib-bristles{stroke-width:2.6}
 }
-@media(prefers-reduced-motion:reduce){
- .atelier-in-motion .section-head,.atelier-in-motion .atelier-head,.atelier-in-motion .manifesto-grid,.atelier-in-motion .contact-panel{transform:none;transition:none}
-}
+
