@@ -211,6 +211,17 @@ html.js-reveal .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 
 @keyframes caseDash{to{stroke-dashoffset:-28}}
 @media(max-width:620px){.case-map{overflow:hidden;min-height:0;padding:8px}.case-map svg{max-height:none;min-height:0}.case-map .node-text{font-size:10px}.trace-panel{padding:15px;min-height:0}.trace-panel h3{margin-top:15px}.trace-run{padding:10px}.trace-tags span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.case-map .flow-line{animation:none}.case-map .flow-packet{display:none}.case-map .flow-node rect{transition:none}.trace-run{transition:none}}
+
+/* Identity particle field: visible canvas replaces conflicting decorative hero artwork. */
+.hero-art{height:460px;min-height:360px;position:relative;isolation:isolate;overflow:visible}
+#heroScene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:2;opacity:1;visibility:visible;pointer-events:auto;touch-action:pan-y}
+.hero-art>.sun,.hero-art>.loop,.hero-art>.brush{display:none!important}
+.hero-art:before{content:"";position:absolute;z-index:0;inset:9% 6%;border:1px solid #203bd51c;border-radius:50%;transform:rotate(-13deg) scaleY(.62);pointer-events:none}
+.hero-art:after{content:"MS / PARTICLE IDENTITY · 001";position:absolute;z-index:3;right:3%;top:3%;font:8px var(--m);letter-spacing:.14em;color:#77796f;pointer-events:none}
+.hero-art .art-note{z-index:3;pointer-events:none}
+.hero-ms-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);font:800 clamp(110px,20vw,220px)/.8 var(--d);letter-spacing:-.1em;text-shadow:8px 9px 0 #176b5126,16px 18px 0 #f47a3820}
+@media(max-width:760px){.hero-art{height:340px;min-height:300px;margin-top:12px}#heroScene{max-height:340px}}
+@media(prefers-reduced-motion:reduce){.hero-art:before{display:none}}
 </style><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./case-atlas.css"><link rel="stylesheet" href="./atelier.css">
 </head><body>
 <canvas id="paintFX" aria-hidden="true"></canvas><div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
