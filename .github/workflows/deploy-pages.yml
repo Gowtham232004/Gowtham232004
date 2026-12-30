@@ -11,6 +11,7 @@ on:
       - "case-atlas.js"
       - "case-motion.js"
       - "hero-scene.js"
+      - "hero-particles.js"
       - "atelier.css"
       - "atelier.js"
       - "js/paint.js"
@@ -52,7 +53,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html experience.css project-scene.js case-atlas.css case-atlas.js case-motion.js atelier.css atelier.js dist/
+          cp index.html experience.css hero-particles.js project-scene.js case-atlas.css case-atlas.js case-motion.js atelier.css atelier.js dist/
           mkdir -p dist/js
           cp js/paint.js js/brushes.js dist/js/
           cp THIRD_PARTY_NOTICES.md dist/
@@ -62,6 +63,7 @@ jobs:
       - name: Validate JavaScript and local assets
         run: |
           node --check case-motion.js
+          node --check hero-particles.js
           node --check project-scene.js
           node --check atelier.js
           node --check js/paint.js
