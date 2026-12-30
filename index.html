@@ -222,6 +222,13 @@ html.js-reveal .reveal.visible{opacity:1;transform:none;clip-path:inset(0 0 0 0 
 .hero-ms-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);font:800 clamp(110px,20vw,220px)/.8 var(--d);letter-spacing:-.1em;text-shadow:8px 9px 0 #176b5126,16px 18px 0 #f47a3820}
 @media(max-width:760px){.hero-art{height:340px;min-height:300px;margin-top:12px}#heroScene{max-height:340px}}
 @media(prefers-reduced-motion:reduce){.hero-art:before{display:none}}
+
+/* Visible painter layer: a deliberate brush-led systems study above the particle identity. */
+.hero-art{position:relative;isolation:isolate;overflow:visible}
+.hero-art #heroScene{z-index:2!important;opacity:1!important;visibility:visible!important}
+.hero-art .hero-paint-layer{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:block;pointer-events:none;opacity:.92}
+.hero-art .sun,.hero-art .loop,.hero-art .brush{display:none!important}
+.hero-art .art-note{z-index:5;pointer-events:none}
 </style><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./case-atlas.css"><link rel="stylesheet" href="./atelier.css">
 </head><body>
 <canvas id="paintFX" aria-hidden="true"></canvas><div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
