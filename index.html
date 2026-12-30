@@ -297,6 +297,13 @@ main{position:relative;z-index:1}
 .atelier-live .atelier-fallback{opacity:0;visibility:hidden}
 .atelier-flat .atelier-fallback{opacity:1;visibility:visible}
 .atelier-flat .hero-art{background:radial-gradient(ellipse at 50% 52%,#e4dece 0,#eee9dc 70%)}
+
+/* The painter is a document-space underlay: it must scroll with the page.
+   The hero surface stays transparent so the WebGL pigment remains visible. */
+.paint-surface{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:0!important;overflow:visible!important;z-index:0!important;pointer-events:none!important}
+#paint{position:absolute!important;top:0!important;left:0!important;display:block!important;pointer-events:none!important}
+.atelier-live .hero-art{background:transparent!important}
+.atelier-live .hero-art .painting-caption{background:#f3f0e8d9;padding:5px 7px}
 </style><link rel="stylesheet" href="./experience.css"><link rel="stylesheet" href="./case-atlas.css"><link rel="stylesheet" href="./atelier.css">
 </head><body>
 <div class="paint-surface" aria-hidden="true"><canvas id="paint"></canvas></div><canvas id="brushes" aria-hidden="true"></canvas><canvas id="paintFX" aria-hidden="true"></canvas><div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
