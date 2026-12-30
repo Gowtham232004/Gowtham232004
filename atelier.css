@@ -66,3 +66,22 @@ main{position:relative;z-index:1}
  .atelier-nib-bristles{stroke-width:2.6}
 }
 
+
+/* Tangent-driven scroll painting: tactile, legible and section-aware. */
+.atelier-scroll-stroke{position:absolute;left:0;bottom:-35px;width:min(100%,900px);height:96px;overflow:visible;pointer-events:none;z-index:4}
+.atelier-scroll-under,.atelier-scroll-main,.atelier-scroll-echo{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.atelier-scroll-under{stroke:#9b8061;stroke-width:20;opacity:.13;filter:blur(2px)}
+.atelier-scroll-main{stroke:var(--stroke-ink,#b86a4d);stroke-width:6.5;opacity:.96;filter:drop-shadow(0 2px 1px #5a403025)}
+.atelier-scroll-echo{stroke:#f4dfb9;stroke-width:1.5;opacity:.76}
+.atelier-follow-brush{opacity:0;filter:drop-shadow(2px 4px 2px #39291e55);pointer-events:none}
+.atelier-tool-handle{fill:url(#atelier-wood);stroke:#39271e;stroke-width:1.4}
+.atelier-tool-ferrule{fill:url(#atelier-metal);stroke:#6e583c;stroke-width:1}
+.atelier-tool-bristles{fill:#4b392b;stroke:#4b392b;stroke-width:2.2;stroke-linecap:round}
+.atelier-in-motion .atelier-scroll-main{stroke-width:8}
+.atelier-in-motion .atelier-scroll-under{opacity:.2}
+@media(max-width:650px){
+ .atelier-scroll-stroke{bottom:-27px;height:78px;width:100%}
+ .atelier-scroll-main{stroke-width:7.5}
+ .atelier-follow-brush{filter:drop-shadow(2px 3px 2px #39291e66)}
+}
+@media(prefers-reduced-motion:reduce){.atelier-scroll-stroke{display:none}}
