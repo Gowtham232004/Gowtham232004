@@ -42,6 +42,7 @@ function compose(){
   stroke(key+'-core','wide',line(x+8,y+nh*.52,x+nw-8,y+nh*.52,0),{width:5,c:[color,soft[currentScene]],speed:780,body:.55});
   for(let k=0;k<3;k++)addEllipse(key+'-port-'+k,x+nw*(.22+k*.28),y+nh*.25,2.8,2.8,[color],2,'brush');
  };
+ const addEllipse=(key,x,y,rx,ry,color,width=5,kind='brush')=>stroke(key,kind,ellipse(x,y,rx,ry,0,Math.PI*2,34),{width,c:color,speed:720,body:.55,rag:.1});
  const link=(key,x1,y1,x2,y2,color,curve=0)=>{
   stroke(key,'brush',bezier([x1,y1],[x1+(x2-x1)*.32,y1+curve],[x1+(x2-x1)*.68,y2+curve],[x2,y2]),{width:3.2,c:[color,soft[currentScene]],speed:900,body:.55,rag:.12});
   const a=Math.atan2(y2-(y1+curve),x2-(x1+(x2-x1)*.68)),sz=7;
@@ -122,7 +123,7 @@ function finishErase(){
 
 function frame(t){raf=0;if(!visible)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
  Crew.update(dt);Paint.lamp.tx=.52;Paint.lamp.ty=.38;Paint.lamp.x+=(Paint.lamp.tx-Paint.lamp.x)*.08;Paint.lamp.y+=(Paint.lamp.ty-Paint.lamp.y)*.08;Paint.render();
- const list=Crew.agents.filter(a=>a.seen).map(a=>({...a,y:a.y-scrollY}));Brushes.draw(list);
+ const ar=art.getBoundingClientRect();const list=Crew.agents.filter(a=>a.seen).map(a=>({...a,y:a.y-scrollY})).filter(a=>a.x>=ar.left-12&&a.x<=ar.right+12&&a.y>=ar.top-12&&a.y<=ar.bottom+12);Brushes.draw(list);
  if(phase==='paint'&&!complete&&tasks.length&&tasks.every(t=>t.done)){complete=true;art.classList.add('atelier-painted');if(!reduce)cycleTimer=setTimeout(beginNextScene,5200)}
  if(phase==='erase')finishErase();
  if(phase==='erase'||!complete||list.length||Math.abs(Paint.lamp.x-Paint.lamp.tx)>.002)raf=requestAnimationFrame(frame)
