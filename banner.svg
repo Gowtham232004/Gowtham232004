@@ -1,38 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
-<title id="title">Gowtham M S — AI, backend and systems engineering</title>
-<desc id="desc">Midnight blue technical portfolio banner with an animated signal constellation and engineering terminal.</desc>
+<title id="title">Gowtham M S — Engineering with evidence</title>
+<desc id="desc">An editorial paper canvas with expressive cobalt and vermilion brush strokes, a hand-drawn systems map and a small animated signal moving between nodes.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0A1020"/><stop offset=".55" stop-color="#142443"/><stop offset="1" stop-color="#0A1020"/></linearGradient>
- <linearGradient id="beam"><stop stop-color="#5B7CFF" stop-opacity="0"/><stop offset=".5" stop-color="#B9E8FF"/><stop offset="1" stop-color="#D7FF6B" stop-opacity="0"/></linearGradient>
- <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#9CB4DF" stroke-opacity=".09"/></pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clip"><rect x="60" y="208" width="1080" height="164" rx="14"/></clipPath>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#f8f5ec"/><stop offset=".55" stop-color="#eee9dc"/><stop offset="1" stop-color="#e7e1d3"/>
+  </linearGradient>
+  <linearGradient id="cobalt" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#152ca8"/><stop offset=".48" stop-color="#304ce0"/><stop offset="1" stop-color="#6879e8"/>
+  </linearGradient>
+  <linearGradient id="verm" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#d85b2d"/><stop offset="1" stop-color="#f49a52"/>
+  </linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <path d="M30 0H0V30" fill="none" stroke="#26345b" stroke-opacity=".07" stroke-width="1"/>
+  </pattern>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#171b24" flood-opacity=".13"/>
+  </filter>
+  <clipPath id="canvas"><rect x="1" y="1" width="1198" height="428" rx="16"/></clipPath>
 </defs>
-<rect width="1200" height="430" rx="18" fill="url(#bg)"/><rect width="1200" height="430" rx="18" fill="url(#grid)"/><rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#344B75"/>
-<path d="M60 178H1140" stroke="#344B75"/><path d="M60 178H580" stroke="url(#beam)" stroke-width="2"/>
-<text x="64" y="61" fill="#A9BCE0" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GOWTHAM M S  /  SIGNAL OBSERVATORY</text>
-<text x="60" y="122" fill="#EDF3FF" font-family="Arial,sans-serif" font-size="53" font-weight="700" letter-spacing="-2">Build beyond</text>
-<text x="60" y="166" fill="#D7FF6B" font-family="Arial,sans-serif" font-size="53" font-weight="700" letter-spacing="-2">the obvious.</text>
-<text x="815" y="95" fill="#B9E8FF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">AI  /  BACKEND  /  SYSTEMS</text>
-<text x="815" y="124" fill="#A9BCE0" font-family="Arial,sans-serif" font-size="14">B.Tech CSE · REVA University · 2027</text>
-<text x="815" y="150" fill="#A9BCE0" font-family="Arial,sans-serif" font-size="13">Bengaluru, India</text>
-<rect x="60" y="200" width="1080" height="172" rx="14" fill="#0C172C" stroke="#344B75"/>
-<path d="M60 235V214a14 14 0 0 1 14-14h1052a14 14 0 0 1 14 14v21Z" fill="#182A4B"/>
-<circle cx="86" cy="218" r="5" fill="#D7FF6B"/><circle cx="104" cy="218" r="5" fill="#5B7CFF"/><circle cx="122" cy="218" r="5" fill="#B9E8FF"/>
-<text x="600" y="222" text-anchor="middle" fill="#A9BCE0" font-family="monospace" font-size="12">gowtham@signal-lab  —  ~/engineering</text>
-<g clip-path="url(#clip)" font-family="monospace" font-size="15">
- <text x="88" y="271" fill="#D7FF6B">$</text><text x="110" y="271" fill="#EDF3FF"> inspect --systems</text>
- <text x="110" y="302" fill="#B9E8FF">SkillProof/</text><text x="250" y="302" fill="#8198BE"> · </text><text x="278" y="302" fill="#B9E8FF">github-auditor/</text><text x="470" y="302" fill="#8198BE"> · </text><text x="500" y="302" fill="#B9E8FF">NetSentinel/</text>
- <text x="88" y="340" fill="#D7FF6B">$</text><text x="110" y="340" fill="#EDF3FF"> focus --current</text>
- <text x="110" y="361" fill="#A9BCE0">repository-grounded AI  /  backend systems  /  evidence-led builds</text>
- <rect x="90" y="349" width="8" height="15" fill="#D7FF6B"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.42;.5;.92;1" dur="1.8s" repeatCount="indefinite"/></rect>
+<g clip-path="url(#canvas)">
+  <rect width="1200" height="430" fill="url(#paper)"/>
+  <rect width="1200" height="430" fill="url(#grid)"/>
+  <path d="M0 366C190 328 270 397 450 354S770 300 920 342 1100 392 1200 350V430H0Z" fill="#dcd5c5" opacity=".34"/>
+  <path d="M650 68C758 20 905 30 1012 98S1164 224 1105 305" fill="none" stroke="#203bd5" stroke-width="48" stroke-linecap="round" opacity=".08"/>
+  <path d="M675 74C800 28 920 54 1002 118" fill="none" stroke="url(#cobalt)" stroke-width="16" stroke-linecap="round" opacity=".9" filter="url(#softShadow)"/>
+  <path d="M704 91C810 51 911 75 974 127" fill="none" stroke="#f3f0e8" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M770 296C875 356 1020 330 1110 248" fill="none" stroke="url(#verm)" stroke-width="27" stroke-linecap="round" opacity=".88"/>
+  <path d="M786 300C890 348 1012 321 1094 254" fill="none" stroke="#ffd52f" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <path d="M1015 68C1100 105 1135 176 1094 238" fill="none" stroke="#176b51" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13" opacity=".65"/>
+  <g fill="none" stroke="#171b24" stroke-opacity=".6" stroke-width="1.4">
+    <path d="M744 177L846 133L964 180L1042 143L1092 206"/>
+    <path d="M846 133L868 248L964 180L1007 285"/>
+    <path d="M868 248L1007 285L1092 206"/>
+    <path d="M744 177L868 248" stroke-dasharray="4 6"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <circle cx="744" cy="177" r="8" fill="#203bd5"/><circle cx="846" cy="133" r="11" fill="#ffd52f" stroke="#171b24" stroke-width="2"/>
+    <circle cx="964" cy="180" r="13" fill="#176b51" stroke="#f3f0e8" stroke-width="4"/>
+    <circle cx="1042" cy="143" r="7" fill="#f47a38"/><circle cx="1092" cy="206" r="10" fill="#203bd5"/>
+    <circle cx="868" cy="248" r="8" fill="#f47a38"/><circle cx="1007" cy="285" r="9" fill="#ffd52f" stroke="#171b24" stroke-width="2"/>
+  </g>
+  <circle r="5" fill="#171b24">
+    <animateMotion dur="5.6s" repeatCount="indefinite" path="M744 177L846 133L964 180L1042 143L1092 206"/>
+  </circle>
+  <path d="M690 345C770 318 825 335 887 362" fill="none" stroke="#203bd5" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M702 355C772 333 824 349 874 373" fill="none" stroke="#203bd5" stroke-width="1" stroke-linecap="round" opacity=".3"/>
+  <g transform="translate(72 60)">
+    <text x="0" y="0" fill="#176b51" font-family="monospace" font-size="12" letter-spacing="3">GOWTHAM M S  /  ENGINEERING FIELD NOTES</text>
+    <path d="M0 23H500" stroke="#171b24" stroke-opacity=".22"/>
+    <text x="-3" y="108" fill="#171b24" font-family="Arial,sans-serif" font-size="70" font-weight="800" letter-spacing="-4">Engineering</text>
+    <text x="-3" y="184" fill="#203bd5" font-family="Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="-5">with evidence.</text>
+    <path d="M4 202C120 218 252 206 400 194" fill="none" stroke="#f47a38" stroke-width="8" stroke-linecap="round" opacity=".88"/>
+    <text x="2" y="247" fill="#55584f" font-family="Arial,sans-serif" font-size="17">AI systems · Backend engineering · Software craft</text>
+    <text x="2" y="288" fill="#77766d" font-family="monospace" font-size="11" letter-spacing="1.6">JAVA  /  PYTHON  /  TYPESCRIPT  /  CLOUD</text>
+  </g>
+  <g transform="translate(72 382)">
+    <rect width="10" height="10" fill="#203bd5"/><text x="20" y="9" fill="#55584f" font-family="monospace" font-size="10" letter-spacing="1.2">REVA UNIVERSITY · B.TECH CSE · 2027</text>
+  </g>
+  <g transform="translate(1128 382)" text-anchor="end">
+    <text fill="#77766d" font-family="monospace" font-size="10" letter-spacing="1.4">BUILD / TRACE / IMPROVE</text>
+  </g>
+  <rect x="1" y="1" width="1198" height="428" rx="16" fill="none" stroke="#c9c3b6" stroke-width="2"/>
+  <rect width="1200" height="430" filter="url(#grain)" opacity=".14"/>
 </g>
-<g transform="translate(1050 80)" fill="none" stroke-linecap="round">
- <circle r="28" stroke="#5B7CFF" stroke-opacity=".5"/><circle r="44" stroke="#B9E8FF" stroke-opacity=".25"/><circle r="60" stroke="#D7FF6B" stroke-opacity=".12"/>
- <path d="M-57 0H57M0-57V57" stroke="#B9E8FF" stroke-opacity=".25"/>
- <circle r="5" fill="#D7FF6B" stroke="none" filter="url(#glow)"/>
- <ellipse rx="47" ry="18" stroke="#B9E8FF" stroke-width="1.5" transform="rotate(-35)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/></ellipse>
-</g>
-<text x="64" y="408" fill="#8198BE" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">JAVA  ·  PYTHON  ·  TYPESCRIPT</text>
-<text x="1136" y="408" text-anchor="end" fill="#8198BE" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.5">BUILD / VERIFY / IMPROVE</text>
 </svg>
