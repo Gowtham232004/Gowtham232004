@@ -110,7 +110,7 @@ JUnit · Mockito · Maven
 ## Live repository notes
 
 <!--START_STATS-->
-**Refreshing repository data…**
+**5** original repositories · **11** languages · **1,278 KB** of code · refreshed `31 Dec 2026` (UTC)
 <!--END_STATS-->
 
 ### Public project index
@@ -118,24 +118,37 @@ JUnit · Mockito · Maven
 <!--START_PROJECTS-->
 | Project | What it is | Stack | Last push |
 |---|---|---|---|
-| [Skill_Proof](https://github.com/Gowtham232004/Skill_Proof) | Developer credibility platform with repository-grounded assessment and signed evidence. | Java | — |
-| [github-auditor](https://github.com/Gowtham232004/github-auditor) | Git-history analysis API with explainable signals. | Python | — |
-| [github-auditor-frontend](https://github.com/Gowtham232004/github-auditor-frontend) | Dashboard for repository analysis and comparison. | TypeScript | — |
-| [Salesforce_Internship_Tracker](https://github.com/Gowtham232004/Salesforce_Internship_Tracker) | Salesforce internship lifecycle tracker. | Apex | — |
+| [**Skill_Proof**](https://github.com/Gowtham232004/Skill_Proof) | Developer credibility platform: repo-grounded assessment, Docker-sandboxed challenges, HMAC-signed badges. Team of 3. | Java | `2026-12-31` |
+| [**github-auditor**](https://github.com/Gowtham232004/github-auditor) | FastAPI service that scores how authentic a GitHub profile looks from its commit history, with 7 red-flag detectors and AI insights. | Python | `2026-12-27` |
+| [**github-auditor-frontend**](https://github.com/Gowtham232004/github-auditor-frontend) | Next.js 16 dashboard for GitHub Auditor: results, profile compare, history and shareable badge pages. | TypeScript | `2026-12-27` |
+| [**Dish_Management_System**](https://github.com/Gowtham232004/Dish_Management_System) | Starter layout for a dish and menu platform: Spring Boot 3.2 backend (Security, JPA, JWT dependencies) and a React 19 client. Business logic not built yet. | HTML | `2026-10-23` |
+| [**Salesforce_Internship_Tracker**](https://github.com/Gowtham232004/Salesforce_Internship_Tracker) | Salesforce internship tracker: 4 custom objects, 3 Apex triggers, 5 Apex classes and 3 validation rules. | Apex | `2026-06-06` |
 <!--END_PROJECTS-->
 
 ### Language distribution
 
 <!--START_DNA-->
 ```text
-Computed from the repositories included in the project index.
+TypeScript   █████████░░░░░░░░░░░ 44.5%
+Java         ████████░░░░░░░░░░░░ 39.7%
+Python       ██░░░░░░░░░░░░░░░░░░ 12.4%
+Apex         ░░░░░░░░░░░░░░░░░░░░  2.1%
+PowerShell   ░░░░░░░░░░░░░░░░░░░░  0.4%
+Shell        ░░░░░░░░░░░░░░░░░░░░  0.3%
 ```
 <!--END_DNA-->
 
 ### Recent commits
 
 <!--START_COMMITS-->
-The latest public commits are refreshed automatically.
+| Date | Repo | Commit | What changed |
+|---|---|---|---|
+| `2026-12-31` | Skill_Proof | [`03b8c2e`](https://github.com/Gowtham232004/Skill_Proof/commit/03b8c2ea8fdcd6b8d8dcb6b037b626c9ab6b05f5) | docs: replace weak sample database password |
+| `2026-12-27` | github-auditor | [`58f881f`](https://github.com/Gowtham232004/github-auditor/commit/58f881f178416234cf1ea60f6ca942add5a16695) | fix: point API metadata to the actual repository |
+| `2026-12-27` | github-auditor-frontend | [`1075daf`](https://github.com/Gowtham232004/github-auditor-frontend/commit/1075daf397b9a211765f674219a5d2367b89e443) | fix: replace placeholder repository link and unsupported product claims |
+| `2026-12-27` | github-auditor-frontend | [`50e32cb`](https://github.com/Gowtham232004/github-auditor-frontend/commit/50e32cbbbb30bce1b0549f005f61d5635377d565) | docs: clarify dashboard architecture, setup and interpretation |
+| `2026-12-27` | github-auditor | [`bcb142d`](https://github.com/Gowtham232004/github-auditor/commit/bcb142d190ba3d36b2a5d135f83431ad3b4f8459) | docs: rewrite GitHub Auditor README with verified architecture and setup |
+| `2026-10-23` | github-auditor-frontend | [`ec205fb`](https://github.com/Gowtham232004/github-auditor-frontend/commit/ec205fb0b05a51059409a8ceb5378aee979d1811) | Update README.md |
 <!--END_COMMITS-->
 
 ---
