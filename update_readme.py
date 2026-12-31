@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 USER = "Gowtham232004"
 # Not shown in the generated tables: the profile repo, a duplicate of github-auditor,
 # and an upstream open-source project I only keep a copy of.
-SKIP = {USER, "github_auditor", "story-spark-ai"}
+SKIP = {USER, "github_auditor", "story-spark-ai", "aegis-demo-target"}
 API = "https://api.github.com"
 
 # Curated one-liners (verified against the code). Anything missing falls back to the
