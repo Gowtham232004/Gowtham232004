@@ -3,32 +3,10 @@ name: Deploy portfolio to GitHub Pages
 on:
   pull_request:
     branches: ["main"]
-    paths:
-      - "index.html"
-      - "experience.css"
-      - "case-atlas.css"
-      - "case-atlas.js"
-      - "case-motion.js"
-      - "atelier-hero.js"
-      - "atelier-scroll.js"
-      - "atelier.css"
-      - "paint-engine/**"
-      - "THIRD_PARTY_NOTICES.md"
-      - ".github/workflows/deploy-pages.yml"
+    paths: ["index.html", "css/**", "js/**", "fonts/**", "assets/**", "tests/**", ".github/workflows/deploy-pages.yml"]
   push:
     branches: ["main"]
-    paths:
-      - "index.html"
-      - "experience.css"
-      - "case-atlas.css"
-      - "case-atlas.js"
-      - "case-motion.js"
-      - "atelier-hero.js"
-      - "atelier-scroll.js"
-      - "atelier.css"
-      - "paint-engine/**"
-      - "THIRD_PARTY_NOTICES.md"
-      - ".github/workflows/deploy-pages.yml"
+    paths: ["index.html", "css/**", "js/**", "fonts/**", "assets/**", ".github/workflows/deploy-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -47,21 +25,20 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p dist/paint-engine
-          cp index.html experience.css case-atlas.css case-atlas.js case-motion.js atelier-hero.js atelier-scroll.js atelier.css THIRD_PARTY_NOTICES.md dist/
-          cp paint-engine/paint.js paint-engine/brushes.js paint-engine/crew.js dist/paint-engine/
+          mkdir -p dist
+          cp -r index.html css js fonts assets dist/
           touch dist/.nojekyll
-          printf 'User-agent: *\\nAllow: /\\n' > dist/robots.txt
+          printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
 
-      - name: Validate JavaScript
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the built site in a real browser
         run: |
-          node --check atelier-hero.js
-          node --check atelier-scroll.js
-          node --check paint-engine/paint.js
-          node --check paint-engine/brushes.js
-          node --check paint-engine/crew.js
-          node --check case-atlas.js
-          node --check case-motion.js
+          pip install playwright
+          playwright install --with-deps chromium
+          python tests/smoke.py dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
